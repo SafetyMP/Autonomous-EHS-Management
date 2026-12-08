@@ -88,8 +88,19 @@ it.runIf(process.env.CAPA_POSTGRES_TEST === "1")("planning holds the plan approv
       status: "approved", createdByUserId: reviewer.id,
     }).returning({ id: approvalRequest.id });
     if (!approval) throw new Error("Could not insert the plan approval.");
+    const observed = {
+      select: db.select.bind(db),
+      transaction: (apply: Parameters<typeof db.transaction>[0]) => db.transaction(async (tx) => {
+        const result = await apply(tx);
+        // The router has finished its writes. A second connection still cannot
+        // invalidate the approval before this transaction's COMMIT.
+        await expect(db.update(approvalRequest).set({ status: "rejected" })
+          .where(eq(approvalRequest.id, approval.id))).rejects.toMatchObject({ cause: { code: "55P03" } });
+        return result;
+      }),
+    } as unknown as Db;
     const caller = capaRouter.createCaller({
-      db: db as unknown as Db, ip: "127.0.0.1",
+      db: observed, ip: "127.0.0.1",
       session: { user: { id: reviewer.id } } as NonNullable<TRPCContext["session"]>,
     });
     const plan = () => caller.updateStatus({
