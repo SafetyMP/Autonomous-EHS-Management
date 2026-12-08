@@ -1,0 +1,66 @@
+import { eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/node-postgres";
+import pg from "pg";
+import { expect, it } from "vitest";
+import type { Db } from "@/server/db";
+import { auditLog, authUser, correctiveAction, membership, workflowTransition } from "@/server/db/schema";
+import type { TRPCContext } from "@/server/trpc/context";
+import { capaRouter } from "@/server/trpc/routers/capa";
+
+// Enabled only in the disposable, migrated and seeded database job.
+it.runIf(process.env.CAPA_POSTGRES_TEST === "1")("only one verification of the same completed CAPA commits", async () => {
+  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  const db = drizzle(pool);
+  try {
+    const [reviewer] = await db.select({ id: authUser.id, org: membership.organizationId })
+      .from(authUser).innerJoin(membership, eq(membership.userId, authUser.id))
+      .where(eq(authUser.email, process.env.CI_E2E_USER_EMAIL!)).limit(1);
+    if (!reviewer) throw new Error("Seed the CI reviewer before running the CAPA PostgreSQL check.");
+    const [capa] = await db.insert(correctiveAction).values({
+      organizationId: reviewer.org, status: "completed", title: "Concurrent review fixture",
+    }).returning({ id: correctiveAction.id });
+    if (!capa) throw new Error("Could not insert the CAPA fixture.");
+
+    // Pause at transaction entry. Both procedures have authorized the caller,
+    // observed 'completed', and checked their notes before either UPDATE runs.
+    let release!: () => void;
+    const bothObserved = new Promise<void>((resolve) => { release = resolve; });
+    let arrivals = 0;
+    const synchronized = {
+      select: db.select.bind(db),
+      transaction: async (...args: Parameters<typeof db.transaction>) => {
+        if (++arrivals === 2) release();
+        await bothObserved;
+        return db.transaction(...args);
+      },
+    } as unknown as Db;
+    const caller = capaRouter.createCaller({
+      db: synchronized,
+      ip: "127.0.0.1",
+      session: { user: { id: reviewer.id } } as NonNullable<TRPCContext["session"]>,
+    });
+    const notes = ["First shift verification fixture.", "Second shift verification fixture."];
+    const replies = await Promise.allSettled(notes.map((verificationNotes) =>
+      caller.updateStatus({
+        organizationId: reviewer.org, correctiveActionId: capa.id, status: "verified", verificationNotes,
+      }).finally(release),
+    ));
+    expect(arrivals).toBe(2);
+    expect(replies.filter((result) => result.status === "fulfilled")).toHaveLength(1);
+    const winner = replies.findIndex((result) => result.status === "fulfilled");
+    expect(replies[1 - winner]).toMatchObject({ status: "rejected", reason: { code: "CONFLICT" } });
+
+    const [row] = await db.select().from(correctiveAction).where(eq(correctiveAction.id, capa.id));
+    expect(row).toMatchObject({
+      status: "verified", verificationNotes: notes[winner], verificationPerformedByUserId: reviewer.id,
+    });
+    const history = await db.select().from(workflowTransition).where(eq(workflowTransition.entityId, capa.id));
+    expect(history).toHaveLength(1);
+    expect(history[0]).toMatchObject({ fromStatus: "completed", toStatus: "verified", actorUserId: reviewer.id });
+    const audit = await db.select().from(auditLog).where(eq(auditLog.entityId, capa.id));
+    expect(audit).toHaveLength(1);
+    expect(audit[0]).toMatchObject({ action: "capa.update_status", actorUserId: reviewer.id });
+  } finally {
+    await pool.end();
+  }
+});
