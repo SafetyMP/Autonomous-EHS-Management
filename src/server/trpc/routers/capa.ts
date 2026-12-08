@@ -18,15 +18,13 @@ import {
 } from "@/server/db/schema";
 import { writeAuditLog } from "@/server/services/audit";
 import { insertCapaApprovalSteps } from "@/server/services/capaApprovalSteps";
+import { capaEvidence, minVerificationNoteUnits } from "@/lib/workflow/capaPolicy.generated";
 import { allowedCapaTransition } from "@/lib/workflow/capaTransitions";
 import { assertOrgMemberUserId } from "../assertOrgScoped";
 import { protectedMutation, protectedProcedure, router } from "../init";
 import { orgScope } from "../schemas/orgScope";
 
-const capaStatuses = correctiveActionStatusEnum.enumValues as [
-  string,
-  ...string[],
-];
+const capaStatuses = correctiveActionStatusEnum.enumValues;
 
 function countCapaSources(input: {
   incidentId?: string | undefined;
@@ -543,7 +541,7 @@ export const capaRouter = router({
       orgScope.extend({
         correctiveActionId: z.string().uuid(),
         status: z.enum(capaStatuses),
-        verificationNotes: z.string().min(20).max(20_000).optional(),
+        verificationNotes: z.string().min(minVerificationNoteUnits).max(20_000).optional(),
       }),
     )
     .mutation(async ({ ctx, input }) => {
@@ -572,19 +570,15 @@ export const capaRouter = router({
         });
       }
 
-      if (
-        !allowedCapaTransition(
-          existing.status,
-          input.status as (typeof correctiveActionStatusEnum.enumValues)[number],
-        )
-      ) {
+      if (!allowedCapaTransition(existing.status, input.status)) {
         throw new TRPCError({
           code: "BAD_REQUEST",
           message: `Invalid CAPA status transition: ${existing.status} → ${input.status}`,
         });
       }
 
-      if (existing.status === "pending_approval" && input.status === "planned") {
+      const evidence = capaEvidence[input.status];
+      if (evidence === "approvedPlan") {
         const [approved] = await ctx.db
           .select({ id: approvalRequest.id })
           .from(approvalRequest)
@@ -608,13 +602,13 @@ export const capaRouter = router({
         }
       }
 
-      if (input.status === "verified") {
-        const vn = (input.verificationNotes ?? "").trim();
-        if (vn.length < 20) {
+      const notes = input.verificationNotes?.trim() ?? "";
+      if (evidence === "verificationNotes") {
+        if (notes.length < minVerificationNoteUnits) {
           throw new TRPCError({
             code: "BAD_REQUEST",
             message:
-              "Marking a corrective action verified requires effectiveness / verification notes (at least 20 characters).",
+              `Marking a corrective action verified requires effectiveness / verification notes (at least ${minVerificationNoteUnits} characters).`,
           });
         }
       }
@@ -623,17 +617,28 @@ export const capaRouter = router({
         const [updated] = await tx
           .update(correctiveAction)
           .set({
-            status: input.status as (typeof correctiveActionStatusEnum.enumValues)[number],
+            status: input.status,
             updatedAt: new Date(),
-            ...(input.status === "verified" && input.verificationNotes
+            ...(evidence === "verificationNotes"
               ? {
-                  verificationNotes: input.verificationNotes.trim(),
+                  verificationNotes: notes,
                   verificationPerformedByUserId: ctx.user.id,
                 }
               : {}),
           })
-          .where(eq(correctiveAction.id, input.correctiveActionId))
+          .where(and(
+            eq(correctiveAction.id, input.correctiveActionId),
+            eq(correctiveAction.organizationId, input.organizationId),
+            eq(correctiveAction.status, existing.status),
+          ))
           .returning();
+
+        if (!updated) {
+          throw new TRPCError({
+            code: "CONFLICT",
+            message: "The corrective action changed. Reload it before recording a transition.",
+          });
+        }
 
         await tx.insert(workflowTransition).values({
           organizationId: input.organizationId,
