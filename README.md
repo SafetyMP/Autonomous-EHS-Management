@@ -32,6 +32,14 @@ The full application is distributed as source releases and a [GHCR container](ht
 - **Who can verify the conveyor repair?** In the full application, the CAPA router checks the reviewer’s organization and update permission, the allowed change of status, and the verification notes. The reviewer judges whether the guard worked in the field. [CAPA mutation](src/server/trpc/routers/capa.ts) · [Transition rules](src/lib/workflow/capaTransitions.ts)
 - **What does the next reviewer see?** A successful status change writes the action, workflow transition and audit event in one PostgreSQL transaction. The browser guide replays a hypothetical transition on synthetic records. [Stored record definitions](src/server/db/schema.ts) · [Transition tests](tests/unit/workflow/capaTransitions.test.ts) · [Trace an evening handoff](https://safetymp.github.io/Autonomous-EHS-Management/#/technical?handoff=advanced&trial=evening&phase=record)
 
+## Lean verification
+
+The CAPA status mutation now reads its transition table from Lean. Every allowed update advances exactly one stage. Only a completed action can enter verification, and verified actions have no outgoing transition. The database enum types the table, and the existing workflow tests exercise every ordered pair through the application helper. [Mutation](src/server/trpc/routers/capa.ts) · [Proof and generator](formal/Capa.lean) · [Runtime tests](tests/unit/workflow/capaTransitions.test.ts)
+
+This check covers the status decision. The reviewer’s identity, verification notes, database transaction and field effectiveness depend on the surrounding application and the people doing the review.
+
+With Elan installed, run `npm run verify:lean` from the repository root. CI uses the version in `lean-toolchain` to check the proofs and compare the generated runtime table byte for byte. After a policy change, run `lean --run formal/Capa.lean --write` and review the table diff.
+
 ## Incident and CAPA workflow
 
 ![Corporate EHS overview showing work that needs attention, site context, and links to incidents and corrective actions.](docs/qa/corporate-redesign/overview.jpg)
