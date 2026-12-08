@@ -104,6 +104,8 @@ jobs:
       - run: npm ci
       - run: npm run db:migrate
       - run: npm run db:seed:ci
+      - name: Check concurrent corrective action transitions on PostgreSQL
+        run: CAPA_POSTGRES_TEST=1 npm run test:unit -- tests/integration/trpc/capa-postgres.test.ts
       - run: npx playwright install --with-deps chromium
       - name: Integration E2E
         run: ./scripts/integration-e2e.sh

@@ -193,6 +193,9 @@ export function createListEntityFakeDb(opts: ListEntityFakeOpts): Db {
             return {
               where(..._ignored: unknown[]) {
                 const afterWhere = {
+                  limit(count: number) {
+                    return Promise.resolve(opts.listRows.slice(0, count));
+                  },
                   orderBy(..._ignored2: unknown[]) {
                     return {
                       limit(..._l: unknown[]) {

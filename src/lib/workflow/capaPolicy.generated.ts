@@ -6,3 +6,13 @@ export const nextCapaStatus = {
   completed: "verified",
   verified: null,
 } as const;
+
+export const capaEvidence = {
+  pending_approval: "ordinary",
+  planned: "approvedPlan",
+  in_progress: "ordinary",
+  completed: "ordinary",
+  verified: "verificationNotes",
+} as const;
+
+export const minVerificationNoteUnits = 20;
