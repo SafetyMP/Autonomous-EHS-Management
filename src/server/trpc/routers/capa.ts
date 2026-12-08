@@ -578,30 +578,6 @@ export const capaRouter = router({
       }
 
       const evidence = capaEvidence[input.status];
-      if (evidence === "approvedPlan") {
-        const [approved] = await ctx.db
-          .select({ id: approvalRequest.id })
-          .from(approvalRequest)
-          .where(
-            and(
-              eq(approvalRequest.organizationId, input.organizationId),
-              eq(approvalRequest.entityType, "capa"),
-              eq(approvalRequest.entityId, input.correctiveActionId),
-              eq(approvalRequest.status, "approved"),
-            ),
-          )
-          .orderBy(desc(approvalRequest.resolvedAt))
-          .limit(1);
-
-        if (!approved) {
-          throw new TRPCError({
-            code: "BAD_REQUEST",
-            message:
-              "An approved plan review is required before moving this CAPA to planned. Submit an approval request and have the approver accept it.",
-          });
-        }
-      }
-
       const notes = input.verificationNotes?.trim() ?? "";
       if (evidence === "verificationNotes") {
         if (notes.length < minVerificationNoteUnits) {
@@ -614,6 +590,32 @@ export const capaRouter = router({
       }
 
       return ctx.db.transaction(async (tx) => {
+        // Keep the selected approval valid until this status change commits.
+        if (evidence === "approvedPlan") {
+          const [approved] = await tx
+            .select({ id: approvalRequest.id })
+            .from(approvalRequest)
+            .where(
+              and(
+                eq(approvalRequest.organizationId, input.organizationId),
+                eq(approvalRequest.entityType, "capa"),
+                eq(approvalRequest.entityId, input.correctiveActionId),
+                eq(approvalRequest.status, "approved"),
+              ),
+            )
+            .orderBy(desc(approvalRequest.resolvedAt))
+            .limit(1)
+            .for("share");
+
+          if (!approved) {
+            throw new TRPCError({
+              code: "BAD_REQUEST",
+              message:
+                "An approved plan review is required before moving this CAPA to planned. Submit an approval request and have the approver accept it.",
+            });
+          }
+        }
+
         const [updated] = await tx
           .update(correctiveAction)
           .set({

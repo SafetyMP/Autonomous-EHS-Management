@@ -3,19 +3,24 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import { expect, it } from "vitest";
 import type { Db } from "@/server/db";
-import { auditLog, authUser, correctiveAction, membership, workflowTransition } from "@/server/db/schema";
+import { approvalRequest, auditLog, authUser, correctiveAction, membership, workflowTransition } from "@/server/db/schema";
 import type { TRPCContext } from "@/server/trpc/context";
 import { capaRouter } from "@/server/trpc/routers/capa";
+
+async function seededReviewer(db: ReturnType<typeof drizzle>) {
+  const [reviewer] = await db.select({ id: authUser.id, org: membership.organizationId })
+    .from(authUser).innerJoin(membership, eq(membership.userId, authUser.id))
+    .where(eq(authUser.email, process.env.CI_E2E_USER_EMAIL!)).limit(1);
+  if (!reviewer) throw new Error("Seed the CI reviewer before running the CAPA PostgreSQL check.");
+  return reviewer;
+}
 
 // Enabled only in the disposable, migrated and seeded database job.
 it.runIf(process.env.CAPA_POSTGRES_TEST === "1")("only one verification of the same completed CAPA commits", async () => {
   const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
   const db = drizzle(pool);
   try {
-    const [reviewer] = await db.select({ id: authUser.id, org: membership.organizationId })
-      .from(authUser).innerJoin(membership, eq(membership.userId, authUser.id))
-      .where(eq(authUser.email, process.env.CI_E2E_USER_EMAIL!)).limit(1);
-    if (!reviewer) throw new Error("Seed the CI reviewer before running the CAPA PostgreSQL check.");
+    const reviewer = await seededReviewer(db);
     const [capa] = await db.insert(correctiveAction).values({
       organizationId: reviewer.org, status: "completed", title: "Concurrent review fixture",
     }).returning({ id: correctiveAction.id });
@@ -60,6 +65,50 @@ it.runIf(process.env.CAPA_POSTGRES_TEST === "1")("only one verification of the s
     const audit = await db.select().from(auditLog).where(eq(auditLog.entityId, capa.id));
     expect(audit).toHaveLength(1);
     expect(audit[0]).toMatchObject({ action: "capa.update_status", actorUserId: reviewer.id });
+  } finally {
+    await pool.end();
+  }
+});
+
+it.runIf(process.env.CAPA_POSTGRES_TEST === "1")("planning holds the plan approval through commit", async () => {
+  const pool = new pg.Pool({
+    connectionString: process.env.DATABASE_URL,
+    // Turn a blocked row lock into an observable PostgreSQL error in this test.
+    options: "-c lock_timeout=500ms",
+  });
+  const db = drizzle(pool);
+  try {
+    const reviewer = await seededReviewer(db);
+    const [capa] = await db.insert(correctiveAction).values({
+      organizationId: reviewer.org, status: "pending_approval", title: "Concurrent plan fixture",
+    }).returning({ id: correctiveAction.id });
+    if (!capa) throw new Error("Could not insert the CAPA fixture.");
+    const [approval] = await db.insert(approvalRequest).values({
+      organizationId: reviewer.org, entityType: "capa", entityId: capa.id,
+      status: "approved", createdByUserId: reviewer.id,
+    }).returning({ id: approvalRequest.id });
+    if (!approval) throw new Error("Could not insert the plan approval.");
+    const caller = capaRouter.createCaller({
+      db: db as unknown as Db, ip: "127.0.0.1",
+      session: { user: { id: reviewer.id } } as NonNullable<TRPCContext["session"]>,
+    });
+    const plan = () => caller.updateStatus({
+      organizationId: reviewer.org, correctiveActionId: capa.id, status: "planned",
+    });
+
+    await db.transaction(async (decision) => {
+      await decision.update(approvalRequest).set({ status: "rejected" }).where(eq(approvalRequest.id, approval.id));
+      // An unlocked SELECT sees the old approved version and could incorrectly advance the CAPA.
+      await expect(plan()).rejects.toMatchObject({ cause: { cause: { code: "55P03" } } });
+    });
+    await expect(plan()).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    const [row] = await db.select().from(correctiveAction).where(eq(correctiveAction.id, capa.id));
+    expect(row?.status).toBe("pending_approval");
+    expect(await db.select().from(workflowTransition).where(eq(workflowTransition.entityId, capa.id))).toHaveLength(0);
+    expect(await db.select().from(auditLog).where(eq(auditLog.entityId, capa.id))).toHaveLength(0);
+
+    await db.update(approvalRequest).set({ status: "approved" }).where(eq(approvalRequest.id, approval.id));
+    await expect(plan()).resolves.toMatchObject({ status: "planned" });
   } finally {
     await pool.end();
   }
