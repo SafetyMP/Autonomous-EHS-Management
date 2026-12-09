@@ -587,77 +587,46 @@ export const incidentRouter = router({
         const [updated] = await tx
           .update(incident)
           .set({
-            title: input.title ?? existing.title,
-            description: input.description ?? existing.description,
-            incidentType:
-              (input.incidentType as (typeof incidentTypeEnum.enumValues)[number] | undefined) ??
-              existing.incidentType,
-            severity:
-              (input.severity as (typeof incidentSeverityEnum.enumValues)[number] | undefined) ??
-              existing.severity,
-            siteId: input.siteId !== undefined ? input.siteId : existing.siteId,
-            investigationOwnerUserId:
-              input.investigationOwnerUserId !== undefined
-                ? input.investigationOwnerUserId
-                : existing.investigationOwnerUserId,
-            externalPartyId:
-              input.externalPartyId !== undefined ? input.externalPartyId : existing.externalPartyId,
-            immediateActions:
-              input.immediateActions !== undefined
-                ? input.immediateActions
-                : existing.immediateActions,
-            regulatoryNotificationRequired:
-              input.regulatoryNotificationRequired !== undefined
-                ? input.regulatoryNotificationRequired
-                : existing.regulatoryNotificationRequired,
-            investigationNotes:
-              input.investigationNotes !== undefined
-                ? input.investigationNotes
-                : existing.investigationNotes,
-            rootCauseSummary:
-              input.rootCauseSummary !== undefined
-                ? input.rootCauseSummary
-                : existing.rootCauseSummary,
-            linkedHazardId:
-              input.linkedHazardId !== undefined
-                ? input.linkedHazardId
-                : existing.linkedHazardId,
-            linkedEnvironmentalAspectId:
-              input.linkedEnvironmentalAspectId !== undefined
-                ? input.linkedEnvironmentalAspectId
-                : existing.linkedEnvironmentalAspectId,
-            occurredAt:
-              input.occurredAt !== undefined ? input.occurredAt : existing.occurredAt,
-            legalHold:
-              input.legalHold !== undefined ? input.legalHold : existing.legalHold,
-            retainUntil:
-              input.retainUntil !== undefined ? input.retainUntil : existing.retainUntil,
-            rcaFiveWhys:
-              input.rcaFiveWhys !== undefined ? input.rcaFiveWhys : existing.rcaFiveWhys,
+            title: input.title,
+            description: input.description,
+            incidentType: input.incidentType as (typeof incidentTypeEnum.enumValues)[number] | undefined,
+            severity: input.severity as (typeof incidentSeverityEnum.enumValues)[number] | undefined,
+            siteId: input.siteId,
+            investigationOwnerUserId: input.investigationOwnerUserId,
+            externalPartyId: input.externalPartyId,
+            immediateActions: input.immediateActions,
+            regulatoryNotificationRequired: input.regulatoryNotificationRequired,
+            investigationNotes: input.investigationNotes,
+            rootCauseSummary: input.rootCauseSummary,
+            linkedHazardId: input.linkedHazardId,
+            linkedEnvironmentalAspectId: input.linkedEnvironmentalAspectId,
+            occurredAt: input.occurredAt,
+            legalHold: input.legalHold,
+            retainUntil: input.retainUntil,
+            rcaFiveWhys: input.rcaFiveWhys,
+            contributingFactors: input.contributingFactors,
             rcaFishbone:
               input.rcaFishbone !== undefined
                 ? normalizeRcaFishboneForStore(input.rcaFishbone)
-                : existing.rcaFishbone,
-            contributingFactors:
-              input.contributingFactors !== undefined
-                ? input.contributingFactors
-                : existing.contributingFactors,
+                : undefined,
             investigationBowTie:
               input.investigationBowTie !== undefined
                 ? finalizeInvestigationBowTieForStore(input.investigationBowTie)
-                : existing.investigationBowTie,
+                : undefined,
             investigationChronology:
               input.investigationChronology !== undefined
                 ? finalizeInvestigationChronologyForStore(input.investigationChronology)
-                : existing.investigationChronology,
+                : undefined,
             investigationCausalFactors:
               input.investigationCausalFactors !== undefined
                 ? finalizeInvestigationCausalFactorsForStore(input.investigationCausalFactors)
-                : existing.investigationCausalFactors,
+                : undefined,
             updatedAt: new Date(),
           })
-          .where(eq(incident.id, input.incidentId))
+          .where(and(eq(incident.id, input.incidentId), eq(incident.organizationId, input.organizationId)))
           .returning();
+
+        if (!updated) throw new TRPCError({ code: "NOT_FOUND", message: "Incident not found." });
 
         await writeAuditLog(tx, {
           organizationId: input.organizationId,

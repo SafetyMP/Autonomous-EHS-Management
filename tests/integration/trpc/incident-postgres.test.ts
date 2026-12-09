@@ -44,6 +44,23 @@ it.runIf(process.env.INCIDENT_POSTGRES_TEST === "1")("commits only the reviewed 
       const history = await db.select().from(auditLog).where(eq(auditLog.entityId, row.id));
       expect(history.map(entry => entry.action)).toEqual([competingChange === "close" ? "incident.update_status" : "incident.update"]);
     }
+
+    const [fresh] = await db.insert(incident).values({ organizationId: reviewer.org, status: "investigating",
+      title: "Unrelated edit", description: "Independent metadata test", rootCauseSummary: "Earlier cause recorded by investigator.",
+    }).returning();
+    if (!fresh) throw new Error("Missing incident fixture.");
+    const scope = { organizationId: reviewer.org, incidentId: fresh.id };
+    const checkedCause = "The closing reviewer recorded this more detailed cause.";
+    const staleEditor = caller({
+      select: db.select.bind(db),
+      transaction: async (...args: Parameters<typeof db.transaction>) => {
+        await other.update({ ...scope, rootCauseSummary: checkedCause, legalHold: true });
+        await other.updateStatus({ ...scope, status: "closed", closureJustification: "Closure reviewed with the corrected cause." });
+        return db.transaction(...args);
+      },
+    } as unknown as Db);
+    const updated = await staleEditor.update({ ...scope, title: "Retitled by investigator" });
+    expect(updated).toMatchObject({ status: "closed", title: "Retitled by investigator", rootCauseSummary: checkedCause, legalHold: true });
   } finally {
     await pool.end();
   }
