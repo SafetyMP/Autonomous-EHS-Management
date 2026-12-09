@@ -109,7 +109,7 @@ export const PERMISSIONS = {
 export type PermissionKey = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 
 export async function userHasPermission(
-  db: Db,
+  db: Pick<Db, "select">,
   userId: string,
   organizationId: string,
   key: PermissionKey,
@@ -132,7 +132,7 @@ export async function userHasPermission(
 }
 
 export async function assertPermission(
-  db: Db,
+  db: Pick<Db, "select">,
   userId: string,
   organizationId: string,
   key: PermissionKey,
