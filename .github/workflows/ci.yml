@@ -104,6 +104,8 @@ jobs:
       - run: npm ci
       - run: npm run db:migrate
       - run: npm run db:seed:ci
+      - name: Check incident closure under concurrent review
+        run: INCIDENT_POSTGRES_TEST=1 npm run test:unit -- tests/integration/trpc/incident-postgres.test.ts
       - name: Check concurrent corrective action transitions on PostgreSQL
         run: CAPA_POSTGRES_TEST=1 npm run test:unit -- tests/integration/trpc/capa-postgres.test.ts
       - name: Check controlled-document metadata writes on PostgreSQL
