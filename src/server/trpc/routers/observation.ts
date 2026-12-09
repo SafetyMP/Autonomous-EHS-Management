@@ -240,9 +240,8 @@ export const observationRouter = router({
             siteId: input.siteId === undefined ? existing.siteId : input.siteId,
             assigneeUserId: assigneeResolved,
             followUpDueAt: followUpResolved,
-            retainUntil:
-              input.retainUntil !== undefined ? (input.retainUntil ?? null) : existing.retainUntil,
-            legalHold: input.legalHold !== undefined ? input.legalHold : existing.legalHold,
+            retainUntil: input.retainUntil,
+            legalHold: input.legalHold,
             updatedAt: now,
           })
           .where(eq(safetyObservation.id, existing.id))

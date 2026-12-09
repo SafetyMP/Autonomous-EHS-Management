@@ -639,9 +639,8 @@ export const environmentalRegulatoryPermitRouter = router({
         const [upd] = await tx
           .update(environmentalRegulatoryPermit)
           .set({
-            retainUntil:
-              input.retainUntil !== undefined ? (input.retainUntil ?? null) : existing.retainUntil,
-            legalHold: input.legalHold !== undefined ? input.legalHold : existing.legalHold,
+            retainUntil: input.retainUntil,
+            legalHold: input.legalHold,
             updatedAt: new Date(),
           })
           .where(eq(environmentalRegulatoryPermit.id, existing.id))

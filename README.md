@@ -34,7 +34,7 @@ The full application is distributed as source releases and a [GHCR container](ht
 
 ## Lean verification
 
-The retention scheduler locks each candidate and rechecks its organization, hold, anonymization marker and deadline before acting. Deletion additionally requires a matching delete policy held through commit. The [Lean decision table](formal/Retention.lean) covers the scheduler’s preserve, anonymize and delete choices across its five record classes. The existing policy lookup uses organization and record class.
+The retention scheduler locks each candidate and rechecks its organization, hold, anonymization marker and deadline before acting. Deletion additionally requires a matching delete policy held through commit. The [Lean decision table](formal/Retention.lean) covers the scheduler’s preserve, anonymize and delete choices across its five record classes. Program record editors preserve omitted hold and deadline fields. The existing policy lookup uses organization and record class.
 
 The CAPA status mutation now reads its transition table from Lean. Every allowed update advances exactly one stage. Only a completed action can enter verification, and verified actions have no outgoing transition. The database enum types the table, and the existing workflow tests exercise every ordered pair through the application helper. [Mutation](src/server/trpc/routers/capa.ts) · [Proof and generator](formal/Capa.lean) · [Runtime tests](tests/unit/workflow/capaTransitions.test.ts)
 

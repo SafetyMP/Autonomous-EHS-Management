@@ -3,7 +3,9 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import { expect, it } from "vitest";
 import type { Db } from "@/server/db";
-import { auditLog, dataRetentionPolicy, incident, organization } from "@/server/db/schema";
+import { auditLog, authUser, dataRetentionPolicy, incident, membership, organization, safetyObservation } from "@/server/db/schema";
+import type { TRPCContext } from "@/server/trpc/context";
+import { observationRouter } from "@/server/trpc/routers/observation";
 import { runDataRetentionCron } from "@/server/services/dataRetention";
 
 it.runIf(process.env.RETENTION_POSTGRES_TEST === "1")("honors new holds, extensions and policy changes between selection and retention", async () => {
@@ -55,6 +57,34 @@ it.runIf(process.env.RETENTION_POSTGRES_TEST === "1")("honors new holds, extensi
     ].sort());
   } finally {
     await db.delete(organization).where(inArray(organization.id, [org, other]));
+    await pool.end();
+  }
+});
+
+it.runIf(process.env.RETENTION_POSTGRES_TEST === "1")("an unrelated observation edit preserves newly committed retention instructions", async () => {
+  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  const db = drizzle(pool);
+  const id = crypto.randomUUID();
+  try {
+    const [user] = await db.select({ id: authUser.id, org: membership.organizationId }).from(authUser)
+      .innerJoin(membership, eq(membership.userId, authUser.id)).where(eq(authUser.email, process.env.CI_E2E_USER_EMAIL!)).limit(1);
+    if (!user) throw new Error("Seed the CI reviewer before running the retention editor check.");
+    await db.insert(safetyObservation).values({ id, organizationId: user.org, reporterUserId: user.id, summary: "Synthetic observation" });
+    const caller = (conn: Db) => observationRouter.createCaller({ db: conn, ip: "127.0.0.1",
+      session: { user: { id: user.id } } as NonNullable<TRPCContext["session"]> });
+    const scope = { organizationId: user.org, observationId: id };
+    const future = new Date("2200-01-01T00:00:00Z");
+    const editor = caller({
+      select: db.select.bind(db),
+      transaction: async (...args: Parameters<typeof db.transaction>) => {
+        await caller(db as unknown as Db).update({ ...scope, legalHold: true, retainUntil: future });
+        return db.transaction(...args);
+      },
+    } as unknown as Db);
+    const saved = await editor.update({ ...scope, summary: "Reviewer corrected the summary" });
+    expect(saved).toMatchObject({ legalHold: true, retainUntil: future, summary: "Reviewer corrected the summary" });
+  } finally {
+    await db.delete(safetyObservation).where(eq(safetyObservation.id, id));
     await pool.end();
   }
 });

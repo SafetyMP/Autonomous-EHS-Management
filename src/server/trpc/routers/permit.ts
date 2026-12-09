@@ -218,9 +218,8 @@ export const permitRouter = router({
         const [upd] = await tx
           .update(workPermit)
           .set({
-            retainUntil:
-              input.retainUntil !== undefined ? (input.retainUntil ?? null) : existing.retainUntil,
-            legalHold: input.legalHold !== undefined ? input.legalHold : existing.legalHold,
+            retainUntil: input.retainUntil,
+            legalHold: input.legalHold,
             updatedAt: new Date(),
           })
           .where(eq(workPermit.id, existing.id))
