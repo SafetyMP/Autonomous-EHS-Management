@@ -17,7 +17,7 @@
   },
   "packageManager": "npm@10.9.2",
   "scripts": {
-    "verify:lean": "lean -DwarningAsError=true --run formal/Capa.lean",
+    "verify:lean": "lean -DwarningAsError=true --run formal/Capa.lean && lean -DwarningAsError=true --run formal/Approval.lean",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

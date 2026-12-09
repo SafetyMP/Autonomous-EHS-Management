@@ -1,5 +1,6 @@
 import { and, asc, desc, eq } from "drizzle-orm";
 import { z } from "zod";
+import { approvalDecision } from "@/lib/workflow/approvalDecision.generated";
 import { TRPCError } from "@trpc/server";
 import { PERMISSIONS, assertPermission, userHasPermission } from "@/lib/rbac";
 import {
@@ -366,92 +367,96 @@ export const approvalRouter = router({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      const [req] = await ctx.db
-        .select()
-        .from(approvalRequest)
-        .where(
-          and(
-            eq(approvalRequest.id, input.requestId),
-            eq(approvalRequest.organizationId, input.organizationId),
-          ),
-        )
-        .limit(1);
-
-      if (!req) {
-        throw new TRPCError({ code: "NOT_FOUND", message: "Approval request not found." });
-      }
-
-      if (req.entityType === "capa") {
-        await assertPermission(ctx.db, ctx.user.id, input.organizationId, PERMISSIONS.CAPA_APPROVE);
-      } else if (req.entityType === "work_permit") {
-        await assertPermission(
-          ctx.db,
-          ctx.user.id,
-          input.organizationId,
-          PERMISSIONS.WORK_PERMIT_APPROVE,
-        );
-      } else if (req.entityType === "environmental_regulatory_permit") {
-        await assertPermission(
-          ctx.db,
-          ctx.user.id,
-          input.organizationId,
-          PERMISSIONS.ENVIRONMENTAL_PERMIT_APPROVE,
-        );
-      } else if (req.entityType === "incident") {
-        await assertPermission(ctx.db, ctx.user.id, input.organizationId, PERMISSIONS.CAPA_APPROVE);
-      } else {
-        throw new TRPCError({
-          code: "BAD_REQUEST",
-          message: "Unsupported approval entity type.",
-        });
-      }
-
-      if (req.status !== "open") {
-        throw new TRPCError({
-          code: "BAD_REQUEST",
-          message: "This approval request is already resolved.",
-        });
-      }
-
-      const steps = await ctx.db
-        .select()
-        .from(approvalStep)
-        .where(eq(approvalStep.requestId, input.requestId))
-        .orderBy(asc(approvalStep.stepOrder));
-
-      const myPending = steps.find((s) => s.status === "pending" && s.approverUserId === ctx.user.id);
-
-      if (!myPending) {
-        throw new TRPCError({
-          code: "FORBIDDEN",
-          message: "You are not the pending approver on this request.",
-        });
-      }
-
-      const earlierPending = steps.some(
-        (s) => s.stepOrder < myPending.stepOrder && s.status === "pending",
-      );
-      if (earlierPending) {
-        throw new TRPCError({
-          code: "BAD_REQUEST",
-          message: "Earlier approval steps must be completed first.",
-        });
-      }
-
       return ctx.db.transaction(async (tx) => {
+        // Serialize decisions on the request before reading its ordered steps.
+        const [req] = await tx
+          .select()
+          .from(approvalRequest)
+          .where(
+            and(
+              eq(approvalRequest.id, input.requestId),
+              eq(approvalRequest.organizationId, input.organizationId),
+            ),
+          )
+          .limit(1)
+          .for("update");
+
+        if (!req) {
+          throw new TRPCError({ code: "NOT_FOUND", message: "Approval request not found." });
+        }
+
+        if (req.entityType === "capa") {
+          await assertPermission(tx, ctx.user.id, input.organizationId, PERMISSIONS.CAPA_APPROVE);
+        } else if (req.entityType === "work_permit") {
+          await assertPermission(
+            tx,
+            ctx.user.id,
+            input.organizationId,
+            PERMISSIONS.WORK_PERMIT_APPROVE,
+          );
+        } else if (req.entityType === "environmental_regulatory_permit") {
+          await assertPermission(
+            tx,
+            ctx.user.id,
+            input.organizationId,
+            PERMISSIONS.ENVIRONMENTAL_PERMIT_APPROVE,
+          );
+        } else if (req.entityType === "incident") {
+          await assertPermission(tx, ctx.user.id, input.organizationId, PERMISSIONS.CAPA_APPROVE);
+        } else {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Unsupported approval entity type.",
+          });
+        }
+
+        const permitted = approvalDecision[req.status];
+        if (!permitted) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "This approval request is already resolved.",
+          });
+        }
+
+        const steps = await tx
+          .select()
+          .from(approvalStep)
+          .where(eq(approvalStep.requestId, input.requestId))
+          .orderBy(asc(approvalStep.stepOrder));
+
+        const myPending = steps.find((s) => s.status === "pending" && s.approverUserId === ctx.user.id);
+
+        if (!myPending) {
+          throw new TRPCError({
+            code: "FORBIDDEN",
+            message: "You are not the pending approver on this request.",
+          });
+        }
+
+        const earlierPending = steps.some(
+          (s) => s.stepOrder < myPending.stepOrder && s.status === "pending",
+        );
+        if (earlierPending) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Earlier approval steps must be completed first.",
+          });
+        }
+        const morePending = steps.some((s) => s.id !== myPending.id && s.status === "pending");
+        const outcome = permitted[input.decision][morePending ? "more" : "last"];
         const now = new Date();
 
         await tx
           .update(approvalStep)
           .set({
-            status: input.decision === "approved" ? "approved" : "rejected",
+            status: input.decision,
             comment: input.comment?.trim() ?? null,
             decidedAt: now,
             updatedAt: now,
           })
           .where(eq(approvalStep.id, myPending.id));
 
-        if (input.decision === "rejected") {
+        if (outcome === "rejected") {
           await tx
             .update(approvalRequest)
             .set({
@@ -494,10 +499,7 @@ export const approvalRouter = router({
           return { status: "rejected" as const };
         }
 
-        const remaining = steps.filter((s) => s.id !== myPending.id && s.status === "pending");
-        const allDone = remaining.length === 0;
-
-        if (allDone) {
+        if (outcome === "approved") {
           await tx
             .update(approvalRequest)
             .set({
@@ -537,13 +539,13 @@ export const approvalRouter = router({
         await writeAuditLog(tx, {
           organizationId: input.organizationId,
           actorUserId: ctx.user.id,
-          action: allDone ? "approval.complete" : "approval.step_approved",
+          action: outcome === "approved" ? "approval.complete" : "approval.step_approved",
           entityType: "approval_request",
           entityId: req.id,
           payload: { entityType: req.entityType, entityId: req.entityId, stepOrder: myPending.stepOrder },
         });
 
-        return { status: allDone ? ("approved" as const) : ("open" as const) };
+        return { status: outcome };
       });
     }),
 });

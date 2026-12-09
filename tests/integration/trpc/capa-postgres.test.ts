@@ -3,9 +3,12 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import { expect, it } from "vitest";
 import type { Db } from "@/server/db";
-import { approvalRequest, auditLog, authUser, correctiveAction, membership, workflowTransition } from "@/server/db/schema";
+import { approvalRequest, approvalStep, auditLog, authUser, correctiveAction, environmentalRegulatoryPermit, membership, workflowTransition, workPermit } from "@/server/db/schema";
 import type { TRPCContext } from "@/server/trpc/context";
+import { approvalRouter } from "@/server/trpc/routers/approval";
 import { capaRouter } from "@/server/trpc/routers/capa";
+import { environmentalRegulatoryPermitRouter } from "@/server/trpc/routers/environmentalRegulatoryPermit";
+import { permitRouter } from "@/server/trpc/routers/permit";
 
 async function seededReviewer(db: ReturnType<typeof drizzle>) {
   const [reviewer] = await db.select({ id: authUser.id, org: membership.organizationId })
@@ -124,3 +127,110 @@ it.runIf(process.env.CAPA_POSTGRES_TEST === "1")("planning holds the plan approv
     await pool.end();
   }
 });
+
+it.runIf(process.env.CAPA_POSTGRES_TEST === "1")("competing final votes persist exactly one decision and audit event", async () => {
+  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  const db = drizzle(pool);
+  try {
+    const reviewer = await seededReviewer(db);
+    const [capa] = await db.insert(correctiveAction).values({
+      organizationId: reviewer.org, status: "pending_approval", title: "Conflicting decision fixture",
+    }).returning({ id: correctiveAction.id });
+    if (!capa) throw new Error("Could not insert the CAPA fixture.");
+    const [request] = await db.insert(approvalRequest).values({
+      organizationId: reviewer.org, entityType: "capa", entityId: capa.id, createdByUserId: reviewer.id,
+    }).returning({ id: approvalRequest.id });
+    if (!request) throw new Error("Could not insert the approval request.");
+    await db.insert(approvalStep).values({ requestId: request.id, approverUserId: reviewer.id, stepOrder: 1 });
+
+    let arrivals = 0;
+    let release!: () => void;
+    const bothEntered = new Promise<void>((resolve) => { release = resolve; });
+    const synchronized = {
+      select: db.select.bind(db),
+      transaction: async (...args: Parameters<typeof db.transaction>) => {
+        if (++arrivals === 2) release();
+        await bothEntered;
+        return db.transaction(...args);
+      },
+    } as unknown as Db;
+    const caller = approvalRouter.createCaller({
+      db: synchronized, ip: "127.0.0.1",
+      session: { user: { id: reviewer.id } } as NonNullable<TRPCContext["session"]>,
+    });
+    const votes = ["approved", "rejected"] as const;
+    const replies = await Promise.allSettled(votes.map((decision) => caller.decideRequest({
+      organizationId: reviewer.org, requestId: request.id, decision,
+    }).finally(release)));
+    expect(arrivals).toBe(2);
+    expect(replies.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    const winner = replies.findIndex((r) => r.status === "fulfilled");
+    expect(replies[winner]).toMatchObject({ value: { status: votes[winner] } });
+    expect(replies[1 - winner]).toMatchObject({ status: "rejected", reason: { code: "BAD_REQUEST" } });
+    const [stored] = await db.select().from(approvalRequest).where(eq(approvalRequest.id, request.id));
+    const [step] = await db.select().from(approvalStep).where(eq(approvalStep.requestId, request.id));
+    expect(stored?.status).toBe(votes[winner]);
+    expect(step?.status).toBe(votes[winner]);
+    const events = await db.select().from(auditLog).where(eq(auditLog.entityId, request.id));
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ actorUserId: reviewer.id, action: winner === 0 ? "approval.complete" : "approval.reject" });
+  } finally {
+    await pool.end();
+  }
+});
+
+it.runIf(process.env.CAPA_POSTGRES_TEST === "1").each(["work_permit", "environmental_regulatory_permit"] as const)(
+  "a stale %s withdrawal cannot supersede the final approval", async (entityType) => {
+    const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+    const db = drizzle(pool);
+    try {
+      const reviewer = await seededReviewer(db);
+      const [permit] = entityType === "work_permit"
+        ? await db.insert(workPermit).values({
+            organizationId: reviewer.org, requesterUserId: reviewer.id, status: "pending_approval",
+            title: "Concurrent work permit", workSummary: "Synthetic approval fixture",
+            validFrom: new Date(), validTo: new Date(Date.now() + 3_600_000),
+          }).returning({ id: workPermit.id })
+        : await db.insert(environmentalRegulatoryPermit).values({
+            organizationId: reviewer.org, status: "pending_approval", title: "Concurrent environmental permit",
+            permitIdentifier: "synthetic-approval-fixture",
+          }).returning({ id: environmentalRegulatoryPermit.id });
+      if (!permit) throw new Error("Could not insert the permit.");
+      const [request] = await db.insert(approvalRequest).values({
+        entityType, entityId: permit.id, organizationId: reviewer.org, createdByUserId: reviewer.id,
+      }).returning({ id: approvalRequest.id });
+      if (!request) throw new Error("Could not insert the approval request.");
+      await db.insert(approvalStep).values({ requestId: request.id, approverUserId: reviewer.id, stepOrder: 1 });
+
+      const ctx = {
+        db: db as unknown as Db, ip: "127.0.0.1",
+        session: { user: { id: reviewer.id } } as NonNullable<TRPCContext["session"]>,
+      };
+      // Interleave at transaction entry, after the withdrawal read a pending
+      // permit. Complete the actual approval before letting the stale write run.
+      const withdrawalCtx = { ...ctx, db: {
+        select: db.select.bind(db),
+        transaction: async (...args: Parameters<typeof db.transaction>) => {
+          await approvalRouter.createCaller(ctx).decideRequest({
+            organizationId: reviewer.org, requestId: request.id, decision: "approved",
+          });
+          return db.transaction(...args);
+        },
+      } as unknown as Db };
+      const input = { organizationId: reviewer.org, permitId: permit.id };
+      const withdrawal = entityType === "work_permit"
+        ? permitRouter.createCaller(withdrawalCtx).updateStatus({ ...input, toStatus: "cancelled" })
+        : environmentalRegulatoryPermitRouter.createCaller(withdrawalCtx).withdrawSubmission(input);
+      await expect(withdrawal).rejects.toMatchObject({ code: "CONFLICT" });
+      const [stored] = entityType === "work_permit"
+        ? await db.select({ status: workPermit.status }).from(workPermit).where(eq(workPermit.id, permit.id))
+        : await db.select({ status: environmentalRegulatoryPermit.status }).from(environmentalRegulatoryPermit)
+            .where(eq(environmentalRegulatoryPermit.id, permit.id));
+      expect(stored?.status).toBe("active");
+      const history = await db.select().from(auditLog).where(eq(auditLog.entityId, permit.id));
+      expect(history).toHaveLength(0);
+    } finally {
+      await pool.end();
+    }
+  },
+);
