@@ -430,8 +430,16 @@ export const environmentalRegulatoryPermitRouter = router({
         const [upd] = await tx
           .update(environmentalRegulatoryPermit)
           .set({ status: "draft", updatedAt: now })
-          .where(eq(environmentalRegulatoryPermit.id, existing.id))
+          .where(and(
+            eq(environmentalRegulatoryPermit.id, existing.id),
+            eq(environmentalRegulatoryPermit.organizationId, input.organizationId),
+            eq(environmentalRegulatoryPermit.status, "pending_approval"),
+          ))
           .returning();
+
+        if (!upd) {
+          throw new TRPCError({ code: "CONFLICT", message: "Permit status changed before withdrawal." });
+        }
 
         await writeAuditLog(tx, {
           organizationId: input.organizationId,

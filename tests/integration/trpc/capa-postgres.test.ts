@@ -3,10 +3,12 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import { expect, it } from "vitest";
 import type { Db } from "@/server/db";
-import { approvalRequest, approvalStep, auditLog, authUser, correctiveAction, membership, workflowTransition } from "@/server/db/schema";
+import { approvalRequest, approvalStep, auditLog, authUser, correctiveAction, environmentalRegulatoryPermit, membership, workflowTransition, workPermit } from "@/server/db/schema";
 import type { TRPCContext } from "@/server/trpc/context";
 import { approvalRouter } from "@/server/trpc/routers/approval";
 import { capaRouter } from "@/server/trpc/routers/capa";
+import { environmentalRegulatoryPermitRouter } from "@/server/trpc/routers/environmentalRegulatoryPermit";
+import { permitRouter } from "@/server/trpc/routers/permit";
 
 async function seededReviewer(db: ReturnType<typeof drizzle>) {
   const [reviewer] = await db.select({ id: authUser.id, org: membership.organizationId })
@@ -176,3 +178,59 @@ it.runIf(process.env.CAPA_POSTGRES_TEST === "1")("competing final votes persist 
     await pool.end();
   }
 });
+
+it.runIf(process.env.CAPA_POSTGRES_TEST === "1").each(["work_permit", "environmental_regulatory_permit"] as const)(
+  "a stale %s withdrawal cannot supersede the final approval", async (entityType) => {
+    const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+    const db = drizzle(pool);
+    try {
+      const reviewer = await seededReviewer(db);
+      const [permit] = entityType === "work_permit"
+        ? await db.insert(workPermit).values({
+            organizationId: reviewer.org, requesterUserId: reviewer.id, status: "pending_approval",
+            title: "Concurrent work permit", workSummary: "Synthetic approval fixture",
+            validFrom: new Date(), validTo: new Date(Date.now() + 3_600_000),
+          }).returning({ id: workPermit.id })
+        : await db.insert(environmentalRegulatoryPermit).values({
+            organizationId: reviewer.org, status: "pending_approval", title: "Concurrent environmental permit",
+            permitIdentifier: "synthetic-approval-fixture",
+          }).returning({ id: environmentalRegulatoryPermit.id });
+      if (!permit) throw new Error("Could not insert the permit.");
+      const [request] = await db.insert(approvalRequest).values({
+        entityType, entityId: permit.id, organizationId: reviewer.org, createdByUserId: reviewer.id,
+      }).returning({ id: approvalRequest.id });
+      if (!request) throw new Error("Could not insert the approval request.");
+      await db.insert(approvalStep).values({ requestId: request.id, approverUserId: reviewer.id, stepOrder: 1 });
+
+      const ctx = {
+        db: db as unknown as Db, ip: "127.0.0.1",
+        session: { user: { id: reviewer.id } } as NonNullable<TRPCContext["session"]>,
+      };
+      // Interleave at transaction entry, after the withdrawal read a pending
+      // permit. Complete the actual approval before letting the stale write run.
+      const withdrawalCtx = { ...ctx, db: {
+        select: db.select.bind(db),
+        transaction: async (...args: Parameters<typeof db.transaction>) => {
+          await approvalRouter.createCaller(ctx).decideRequest({
+            organizationId: reviewer.org, requestId: request.id, decision: "approved",
+          });
+          return db.transaction(...args);
+        },
+      } as unknown as Db };
+      const input = { organizationId: reviewer.org, permitId: permit.id };
+      const withdrawal = entityType === "work_permit"
+        ? permitRouter.createCaller(withdrawalCtx).updateStatus({ ...input, toStatus: "cancelled" })
+        : environmentalRegulatoryPermitRouter.createCaller(withdrawalCtx).withdrawSubmission(input);
+      await expect(withdrawal).rejects.toMatchObject({ code: "CONFLICT" });
+      const [stored] = entityType === "work_permit"
+        ? await db.select({ status: workPermit.status }).from(workPermit).where(eq(workPermit.id, permit.id))
+        : await db.select({ status: environmentalRegulatoryPermit.status }).from(environmentalRegulatoryPermit)
+            .where(eq(environmentalRegulatoryPermit.id, permit.id));
+      expect(stored?.status).toBe("active");
+      const history = await db.select().from(auditLog).where(eq(auditLog.entityId, permit.id));
+      expect(history).toHaveLength(0);
+    } finally {
+      await pool.end();
+    }
+  },
+);

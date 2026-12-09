@@ -404,7 +404,7 @@ export const permitRouter = router({
             );
         }
 
-        await tx
+        const [upd] = await tx
           .update(workPermit)
           .set({
             status: input.toStatus as (typeof workPermitStatusEnum.enumValues)[number],
@@ -415,13 +415,16 @@ export const permitRouter = router({
                 : existing.cancelReason,
             completedAt: input.toStatus === "completed" ? now : existing.completedAt,
           })
-          .where(eq(workPermit.id, existing.id));
+          .where(and(
+            eq(workPermit.id, existing.id),
+            eq(workPermit.organizationId, input.organizationId),
+            eq(workPermit.status, existing.status),
+          ))
+          .returning();
 
-        const [upd] = await tx
-          .select()
-          .from(workPermit)
-          .where(eq(workPermit.id, existing.id))
-          .limit(1);
+        if (!upd) {
+          throw new TRPCError({ code: "CONFLICT", message: "Permit status changed before the update." });
+        }
 
         await writeAuditLog(tx, {
           organizationId: input.organizationId,
