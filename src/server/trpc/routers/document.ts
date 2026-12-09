@@ -1,6 +1,7 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
+import { editableDocumentStatuses } from "@/lib/workflow/documentMetadata.generated";
 import { PERMISSIONS, assertPermission } from "@/lib/rbac";
 import { controlledDocument, documentStatusEnum } from "@/server/db/schema";
 import { writeAuditLog } from "@/server/services/audit";
@@ -127,44 +128,32 @@ export const documentRouter = router({
         PERMISSIONS.DOCUMENT_UPDATE,
       );
 
-      const [existing] = await ctx.db
-        .select()
-        .from(controlledDocument)
-        .where(
-          and(
-            eq(controlledDocument.id, input.documentId),
-            eq(controlledDocument.organizationId, input.organizationId),
-          ),
-        )
-        .limit(1);
-
-      if (!existing) {
-        throw new TRPCError({ code: "NOT_FOUND", message: "Document not found." });
-      }
-
-      if (existing.status === "obsolete") {
-        throw new TRPCError({
-          code: "BAD_REQUEST",
-          message: "Cannot edit an obsolete document.",
-        });
-      }
-
       return ctx.db.transaction(async (tx) => {
+        const scope = and(
+          eq(controlledDocument.id, input.documentId),
+          eq(controlledDocument.organizationId, input.organizationId),
+        );
         const [row] = await tx
           .update(controlledDocument)
+          // Drizzle omits undefined fields and writes explicitly supplied nulls.
           .set({
-            title: input.title ?? existing.title,
-            revision: input.revision ?? existing.revision,
-            effectiveDate:
-              input.effectiveDate !== undefined
-                ? input.effectiveDate
-                : existing.effectiveDate,
-            evidenceUrl:
-              input.evidenceUrl !== undefined ? input.evidenceUrl : existing.evidenceUrl,
+            title: input.title,
+            revision: input.revision,
+            effectiveDate: input.effectiveDate,
+            evidenceUrl: input.evidenceUrl,
             updatedAt: new Date(),
           })
-          .where(eq(controlledDocument.id, input.documentId))
+          .where(and(scope, inArray(controlledDocument.status, [...editableDocumentStatuses])))
           .returning();
+
+        if (!row) {
+          const [document] = await tx.select({ id: controlledDocument.id })
+            .from(controlledDocument).where(scope).limit(1);
+          if (!document) {
+            throw new TRPCError({ code: "NOT_FOUND", message: "Document not found." });
+          }
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Cannot edit an obsolete document." });
+        }
 
         await writeAuditLog(tx, {
           organizationId: input.organizationId,
@@ -172,7 +161,7 @@ export const documentRouter = router({
           action: "document.update_metadata",
           entityType: "controlled_document",
           entityId: input.documentId,
-          payload: { revision: row?.revision },
+          payload: { revision: row.revision },
         });
 
         return row;
