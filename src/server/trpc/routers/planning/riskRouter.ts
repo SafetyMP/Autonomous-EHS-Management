@@ -425,9 +425,8 @@ export const riskRouter = router({
         const [upd] = await tx
           .update(riskAssessment)
           .set({
-            retainUntil:
-              input.retainUntil !== undefined ? (input.retainUntil ?? null) : existing.retainUntil,
-            legalHold: input.legalHold !== undefined ? input.legalHold : existing.legalHold,
+            retainUntil: input.retainUntil,
+            legalHold: input.legalHold,
             updatedAt: new Date(),
           })
           .where(eq(riskAssessment.id, existing.id))

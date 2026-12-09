@@ -1,4 +1,5 @@
-import { and, eq, inArray, isNotNull, isNull, lte } from "drizzle-orm";
+import { retentionAction } from "@/lib/workflow/retention.generated";
+import { and, eq, isNull, lte } from "drizzle-orm";
 import type { Db } from "@/server/db";
 import {
   dataLifecycleRun,
@@ -15,28 +16,27 @@ import { writeAuditLog } from "@/server/services/audit";
 
 type Tx = Pick<Db, "insert" | "update" | "delete">;
 
-async function orgsWithDeletePolicy(
-  db: Db,
-  orgIds: string[],
-  recordClass:
-    | "incident_general"
-    | "safety_observation_program"
-    | "work_permit_program"
-    | "environmental_regulatory_permit_program"
-    | "risk_assessment_program",
-): Promise<Set<string>> {
-  if (orgIds.length === 0) return new Set();
-  const rows = await db
-    .select({ organizationId: dataRetentionPolicy.organizationId })
-    .from(dataRetentionPolicy)
-    .where(
-      and(
-        inArray(dataRetentionPolicy.organizationId, orgIds),
-        eq(dataRetentionPolicy.recordClass, recordClass),
-        eq(dataRetentionPolicy.action, "delete"),
-      ),
-    );
-  return new Set(rows.map((r) => r.organizationId));
+type RetainedTable = typeof incident | typeof safetyObservation | typeof workPermit |
+  typeof environmentalRegulatoryPermit | typeof riskAssessment;
+
+function dueForRetention(table: RetainedTable, cutoff: Date) {
+  // SQL NULL deadlines do not match <=. Keep full database timestamp precision.
+  return and(eq(table.legalHold, false), isNull(table.anonymizedAt), lte(table.retainUntil, cutoff));
+}
+
+async function lockedAction(tx: Pick<Db, "select">, table: RetainedTable,
+  row: { id: string; organizationId: string }, cutoff: Date,
+  recordClass: typeof dataRetentionPolicy.$inferSelect["recordClass"]) {
+  const [eligible] = await tx.select({ id: table.id }).from(table)
+    .where(and(eq(table.id, row.id), eq(table.organizationId, row.organizationId), dueForRetention(table, cutoff)))
+    .for("update");
+  if (!eligible) return retentionAction.ineligible.noPolicy;
+  // A delete policy must still exist when deletion commits. Competing edits wait for this lock.
+  const [policy] = await tx.select({ id: dataRetentionPolicy.id }).from(dataRetentionPolicy)
+    .where(and(eq(dataRetentionPolicy.organizationId, row.organizationId),
+      eq(dataRetentionPolicy.recordClass, recordClass), eq(dataRetentionPolicy.action, "delete")))
+    .limit(1).for("share");
+  return retentionAction.eligible[policy ? "deletePolicy" : "noPolicy"];
 }
 
 export async function anonymizeIncidentInTx(
@@ -270,23 +270,14 @@ export async function runDataRetentionCron(
       organizationId: incident.organizationId,
     })
     .from(incident)
-    .where(
-      and(
-        eq(incident.legalHold, false),
-        isNull(incident.anonymizedAt),
-        isNotNull(incident.retainUntil),
-        lte(incident.retainUntil, now),
-      ),
-    )
+    .where(dueForRetention(incident, now))
     .limit(batchSize);
 
-  const incidentOrgIds = [...new Set(incidentCandidates.map((c) => c.organizationId))];
-  const incidentDeleteOrgs = await orgsWithDeletePolicy(db, incidentOrgIds, "incident_general");
-
   for (const row of incidentCandidates) {
-    const shouldDelete = incidentDeleteOrgs.has(row.organizationId);
     await db.transaction(async (tx) => {
-      if (shouldDelete) {
+      const action = await lockedAction(tx, incident, row, now, "incident_general");
+      if (action === "preserve") return;
+      if (action === "delete") {
         await tx.delete(incident).where(eq(incident.id, row.id));
         deleted += 1;
         await writeAuditLog(tx, {
@@ -314,23 +305,14 @@ export async function runDataRetentionCron(
       organizationId: safetyObservation.organizationId,
     })
     .from(safetyObservation)
-    .where(
-      and(
-        eq(safetyObservation.legalHold, false),
-        isNull(safetyObservation.anonymizedAt),
-        isNotNull(safetyObservation.retainUntil),
-        lte(safetyObservation.retainUntil, now),
-      ),
-    )
+    .where(dueForRetention(safetyObservation, now))
     .limit(batchSize);
 
-  const obsOrgIds = [...new Set(observationCandidates.map((c) => c.organizationId))];
-  const obsDeleteOrgs = await orgsWithDeletePolicy(db, obsOrgIds, "safety_observation_program");
-
   for (const row of observationCandidates) {
-    const shouldDelete = obsDeleteOrgs.has(row.organizationId);
     await db.transaction(async (tx) => {
-      if (shouldDelete) {
+      const action = await lockedAction(tx, safetyObservation, row, now, "safety_observation_program");
+      if (action === "preserve") return;
+      if (action === "delete") {
         await tx.delete(safetyObservation).where(eq(safetyObservation.id, row.id));
         observationsDeleted += 1;
         await writeAuditLog(tx, {
@@ -358,23 +340,14 @@ export async function runDataRetentionCron(
       organizationId: workPermit.organizationId,
     })
     .from(workPermit)
-    .where(
-      and(
-        eq(workPermit.legalHold, false),
-        isNull(workPermit.anonymizedAt),
-        isNotNull(workPermit.retainUntil),
-        lte(workPermit.retainUntil, now),
-      ),
-    )
+    .where(dueForRetention(workPermit, now))
     .limit(batchSize);
 
-  const permitOrgIds = [...new Set(permitCandidates.map((c) => c.organizationId))];
-  const permitDeleteOrgs = await orgsWithDeletePolicy(db, permitOrgIds, "work_permit_program");
-
   for (const row of permitCandidates) {
-    const shouldDelete = permitDeleteOrgs.has(row.organizationId);
     await db.transaction(async (tx) => {
-      if (shouldDelete) {
+      const action = await lockedAction(tx, workPermit, row, now, "work_permit_program");
+      if (action === "preserve") return;
+      if (action === "delete") {
         await tx.delete(workPermit).where(eq(workPermit.id, row.id));
         permitsDeleted += 1;
         await writeAuditLog(tx, {
@@ -402,27 +375,14 @@ export async function runDataRetentionCron(
       organizationId: environmentalRegulatoryPermit.organizationId,
     })
     .from(environmentalRegulatoryPermit)
-    .where(
-      and(
-        eq(environmentalRegulatoryPermit.legalHold, false),
-        isNull(environmentalRegulatoryPermit.anonymizedAt),
-        isNotNull(environmentalRegulatoryPermit.retainUntil),
-        lte(environmentalRegulatoryPermit.retainUntil, now),
-      ),
-    )
+    .where(dueForRetention(environmentalRegulatoryPermit, now))
     .limit(batchSize);
 
-  const envPermitOrgIds = [...new Set(envPermitCandidates.map((c) => c.organizationId))];
-  const envPermitDeleteOrgs = await orgsWithDeletePolicy(
-    db,
-    envPermitOrgIds,
-    "environmental_regulatory_permit_program",
-  );
-
   for (const row of envPermitCandidates) {
-    const shouldDelete = envPermitDeleteOrgs.has(row.organizationId);
     await db.transaction(async (tx) => {
-      if (shouldDelete) {
+      const action = await lockedAction(tx, environmentalRegulatoryPermit, row, now, "environmental_regulatory_permit_program");
+      if (action === "preserve") return;
+      if (action === "delete") {
         await tx
           .delete(environmentalRegulatoryPermit)
           .where(eq(environmentalRegulatoryPermit.id, row.id));
@@ -452,23 +412,14 @@ export async function runDataRetentionCron(
       organizationId: riskAssessment.organizationId,
     })
     .from(riskAssessment)
-    .where(
-      and(
-        eq(riskAssessment.legalHold, false),
-        isNull(riskAssessment.anonymizedAt),
-        isNotNull(riskAssessment.retainUntil),
-        lte(riskAssessment.retainUntil, now),
-      ),
-    )
+    .where(dueForRetention(riskAssessment, now))
     .limit(batchSize);
 
-  const riskOrgIds = [...new Set(riskCandidates.map((c) => c.organizationId))];
-  const riskDeleteOrgs = await orgsWithDeletePolicy(db, riskOrgIds, "risk_assessment_program");
-
   for (const row of riskCandidates) {
-    const shouldDelete = riskDeleteOrgs.has(row.organizationId);
     await db.transaction(async (tx) => {
-      if (shouldDelete) {
+      const action = await lockedAction(tx, riskAssessment, row, now, "risk_assessment_program");
+      if (action === "preserve") return;
+      if (action === "delete") {
         await tx.delete(riskAssessmentStep).where(eq(riskAssessmentStep.riskAssessmentId, row.id));
         await tx.delete(riskAssessment).where(eq(riskAssessment.id, row.id));
         riskAssessmentsDeleted += 1;

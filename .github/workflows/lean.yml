@@ -13,3 +13,4 @@ jobs:
       - name: Install Elan
         run: sudo apt-get update -qq && sudo apt-get install -y elan
       - run: npm run verify:lean
+      - run: lean -DwarningAsError=true --run formal/Retention.lean
