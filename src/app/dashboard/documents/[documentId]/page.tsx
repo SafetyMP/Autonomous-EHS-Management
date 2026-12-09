@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import { useOrg } from "@/components/org-context";
+import { editableDocumentStatuses } from "@/lib/workflow/documentMetadata.generated";
 import {
   dfControlMt,
   dfLabel,
@@ -225,9 +226,10 @@ export default function DocumentDetailPage() {
         </div>
       </div>
 
-      {doc.status === "obsolete" ? (
+      {updateMeta.error && <p role="alert">{updateMeta.error.message}</p>}
+      {!editableDocumentStatuses.some((status) => status === doc.status) ? (
         <p className="text-sm text-amber-800">
-          This document is obsolete; metadata cannot be edited.
+          Metadata editing is unavailable for this document’s current status.
         </p>
       ) : (
         <DocumentMetadataForm
