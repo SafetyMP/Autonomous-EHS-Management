@@ -476,8 +476,17 @@ export const incidentRouter = router({
             status: input.status as (typeof incidentStatusEnum.enumValues)[number],
             updatedAt: new Date(),
           })
-          .where(eq(incident.id, input.incidentId))
+          .where(and(
+            eq(incident.id, input.incidentId),
+            eq(incident.organizationId, input.organizationId),
+            eq(incident.status, existing.status),
+            input.status === "closed" ? eq(incident.rootCauseSummary, existing.rootCauseSummary ?? "") : undefined,
+          ))
           .returning();
+
+        if (!updated) {
+          throw new TRPCError({ code: "CONFLICT", message: "Incident changed during review. Refresh and try again." });
+        }
 
         await tx.insert(workflowTransition).values({
           organizationId: input.organizationId,
