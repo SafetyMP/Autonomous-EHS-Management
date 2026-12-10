@@ -97,6 +97,8 @@ function traceSection() {
   return selection.section === "brief" ? "packet" : selection.section;
 }
 function updateLinks() {
+  const start = document.querySelector("[data-start-packet]");
+  if (start) start.href = link("case", { ...selection, packet: "evening", handoff: null, trial: "packet", phase: "source" }, "packet");
   for (const a of document.querySelectorAll("[data-section]"))
     a.href = link("case", selection, a.dataset.section);
   for (const a of document.querySelectorAll("[data-trace-link]"))

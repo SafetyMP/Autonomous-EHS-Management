@@ -91,7 +91,8 @@ export function renderBrief(container) {
     <header class="shift-hero">
       <div><p class="case-kicker">Corporate environment, health &amp; safety · Shift briefing</p>
         <h1>What happens to a safety fix after the shift changes?</h1>
-        <p>At North plant, two crews pack orders on the same conveyor. After a near miss, maintenance installs a guard where cartons pass from one belt to the next. The work order is marked complete. Maya Chen, the action owner, still needs to tell the EHS reviewer how the guard performs during a working shift.</p>
+        <p>At North plant, two crews pack orders on the same conveyor. After a near miss, maintenance installs a guard where cartons pass from one belt to the next. The work order is marked complete, but the day and evening shifts report different conditions. As shift coordinator, decide what Maya Chen should hand to the EHS reviewer.</p>
+        <p><a class="work-link shift-start" data-start-packet href="#/case?section=packet&amp;packet=evening">Start the shift handoff</a></p>
       </div>
       <figure class="brief-figure"><figcaption>North plant · Packaging line 3</figcaption>
         <div class="conveyor-drawing" role="img" aria-label="Two conveyor sections meet at a transfer point, the location of the reported near miss."><span class="guard-callout">Guard at transfer point</span><i class="transfer-guard"></i><i class="conveyor-box"></i><i class="conveyor-bed feed"></i><i class="conveyor-bed discharge"></i></div>
@@ -109,8 +110,8 @@ export function renderBrief(container) {
     </section>
     <section class="field-invite"><div><p class="case-kicker">Field assignment · River Distribution</p>
       <h2>Try gathering the evidence yourself</h2>
-      <p>Before opening Maya’s conveyor file, join the same EHS review exercise at a second site. After a near miss, the dock team marked a pedestrian crossing and changed where pallets are staged. You have 20 minutes per round. Where you go and which shift you visit determine what you can hand to the next person.</p></div>
-      <div><a class="work-link" data-section="round" href="#/case?section=round">Walk the dock</a><a data-section="packet" href="#/case?section=packet">Open Maya’s conveyor file</a></div>
+      <p>Try this separate exercise after Maya’s decision. After a near miss, the dock team marked a pedestrian crossing and changed where pallets are staged. You have 20 minutes per round. Where you go and which shift you visit determine what you can hand to the next person.</p></div>
+      <div><a data-section="round" href="#/case?section=round">Walk the dock</a></div>
     </section></article>`;
 }
 
@@ -119,7 +120,7 @@ function packetPage(action) {
       <header class="case-lead">
         <div class="handoff-bar"><span>Conveyor file · North plant</span><span>Packaging line 3</span></div>
         <h1>What can Alex verify about conveyor 3?</h1>
-        <p>The dock round shows why the time and place of an observation matter. Here Maya has a separate action. Read the dated record, decide who needs it next, then move the cutoff to see what another shift adds.</p>
+        <p>You’re coordinating the shift handoff. Read what maintenance and the operators reported, then decide whether to return the packet for follow-up or send it to Alex. Compare an earlier cutoff to see what evidence Alex would have lost.</p>
         <dl class="handoff-register">
           <div><dt>Near miss</dt><dd>${action.incident}</dd></div><div><dt>Corrective action</dt><dd>${action.id}</dd></div>
           <div><dt>Action owner</dt><dd>${action.owner}</dd></div><div><dt>Reviewer</dt><dd>${action.reviewer}</dd></div>
@@ -137,7 +138,7 @@ function packetPage(action) {
         </section></div>
         <div class="case-response"><p class="case-kicker">YOUR SHIFT HANDOFF</p><h3 id="case-decision">Who should receive the packet next?</h3>
           <div class="handoff-actions"><button type="button" data-handoff="returned">Return for evidence</button><button type="button" data-handoff="advanced">Send to ${action.reviewer}</button></div>
-          <div id="case-outcome" aria-live="polite"></div><button type="button" id="case-replay" hidden>Replay the handoff</button>
+          <div id="case-outcome" aria-live="polite"></div><a id="case-download" download="synthetic-CAPA-021-shift-note.txt" hidden>Download shift note</a><button type="button" id="case-replay" hidden>Replay the handoff</button>
         </div>
         <p class="trace-entry"><a data-trace-link href="#/technical">Trace this packet through verification →</a></p>
       </section>
@@ -195,15 +196,26 @@ export function renderPacket(container, selection, onChange) {
         "aria-pressed",
         String(selectedAction === button.dataset.handoff),
       );
+    const download = container.querySelector("#case-download");
+    download.hidden = !selectedAction;
     replay.hidden = !selectedAction;
     publish();
     if (!selectedAction) {
+      download.removeAttribute("href");
       outcome.textContent =
         "As shift coordinator, choose the packet’s next stop. Alex owns the final closure decision.";
       return;
     }
     const [title, consequence] = record[selectedAction];
     outcome.innerHTML = `<strong>${title}</strong><p>${consequence}</p><small>Modeled handoff · CAPA-021 stays “Ready for verification” in the source record.</small>`;
+    const note = [
+      `Synthetic shift handoff · ${action.id} · Conveyor 3`,
+      `Action owner: ${action.owner}. Closure reviewer: ${action.reviewer}.`,
+      `Simulated handoff: ${title}. ${consequence}`,
+      container.querySelector("#field-handoff-note").textContent,
+      "Source action stays Ready for verification. Nothing was submitted.",
+    ].join("\n\n");
+    download.href = `data:text/plain;charset=utf-8,${encodeURIComponent(note)}`;
   }
 
   function showPacket() {
