@@ -1,6 +1,6 @@
-# Case studies & pilot narratives
+# Fictional EHS pilot planning examples
 
-Synthetic and template materials for procurement and pilot planning. **Do not treat metrics as customer-approved** until [PUBLICATION.md](./PUBLICATION.md) workflow completes.
+Use these fictional examples to plan what a pilot should measure. The sites, dates and figures are invented; they are not anonymized customers, deployments or measured outcomes. See [the publication workflow](./PUBLICATION.md) before adding approved customer evidence.
 
 | Document | Audience question |
 |----------|-------------------|
