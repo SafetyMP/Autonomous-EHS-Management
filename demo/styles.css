@@ -899,3 +899,6 @@ footer a {
     justify-items: start;
   }
 }
+
+.field-handoff { margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid currentColor; }
+.field-handoff pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }

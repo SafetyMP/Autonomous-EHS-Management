@@ -1,3 +1,5 @@
+import { assessEffectiveness, effectivenessSummary, formatEffectivenessNote } from "./effectiveness.mjs";
+
 // The installation entry summarizes the bundled fixture. Both shift notes are fictional case evidence.
 const notes = [
   [
@@ -12,6 +14,10 @@ const notes = [
     "14 Nov 20:40 · Evening operator",
     "“At run end I saw the same guard sitting out of position.”",
   ],
+];
+const fieldChecks = [
+  { time: "2026-11-14T08:10", observer: "Day operator", reference: "CAPA-021/day", context: "Day shift", independent: true, result: "supports" },
+  { time: "2026-11-14T20:40", observer: "Evening operator", reference: "CAPA-021/evening", context: "Evening shift", independent: true, result: "concern" },
 ];
 const example = {
   installation: {
@@ -122,7 +128,13 @@ function packetPage(action) {
         <div><h2 id="packet-heading">Evidence at handoff</h2>
         <label for="case-packet">Evidence available to ${action.reviewer}</label>
         <select id="case-packet"><option value="installation">Packet through 13 November</option><option value="observation">Packet through 14 November, 08:10</option><option value="evening">Packet through 14 November, 20:40</option></select>
-        <dl id="case-excerpt" aria-label="Illustrative record excerpts"></dl></div>
+        <dl id="case-excerpt" aria-label="Illustrative record excerpts"></dl>
+        <section class="field-handoff" aria-labelledby="field-handoff-title">
+          <h3 id="field-handoff-title">Field-check handoff</h3>
+          <p id="field-handoff-summary" role="status"></p>
+          <details><summary>Read the draft note</summary><pre id="field-handoff-note"></pre></details>
+          <p>This handoff does not verify the action or authorize continued operation.</p>
+        </section></div>
         <div class="case-response"><p class="case-kicker">YOUR SHIFT HANDOFF</p><h3 id="case-decision">Who should receive the packet next?</h3>
           <div class="handoff-actions"><button type="button" data-handoff="returned">Return for evidence</button><button type="button" data-handoff="advanced">Send to ${action.reviewer}</button></div>
           <div id="case-outcome" aria-live="polite"></div><button type="button" id="case-replay" hidden>Replay the handoff</button>
@@ -205,6 +217,14 @@ export function renderPacket(container, selection, onChange) {
       )
       .join("");
 
+    const assessment = assessEffectiveness({
+      install: { reference: "CAPA-021/installation", completedAt: "2026-11-13T15:00", recordedBy: "Maya Chen" },
+      expectedCondition: "Guard stays in position at conveyor 3 during a working run",
+      requiredContexts: ["Day shift", "Evening shift"],
+      observations: fieldChecks.slice(0, record.count - 1),
+    });
+    container.querySelector("#field-handoff-summary").textContent = effectivenessSummary(assessment);
+    container.querySelector("#field-handoff-note").textContent = formatEffectivenessNote(assessment);
     showDecision();
   }
   packet.addEventListener("change", () => {

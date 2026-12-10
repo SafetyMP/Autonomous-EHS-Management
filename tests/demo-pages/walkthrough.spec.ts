@@ -323,3 +323,14 @@ test("a two-shift dock handover reflects visited stops and survives a round trip
   await fresh.locator("[data-round-reset]").click();
   await expect(fresh.locator("#dock-receipt")).toHaveCount(0);
 });
+
+test("the conveyor packet distinguishes completion, missing shift and a field concern without verifying the action", async ({ page }) => {
+  await page.goto("./#/case?section=packet");
+  const evidence = page.getByRole("region", { name: "Field-check handoff" });
+  await expect(evidence).toContainText("Day shift and Evening shift still need observations");
+  await page.locator("#case-packet").selectOption("observation");
+  await expect(evidence).toContainText("Evening shift still needs an observation");
+  await page.locator("#case-packet").selectOption("evening");
+  await expect(evidence).toContainText("A shift reported a concern");
+  await expect(evidence).toContainText("does not verify the action");
+});
