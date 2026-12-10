@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useId, useState } from "react";
 import { CapaSourcePanel, CapaStatusStepper } from "@/components/dashboard/capa-source-panel";
+import { EffectivenessPanel } from "@/components/dashboard/effectiveness-panel";
 import { EhsEvidenceRegistrySection } from "@/components/dashboard/ehs-evidence-registry-section";
 import { OrgSwitcher } from "@/components/org-switcher";
 import { useOrg } from "@/components/org-context";
@@ -196,6 +197,8 @@ function CapaDetailContent() {
                   : "The action is planned. Confirm ownership and begin work when ready."}
         </p>
       </section>
+
+      {capa.status === "completed" && <EffectivenessPanel key={`${org}/${capa.id}`} owner={ownerEmail} />}
 
       {next && capa.status !== "verified" ? (
         <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-6">

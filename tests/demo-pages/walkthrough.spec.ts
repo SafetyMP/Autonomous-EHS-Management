@@ -24,7 +24,7 @@ test("all six restored shift decisions follow the dated evidence", async ({
     "What happens to a safety fix",
   );
   await expect(page.locator("#case-packet")).toHaveCount(0);
-  await page.getByRole("link", { name: "Open Maya’s conveyor file" }).click();
+  await page.getByRole("link", { name: "Start the shift handoff" }).click();
   await expect(page.locator(".handoff-register")).toContainText("Maya Chen");
   await expect(page.locator("#case-excerpt")).toContainText(
     "logged the guard installation",
@@ -57,7 +57,7 @@ for (const width of [1440, 375]) {
     await expect(page.locator(".conveyor-drawing")).toHaveAccessibleName(
       /transfer point/,
     );
-    await page.getByRole("link", { name: "Open Maya’s conveyor file" }).click();
+    await page.getByRole("link", { name: "Start the shift handoff" }).click();
     await page.getByRole("link", { name: "Compare the pilot costs" }).click();
     await expect(page.locator("#case-totals")).toContainText("$12,500");
     await expect(page.locator("#case-totals")).toContainText("$9,600");
@@ -323,3 +323,43 @@ test("a two-shift dock handover reflects visited stops and survives a round trip
   await fresh.locator("[data-round-reset]").click();
   await expect(fresh.locator("#dock-receipt")).toHaveCount(0);
 });
+
+test("the conveyor packet distinguishes completion, missing shift and a field concern without verifying the action", async ({ page }) => {
+  await page.goto("./#/case?section=packet");
+  const evidence = page.getByRole("region", { name: "Field-check handoff" });
+  await expect(evidence).toContainText("Day shift and Evening shift still need observations");
+  await page.locator("#case-packet").selectOption("observation");
+  await expect(evidence).toContainText("Evening shift still needs an observation");
+  await page.locator("#case-packet").selectOption("evening");
+  await expect(evidence).toContainText("A shift reported a concern");
+  await expect(evidence).toContainText("does not verify the action");
+});
+
+for (const width of [375, 1280]) {
+  test(`the lead shift decision carries both observations into a bounded note at ${width}px`, async ({ page }) => {
+    const { readFile } = await import("node:fs/promises");
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("./");
+    await page.getByRole("link", { name: "Start the shift handoff" }).press("Enter");
+    await expect(page.locator("#case-packet")).toHaveValue("evening");
+    await expect(page.locator("#case-excerpt")).toContainText("Evening operator");
+    const link = page.getByRole("link", { name: "Download shift note" });
+    await expect(link).toHaveCount(0);
+    await page.getByRole("button", { name: "Send to Alex Morgan" }).press("Enter");
+    const [file] = await Promise.all([page.waitForEvent("download"), link.click()]);
+    const text = await readFile(await file.path(), "utf8");
+    expect(text).toMatch(/Synthetic.*CAPA-021/);
+    expect(text).toContain("CAPA-021/day");
+    expect(text).toContain("CAPA-021/evening");
+    expect(text).toContain("Alex holds closure review");
+    expect(text).toContain("Maya Chen");
+    expect(text).toContain("does not verify the action or authorize continued operation");
+    await page.locator("#case-packet").selectOption("installation");
+    await expect(link).toHaveCount(0);
+    await page.getByRole("button", { name: "Return for evidence" }).click();
+    const [other] = await Promise.all([page.waitForEvent("download"), link.click()]);
+    const reduced = await readFile(await other.path(), "utf8");
+    expect(reduced).not.toContain("CAPA-021/evening");
+    expect(reduced).toContain("Shift supervisor receives the evidence request");
+  });
+}

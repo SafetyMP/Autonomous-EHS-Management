@@ -1,5 +1,8 @@
 # EHS shift handoff and verification
 
+**Field-check handoff:** On Maya’s conveyor packet, switch from the installation-only record to the day observation and then to both shifts. The same drafting rules used in the connected action view show first two gaps, then one, then a reported concern. The note is synthetic and never changes the source record.
+
+
 [Open the North plant case](https://safetymp.github.io/Autonomous-EHS-Management/) or [trace a selected evening handoff](https://safetymp.github.io/Autonomous-EHS-Management/#/technical?handoff=advanced&trial=evening&phase=record).
 
 The landing brief introduces the EHS coordinator, maintenance, operators and closure reviewer. The issue is how a team follows a completed job across shifts and obtains working observations before it verifies a corrective action.
