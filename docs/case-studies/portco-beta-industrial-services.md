@@ -1,12 +1,12 @@
-# PortCo pilot — Beta Industrial Services (anonymized)
+# Fictional EHS pilot Beta: Can site updates reach the right incident team?
 
-> **GTM note:** Synthetic illustrative metrics for procurement conversations. Replace per [PUBLICATION.md](./PUBLICATION.md) before external use.
+> **Fictional planning example.** The site, dates, activities and figures are invented. This is not an anonymized customer case or evidence of measured results. Do not quote the figures as customer outcomes.
 
 **Site / scope:** Multi-site industrial services PortCo (3 plants) — HRIS sync + incident programme
 
-**Duration:** 2026-01-01 – 2026-04-30 (16 weeks)
+**Illustrative observation window:** 2026-01-01 – 2026-04-30 (16 weeks)
 
-## Baseline
+## Assumed baseline
 
 | Metric | Before |
 |--------|--------|
@@ -14,25 +14,25 @@
 | CAPA cycle (days) | 45 |
 | Contractor onboarding days (manual COI chase) | 12 |
 
-## Intervention
+## Proposed intervention
 
-- **Live date:** 2026-01-20 with Workday → iPaaS → HRIS v2 inbound webhook
-- **Modules used:** Incidents, observations, integrations event log, SCIM provisioning (staging)
-- **Training:** Plant EHS leads; IT operated connector mapping presets on `/dashboard/integrations`
+- **Assumed start:** 2026-01-20 with Workday → iPaaS → HRIS v2 inbound webhook
+- **Modules in the scenario:** Incidents, observations, integrations event log, SCIM provisioning (staging)
+- **Assumed training:** Plant EHS leads; IT operated connector mapping presets on `/dashboard/integrations`
 
-## Outcomes
+## Illustrative targets (not results)
 
-| Metric | After | Delta |
+| Metric | Target | Illustrative change |
 |--------|-------|-------|
 | Median incident closeout | 17 days | −39% |
 | CAPA cycle | 29 days | −36% |
 | Contractor onboarding days | 7 | −42% |
 
-## Narrative
+## What the pilot would test
 
-HRIS site updates for existing members reduced wrong-site incident routing. Contractor credential renewal queue gave security a single roster for expiring COI instead of spreadsheet tabs per vendor.
+Compare the current roster import and manual routing checklist with a shadow connector run. Measure wrong-site routing per eligible update and correction time. Stop for any cross-site data exposure; test contractor onboarding separately rather than attributing it to roster sync.
 
-## Evidence
+## Evidence to collect before making a claim
 
-- Integration NDJSON export used for PE operating partner quarterly review
+- Capture a sanitized integration event export for review, including incorrectly routed records.
 - **Not legal advice:** confirm HRIS/PII wording with counsel before external use.

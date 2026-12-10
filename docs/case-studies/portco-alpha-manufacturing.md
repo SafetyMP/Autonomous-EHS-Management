@@ -1,12 +1,12 @@
-# PortCo pilot — Alpha Manufacturing (anonymized)
+# Fictional EHS pilot Alpha: Can shift teams verify a repair without rebuilding the record?
 
-> **GTM note:** Synthetic illustrative metrics for procurement conversations. Replace with approved customer data and screenshots in `docs/case-studies/assets/` before external publication.
+> **Fictional planning example.** The site, dates, activities and figures are invented. This is not an anonymized customer case or evidence of measured results. Do not quote the figures as customer outcomes.
 
 **Site / scope:** Single plant, Midwest US — incident → CAPA → closure evidence
 
-**Duration:** 2025-11-01 – 2026-02-28 (16 weeks)
+**Illustrative observation window:** 2025-11-01 – 2026-02-28 (16 weeks)
 
-## Baseline
+## Assumed baseline
 
 | Metric | Before |
 |--------|--------|
@@ -14,25 +14,25 @@
 | CAPA cycle (days) | 52 |
 | Audit prep hours (est.) | 120 / quarter |
 
-## Intervention
+## Proposed intervention
 
-- **Live date:** 2025-11-15 on self-hosted Autonomous EHS (Apache 2.0, tenant Postgres)
-- **Modules used:** Incidents, CAPA, approvals, audit trail export, contractor credentials
-- **Training:** 2 desk sessions (EHS + supervisors); field observation intake via **mobile web** (no native app). **Offline outbox** used only when tenant enabled `NEXT_PUBLIC_FIELD_OUTBOX=1`—see [offline-field-outbox.md](../offline-field-outbox.md).
+- **Assumed start:** 2025-11-15 on self-hosted Autonomous EHS (Apache 2.0, tenant Postgres)
+- **Modules in the scenario:** Incidents, CAPA, approvals, audit trail export, contractor credentials
+- **Assumed training:** 2 desk sessions (EHS + supervisors); field observation intake via **mobile web** (no native app). **Offline outbox** used only when tenant enabled `NEXT_PUBLIC_FIELD_OUTBOX=1`—see [offline-field-outbox.md](../offline-field-outbox.md).
 
-## Outcomes
+## Illustrative targets (not results)
 
-| Metric | After | Delta |
+| Metric | Target | Illustrative change |
 |--------|-------|-------|
 | Median incident closeout | 19 days | −44% |
 | CAPA cycle | 31 days | −40% |
 | Audit prep hours | 68 / quarter | −43% |
 
-## Narrative
+## What the pilot would test
 
-Supervisors stopped chasing CAPA status in email threads; the action queue surfaced overdue approvals within 24 hours of breach. Internal audit sampled `audit_log` CSV exports instead of reconstructing timelines from SharePoint folders.
+Compare matched corrective actions with the email/shared-tracker workflow. Time review and count packets sent back for missing field observations. Faster closeout is not a win if unsupported closures increase.
 
-## Evidence
+## Evidence to collect before making a claim
 
 - Redacted command center and CAPA detail screenshots: `docs/case-studies/assets/` (placeholder — add on marketing approval)
 - **Not legal advice:** metrics are illustrative pilot targets for GTM materials; validate with customer data before publication.

@@ -1,12 +1,12 @@
-# PortCo pilot — Gamma contractor compliance wedge (anonymized)
+# Fictional EHS pilot Gamma: Can the gate clear eligible contractors faster without weakening credential checks?
 
-> **GTM note:** Synthetic illustrative metrics for procurement conversations. Replace per [PUBLICATION.md](./PUBLICATION.md) before external use.
+> **Fictional planning example.** The site, dates, activities and figures are invented. This is not an anonymized customer case or evidence of measured results. Do not quote the figures as customer outcomes.
 
 **Site / scope:** One chemical processing site — contractor & visitor credential programme only
 
-**Duration:** 2025-09-01 – 2025-12-15 (15 weeks)
+**Illustrative observation window:** 2025-09-01 – 2025-12-15 (15 weeks)
 
-## Baseline
+## Assumed baseline
 
 | Metric | Before |
 |--------|--------|
@@ -14,25 +14,25 @@
 | Expired COI on site (spot checks) | ~8% of active vendors |
 | Audit prep hours (contractor evidence) | 40 / quarter |
 
-## Intervention
+## Proposed intervention
 
-- **Live date:** 2025-09-22 — `/dashboard/contractors` renewal queue + operational webhooks to Teams
-- **Modules used:** External parties, credentials, reminders cron, operational webhooks
-- **Training:** Site admin + gate security; no full IMS cutover
+- **Assumed start:** 2025-09-22 — `/dashboard/contractors` renewal queue + operational webhooks to Teams
+- **Modules in the scenario:** External parties, credentials, reminders cron, operational webhooks
+- **Assumed training:** Site admin + gate security; no full IMS cutover
 
-## Outcomes
+## Illustrative targets (not results)
 
-| Metric | After | Delta |
+| Metric | Target | Illustrative change |
 |--------|-------|-------|
 | Contractor onboarding days | 6 | −57% |
 | Expired COI on site | &lt;2% | −75% rel. |
 | Audit prep hours | 18 / quarter | −55% |
 
-## Narrative
+## What the pilot would test
 
-The renewal queue became the daily stand-up list for vendor compliance. Webhook alerts for bulk credential expiry replaced manual calendar reminders.
+Compare the manual renewal list with a queue on comparable entry requests. Time onboarding and audit preparation, and count expired or unverifiable credentials at the gate. Faster entry is not a win if exception admission increases. The site retains gate authority.
 
-## Evidence
+## Evidence to collect before making a claim
 
 - Contractor portfolio summary tiles on `/dashboard/contractors`
 - **Not legal advice:** gate access policy remains customer-owned; product tracks evidence pointers only.
