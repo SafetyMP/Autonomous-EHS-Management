@@ -1,0 +1,264 @@
+.revision-case {
+  --pine: #173b35;
+  --moss: #41584d;
+  --sage: #e6efe7;
+  --rule: #c6d1c9;
+  --gutter: clamp(1.15rem, 3.5vw, 2.5rem);
+  color: var(--pine);
+}
+.revision-case .shift-hero {
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  padding: 1.65rem var(--gutter);
+}
+.revision-case h1 {
+  max-width: 24ch;
+  font-size: clamp(2rem, 3.7vw, 3.3rem);
+}
+.revision-case .case-kicker,
+.revision-key {
+  font-size: .82rem;
+  letter-spacing: .08em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.revision-case .brief-figure {
+  background: none;
+  padding: 0;
+  border: 0;
+}
+.revision-case figcaption {
+  text-align: center;
+  margin-bottom: .75rem;
+}
+.revision-desk {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #fff;
+  padding: 1.5rem var(--gutter);
+  gap: 1.1rem var(--gutter);
+}
+.revision-desk fieldset {
+  display: flex;
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: .6rem;
+}
+.revision-desk legend {
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: .6rem;
+}
+.revision-desk fieldset label {
+  cursor: pointer;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  padding: .8rem;
+  background: #fff;
+  border: 1px solid #7a8a80;
+  border-radius: 4px;
+  font-size: .86rem;
+  color: var(--moss);
+}
+.revision-desk fieldset strong {
+  color: var(--pine);
+  display: block;
+  font-size: 1rem;
+}
+.revision-desk fieldset label:has(:checked) {
+  border-color: var(--pine);
+  box-shadow: inset 0 0 0 1px var(--pine);
+  background: var(--sage);
+}
+.revision-desk input {
+  accent-color: var(--pine);
+  margin: .16rem 0;
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.revision-inputs > label {
+  display: block;
+  margin: 1rem 0 .32rem;
+  font-weight: 700;
+}
+.revision-desk select {
+  padding: .56rem;
+  min-height: 44px;
+  width: 100%;
+  color: var(--pine);
+  background: #fff;
+  border: 1px solid #7a8a80;
+  border-radius: 3px;
+}
+.revision-desk select:disabled {
+  cursor: default;
+  color: var(--moss);
+  background: #f3f4f1;
+  opacity: 1;
+}
+.revision-desk p {
+  margin: .3rem 0;
+}
+.revision-result {
+  padding: 1.25rem;
+  background: #f4f6f2;
+  border-top: 4px solid var(--pine);
+}
+.revision-result h2 {
+  margin: .9rem 0 .2rem;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+.revision-register {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: .9rem 0;
+  padding: .8rem 0;
+  border-block: 1px solid var(--rule);
+}
+.revision-register div + div {
+  border-left: 1px solid var(--rule);
+  padding-left: 1rem;
+}
+.revision-register dt {
+  font-weight: 700;
+}
+.revision-register dd {
+  margin: 0;
+}
+.revision-register dd + dd,
+.revision-result .revision-limit,
+.revision-inputs #shift-dispute {
+  color: var(--moss);
+  font-size: .9rem;
+  margin-top: .5rem;
+}
+.revision-result button {
+  border: 0;
+  margin: .5rem 0;
+}
+.revision-result button[hidden] {
+  display: none;
+}
+.revision-desk a,
+.revision-case .field-invite a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
+.revision-history,
+.revision-links {
+  grid-column: 1/-1;
+}
+.revision-history {
+  border-block: 1px solid var(--rule);
+}
+.revision-history summary {
+  font-weight: 700;
+  padding: .8rem 0;
+}
+.revision-log {
+  list-style: none;
+  padding: 0;
+}
+.revision-log li {
+  border-top: 1px solid #c6d1c9;
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: .3rem;
+  padding: .65rem 0;
+}
+.revision-links {
+  display: flex;
+  justify-content: space-between;
+  gap: .3rem 1.2rem;
+  flex-wrap: wrap;
+}
+#jump-to-evidence {
+  display: none;
+}
+#revision-summary:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 4px;
+}
+@media (max-width: 820px) {
+  #jump-to-evidence {
+    display: block;
+    width: 100%;
+    padding: .55rem;
+    min-height: 44px;
+    margin-top: .6rem;
+    text-align: left;
+    border: 0;
+    border-left: 4px solid #dfad47;
+    background: var(--pine);
+    color: white;
+    font-size: .92rem;
+    font-weight: 700;
+  }
+  #revision-summary {
+    scroll-margin-top: 1rem;
+  }
+  .revision-case .shift-hero,
+  .revision-desk,
+  .revision-log li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .revision-case .shift-hero {
+    gap: .5rem;
+    padding-block: 1rem;
+  }
+  .revision-case .conveyor-drawing {
+    height: 5.45rem;
+  }
+  .revision-case .conveyor-bed {
+    bottom: .45rem;
+  }
+  .revision-case .conveyor-box {
+    bottom: 1.6rem;
+  }
+  .revision-case .transfer-guard {
+    bottom: .2rem;
+  }
+  .revision-case .guard-callout::after {
+    height: .85rem;
+  }
+  .revision-case figcaption {
+    display: none;
+  }
+  .revision-result {
+    padding: .85rem;
+  }
+  .revision-desk {
+    padding-block: 1rem;
+    gap: .8rem;
+  }
+  .revision-desk fieldset label {
+    padding: .5rem;
+  }
+}
+@media (max-width: 430px) {
+  .revision-case {
+    --gutter: .9rem;
+  }
+  .revision-case h1 {
+    font-size: 1.65rem;
+    margin-block: .4rem .6rem;
+  }
+  .revision-desk fieldset label {
+    display: block;
+  }
+  .revision-desk select {
+    padding-inline: .2rem;
+  }
+  .revision-register div + div {
+    padding-left: .5rem;
+  }
+}

@@ -234,3 +234,67 @@ it.runIf(process.env.CAPA_POSTGRES_TEST === "1").each(["work_permit", "environme
     }
   },
 );
+
+it.runIf(process.env.CAPA_POSTGRES_TEST === "1")("shift history survives revision, conflicts and human follow-up without changing the CAPA", async () => {
+  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  const db = drizzle(pool);
+  try {
+    const { id, org } = await seededReviewer(db);
+    const [admin] = await db.select().from(membership).where(eq(membership.userId, id)).limit(1);
+    if (!admin) throw new Error("Missing seeded membership");
+    const observerId = crypto.randomUUID();
+    await db.insert(authUser).values({ id: observerId, email: observerId + "@ci.local", name: "Synthetic observer" });
+    await db.insert(membership).values({ userId: observerId, organizationId: org, roleId: admin.roleId });
+    const [action] = await db.insert(correctiveAction).values({
+      organizationId: org, status: "completed", title: "Revision fixture",
+    }).returning({ id: correctiveAction.id });
+    if (!action) throw new Error("Missing completed action");
+    const caller = (userId: string) => capaRouter.createCaller({
+      db: db as unknown as Db, ip: "127.0.0.1",
+      session: { user: { id: userId } } as NonNullable<TRPCContext["session"]>,
+    });
+    const reviewer = caller(id);
+    const observer = caller(observerId);
+    const packet = { organizationId: org, correctiveActionId: action.id };
+    const first = { ...packet, expectedVersion: 0, entry: { kind: "scope", condition: "Original condition" } } as const;
+    await expect(caller("not-a-member").recordShift(first)).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(reviewer.shiftHistory({ ...packet, organizationId: crypto.randomUUID() })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    const writes = await Promise.allSettled([reviewer.recordShift(first), reviewer.recordShift(first)]);
+    expect(writes.filter((item) => item.status === "fulfilled")).toHaveLength(1);
+    expect(writes.find((item) => item.status === "rejected")).toMatchObject({ reason: { code: "CONFLICT" } });
+
+    const observation = {
+      kind: "observe", shift: "Day", reference: "D1", note: "Day observer note", result: "supports",
+    } as const;
+    await expect(reviewer.recordShift({ ...packet, expectedVersion: 1, entry: observation }))
+      .rejects.toMatchObject({ code: "BAD_REQUEST" });
+    await observer.recordShift({ ...packet, expectedVersion: 1, entry: observation });
+    await observer.recordShift({ ...packet, expectedVersion: 2, entry: { ...observation, reference: "N1", shift: "Night" } });
+    const sign = { ...packet, expectedVersion: 3, entry: { kind: "review", note: "Both observations reviewed." } } as const;
+    await expect(observer.recordShift(sign)).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    await reviewer.recordShift(sign);
+    expect((await observer.shiftHistory(packet)).state.reviewed).toBe(true);
+    await observer.recordShift({ ...packet, expectedVersion: 4, entry: {
+      ...observation, reference: "C1", result: "concern", note: "Contrary observation received",
+    } });
+    expect((await reviewer.shiftHistory(packet)).state.reviewed).toBe(false);
+    await reviewer.recordShift({ ...packet, expectedVersion: 5, entry: { kind: "scope", condition: "Changed condition" } });
+    await expect(observer.recordShift({ ...packet, expectedVersion: 5, entry: { ...observation, reference: "old" } }))
+      .rejects.toMatchObject({ code: "CONFLICT" });
+    const { state, events } = await observer.shiftHistory(packet);
+    expect(state).toMatchObject({ revision: 2, missing: ["Day", "Night"], ready: false, reviewed: false });
+    expect(state.concerns.map((row) => row.reference)).toEqual(["C1"]);
+    expect(state.historical).toHaveLength(3);
+    expect(events[1]?.actor).toBe(observerId);
+    await reviewer.recordShift({ ...packet, expectedVersion: 6, entry: { kind: "resolve", reference: "C1", note: "See follow-up F1." } });
+    expect((await observer.shiftHistory(packet)).state.concerns).toEqual([]);
+    const log = await db.select().from(auditLog).where(eq(auditLog.entityId, action.id));
+    expect(log).toHaveLength(7);
+    expect(log.find((row) => row.action === "capa.shift_resolve")?.payload)
+      .toEqual({ sequence: 7, revision: 2, state: "collecting" });
+    const [stored] = await db.select().from(correctiveAction).where(eq(correctiveAction.id, action.id));
+    expect(stored).toMatchObject({ status: "completed", verificationNotes: null });
+  } finally {
+    await pool.end();
+  }
+});

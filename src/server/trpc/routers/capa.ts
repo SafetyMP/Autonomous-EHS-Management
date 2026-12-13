@@ -23,6 +23,7 @@ import { allowedCapaTransition } from "@/lib/workflow/capaTransitions";
 import { assertOrgMemberUserId } from "../assertOrgScoped";
 import { protectedMutation, protectedProcedure, router } from "../init";
 import { orgScope } from "../schemas/orgScope";
+import { recordShift, shiftHistory } from "./shiftReview";
 
 const capaStatuses = correctiveActionStatusEnum.enumValues;
 
@@ -45,6 +46,8 @@ function countCapaSources(input: {
 }
 
 export const capaRouter = router({
+  shiftHistory,
+  recordShift,
   list: protectedProcedure.input(orgScope).query(async ({ ctx, input }) => {
     await assertPermission(
       ctx.db,

@@ -4,7 +4,7 @@
 [![Pages demo](https://github.com/SafetyMP/Autonomous-EHS-Management/actions/workflows/pages-demo.yml/badge.svg?branch=main)](https://github.com/SafetyMP/Autonomous-EHS-Management/actions/workflows/pages-demo.yml)
 [![License: Apache-2.0](docs/assets/badges/license-apache-2.0.svg)](LICENSE)
 
-Autonomous EHS helps corporate safety teams investigate incidents, assign corrective and preventive actions (CAPA), and verify the results. The self-hosted application stores records in PostgreSQL. Authorized people decide when to close work. Optional AI can suggest wording.
+When the condition under review changes, which shift observations still apply? Autonomous EHS helps safety teams keep each observation with its original condition and carry open concerns into the next review. The self-hosted application stores records in PostgreSQL. Authorized people decide when to close work. Optional AI can suggest wording.
 
 **[Try the walkthrough](https://safetymp.github.io/Autonomous-EHS-Management/)** · [Run locally](#run-the-demo) · [Documentation](docs/README.md) · [Releases](https://github.com/SafetyMP/Autonomous-EHS-Management/releases) · [Container](https://github.com/SafetyMP/Autonomous-EHS-Management/pkgs/container/autonomous-ehs-management%2Fehs-web)
 
@@ -16,7 +16,9 @@ Autonomous EHS helps corporate safety teams investigate incidents, assign correc
 | Try a real status change | [Run the demo](#run-the-demo) | Local application with authentication, a seeded database and permission checks. |
 | Deploy the full application | [Self-hosting guide](docs/self-host-quickstart.md) | Configure your database, identity, backups and workers. Pin a published container SHA or digest. |
 
-In the walkthrough, collect observations from different shifts at River Distribution. Then open [Maya’s conveyor case](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=packet) and decide whether the observations show that a repair worked. Drafting a handoff leaves the action’s status unchanged.
+[Compare two conditions](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=revision) for the same conveyor action. Switch from idle to loaded operation. Both original observations stay in history. Add both new shifts, surface a conflicting earlier note and see why the reviewer still needs follow-up. [Run this with saved records](docs/shift-evidence.md).
+
+In the [dock walkthrough](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=round), collect observations from different shifts at River Distribution. Then open [Maya’s conveyor case](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=packet) and decide whether the observations show that a repair worked. Drafting a handoff leaves the action’s status unchanged.
 
 The [Pages workflow](.github/workflows/pages-demo.yml) publishes only [`demo/`](demo/). See [walkthrough scope and pilot assumptions](docs/github-pages-demo.md) and the [interactive technical guide](https://safetymp.github.io/Autonomous-EHS-Management/#/technical).
 
@@ -76,6 +78,7 @@ See the [user manual](docs/user-manual-ehs-console.md) for incidence-rate report
 
 | Question | Source | Check |
 | --- | --- | --- |
+| Which observations apply now? | [Revision checks](demo/revision-review.mjs) and [saved events](src/server/trpc/routers/shiftReview.ts) | [Compare with a tracker](tests/unit/revision-review.test.ts) |
 | What did the next shift receive? | [Dock round model](demo/field-round.js) | [Replay the evening handoff](https://safetymp.github.io/Autonomous-EHS-Management/#/technical?handoff=advanced&trial=evening&phase=record) |
 | Can this action advance? | [Transition rules](src/lib/workflow/capaTransitions.ts) | [Transition tests](tests/unit/workflow/capaTransitions.test.ts) |
 | Which verification was saved? | [CAPA mutation](src/server/trpc/routers/capa.ts) and [schema](src/server/db/schema.ts) | [Concurrent requests](tests/integration/trpc/capa-verification.test.ts) |

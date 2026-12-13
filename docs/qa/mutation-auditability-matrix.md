@@ -132,6 +132,7 @@ These paths are **outside** the tRPC router file-level CI gate. Acknowledge them
 | Router file | Notable mutations | `writeAuditLog` | Gaps / notes | Priority |
 |-------------|-------------------|-----------------|--------------|----------|
 | [`capa.ts`](../../src/server/trpc/routers/capa.ts) | `create`, `updateStatus`, `assignOwner` | **Y** | Includes `capa.create` on insert path. | P2 |
+| [`shiftReview.ts`](../../src/server/trpc/routers/shiftReview.ts) | `capa.recordShift` | **Y** | Each scope, observation, resolution or review appends a shift transition and a matching audit event in one transaction. | P2 |
 
 ### `permit.ts` (work permits / PTW)
 
