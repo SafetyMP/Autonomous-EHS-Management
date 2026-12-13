@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
-import { Suspense, useId, useState } from "react";
+import { Suspense, useState } from "react";
 import { CapaSourcePanel, CapaStatusStepper } from "@/components/dashboard/capa-source-panel";
 import { VerificationBrief } from "@/components/dashboard/verification-brief";
 import { ShiftReviewPanel } from "@/components/dashboard/shift-review-panel";
@@ -62,8 +62,6 @@ function CapaDetailContent() {
   const capaId = typeof params.capaId === "string" ? params.capaId : null;
   const { organizationId } = useOrg();
   const org = organizationId ?? "";
-  const verifyNotesId = useId();
-  const [verifyNotes, setVerifyNotes] = useState("");
   const [verifyTarget, setVerifyTarget] = useState<string | null>(null);
   const [savedMessage, setSavedMessage] = useState<string | null>(null);
 
@@ -86,7 +84,6 @@ function CapaDetailContent() {
       await utils.capa.shiftHistory.invalidate({ organizationId: org, correctiveActionId: capaId! });
       setSavedMessage("Corrective action status saved.");
       setVerifyTarget(null);
-      setVerifyNotes("");
     },
   });
 
@@ -212,55 +209,26 @@ function CapaDetailContent() {
       {next && capa.status !== "verified" ? (
         <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-6">
           <h2 className={dfSectionHeading}>Workflow actions</h2>
-          {updateStatus.error ? (
+          {!showVerify && updateStatus.error ? (
             <p role="alert" className="mt-3 text-sm text-red-800">{updateStatus.error.message}</p>
           ) : null}
           {capa.status === "completed" && showVerify ? (
-            <form
-              className="mt-3 space-y-3"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSavedMessage(null);
-                updateStatus.mutate({
-                  organizationId: org,
-                  correctiveActionId: capa.id,
-                  status: "verified",
-                  verificationNotes: verifyNotes,
-                });
-              }}
-            >
-              <VerificationBrief key={org + "/" + capa.id} organizationId={org} correctiveActionId={capa.id} />
-              <label className="block text-sm font-semibold text-zinc-900" htmlFor={verifyNotesId}>
-                Effectiveness / verification notes (min 20 characters)
-              </label>
-              <textarea
-                id={verifyNotesId}
-                required
-                minLength={20}
-                rows={4}
-                className={dfControl}
-                value={verifyNotes}
-                onChange={(e) => setVerifyNotes(e.target.value)}
-              />
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="submit"
-                  disabled={updateStatus.isPending}
-                  aria-busy={updateStatus.isPending}
-                  className="btn-primary"
-                >
-                  {updateStatus.isPending ? "Saving…" : "Confirm verification"}
-                </button>
-                <button
-                  type="button"
-                  className="min-h-11 rounded-md border border-zinc-300 px-4 py-2 text-sm font-semibold"
-                  disabled={updateStatus.isPending}
-                  onClick={() => setVerifyTarget(null)}
-                >
-                  Cancel
-                </button>
-              </div>
-            </form>
+            <VerificationBrief key={org + "/" + capa.id} organizationId={org} correctiveActionId={capa.id}
+              controls={{
+                label: "Confirm verification", pending: updateStatus.isPending,
+                error: updateStatus.error?.message,
+                onConfirm: (expectedShiftVersion, verificationNotes) => {
+                  setSavedMessage(null);
+                  updateStatus.mutate({
+                    organizationId: org, correctiveActionId: capa.id, status: "verified",
+                    expectedShiftVersion, verificationNotes,
+                  });
+                },
+                onCancel: () => {
+                  updateStatus.reset();
+                  setVerifyTarget(null);
+                },
+              }} />
           ) : (
             <button
               type="button"
@@ -272,7 +240,7 @@ function CapaDetailContent() {
               aria-busy={updateStatus.isPending}
               onClick={() => {
                 if (capa.status === "completed") {
-                  setVerifyNotes("");
+                  updateStatus.reset();
                   setVerifyTarget(org + "/" + capa.id);
                   return;
                 }

@@ -59,16 +59,26 @@ test.describe("core spine CAPA lifecycle (@smoke)", () => {
     await page.getByLabel("Condition 1 and work record reference").fill("Idle line · WO-1");
     await page.getByRole("button", { name: "Issue condition 1" }).click();
     await expect(page.getByText("Saved entry 1 for condition 1.")).toBeVisible();
+    // The shared query will update under the draft when the shift editor
+    // appends entry 2. An acknowledgement of entry 1 must never carry over.
+    await page.getByRole("button", { name: /^Verify effectiveness$/ }).click();
+    const draft = page.getByLabel(/Effectiveness \/ verification notes/i);
+    const text = "Playwright verification notes confirming corrective action effectiveness.";
+    await draft.fill(text);
+    await page.getByLabel("I checked the shift file through entry #1.").check();
     await page.getByText("Issue a revised condition").click();
     await page.getByLabel("Condition 2 and work record reference").fill("Loaded line · WO-1");
     await page.getByRole("button", { name: "Issue condition 2" }).click();
     await expect(page.getByText("Saved entry 2 for condition 2.")).toBeVisible();
     await expect(page.locator('[data-capa-status="completed"]')).toBeVisible();
 
-    await page.getByRole("button", { name: /^Verify effectiveness$/ }).click();
-    await page
-      .getByLabel(/Effectiveness \/ verification notes/i)
-      .fill("Playwright verification notes confirming corrective action effectiveness.");
+    const fresh = page.getByLabel("I checked the shift file through entry #2.");
+    await expect(fresh).toBeVisible();
+    await expect(fresh).not.toBeChecked();
+    await expect(draft).toHaveValue(text);
+    await page.getByRole("button", { name: /^Confirm verification$/ }).click();
+    await expect(fresh).toBeFocused();
+    await fresh.check();
     await page.getByRole("button", { name: /^Confirm verification$/ }).click();
     await expect(page.locator('[data-capa-status="verified"]')).toBeVisible({ timeout: 30_000 });
     await page.reload();

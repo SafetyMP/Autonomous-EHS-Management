@@ -1,6 +1,6 @@
 import { action } from "./case.js";
 import { reviewedExample, history } from "./revision-case.js";
-import { verificationBrief } from "./revision-review.mjs";
+import { matchesShiftVersion, verificationBrief } from "./revision-review.mjs";
 
 const options = {
   late: "A late concern",
@@ -34,6 +34,20 @@ function refresh(events, update) {
         : "I saw the guard in place on Line 3 during the second packing run." });
   }
   return { entries, brief: verificationBrief(action.id, entries) };
+}
+
+// This is a local rehearsal. A matching sequence never decides effectiveness.
+function decision(brief, draft, choice) {
+  const matches = brief && matchesShiftVersion(draft, brief.sequence);
+  const [heading, reason] = !brief
+    ? ["Pause the handoff", "The read failed. Keep the notes and retry before making a decision."]
+    : matches
+      ? ["The entries still match", "Alex can consider the draft. Matching entries alone cannot establish that the repair worked."]
+      : ["Verification would stop", `Alex checked entry ${draft}. The file now ends at entry ${brief.sequence}. The application keeps the draft open and saves no verification.`];
+  const response = choice === "try"
+    ? heading
+    : matches ? "A second read is optional here" : "Good call. Keep the file open.";
+  return `<strong>${response}</strong><p>${reason}</p>`;
 }
 
 function result(brief) {
@@ -70,7 +84,7 @@ export function renderRefresh(main, selection, save) {
       <h2>${packet ? "Refreshed packet" : "Earlier snapshot only"} · November 2026 · UTC</h2>
       ${!packet ? `<p>${checked ? "The latest packet could not be read." : "No refresh requested."}</p>` : ""}
       ${history(packet?.entries ?? events)}
-      <p>The <a href="https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/demo/revision-review.mjs">shared evaluator</a> reads fictional entries here. The application checks authenticated records separately. Verification remains a human decision.</p>
+      <p>The <a href="https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/demo/revision-review.mjs">shared evaluator</a> reads fictional entries here. The application locks the action at save, reads the current entry count and compares it with the file Alex acknowledged. A mismatch stops the save. Verification remains a human decision.</p>
     </article>`;
     return;
   }
@@ -78,7 +92,7 @@ export function renderRefresh(main, selection, save) {
     <header class="shift-hero">
       <div><p class="case-kicker">North plant · ${action.id} · 17 November</p>
         <h1>Does Alex have the latest evidence?</h1>
-        <p>At 21:30, Alex reviewed both crews’ accounts of the conveyor repair. Verification would freeze the shift packet. Check what happened while Alex was drafting the notes.</p>
+        <p>You’re covering the shift change. Alex reviewed the conveyor repair at 21:30. Verification freezes the file. Can Alex still use that draft?</p>
       </div>
       <div class="refresh-prior"><strong>Earlier snapshot · 21:30 UTC</strong>
         <p>Condition ${prior.revision} · Review at entry ${prior.lastReview}</p>
@@ -92,11 +106,19 @@ export function renderRefresh(main, selection, save) {
         <select id="shift-update">${Object.entries(options).map(([value, label]) =>
           `<option value="${value}">${label}</option>`).join("")}</select>
         <button type="button" class="work-link" id="refresh-packet" aria-controls="packet-delta">Check for changes</button>
-        <p>Each trial starts with the same earlier snapshot. Only the simulated response changes.</p>
+        <p>Each rehearsal starts at entry 8. Nothing is submitted.</p>
       </div>
       <div class="revision-result">
         <div id="packet-delta" role="status" aria-atomic="true"></div>
-        <p class="revision-limit">This check cannot verify the repair, close the action or prevent a later change.</p>
+        <div id="draft-choice" hidden>
+          <h3>What would you tell Alex?</h3>
+          <div class="draft-actions">
+            <button type="button" data-choice="try">Try the 21:30 draft</button>
+            <button type="button" data-choice="wait">Pause and recheck</button>
+          </div>
+          <div id="draft-feedback" role="status" aria-atomic="true"></div>
+        </div>
+        <p class="revision-limit">This simulation cannot verify the repair or close the action.</p>
       </div>
       <div class="revision-links"><a data-trace-link href="#/technical?section=refresh">Trace the packet history</a>
         <a data-section="revision" href="#/case?section=revision">Return to the revision check</a></div>
@@ -104,9 +126,22 @@ export function renderRefresh(main, selection, save) {
   </article>`;
   const menu = main.querySelector("#shift-update");
   const delta = main.querySelector("#packet-delta");
+  const choices = main.querySelector("#draft-choice");
+  const feedback = main.querySelector("#draft-feedback");
+  for (const button of choices.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      const trial = selection.refresh;
+      if (!trial.checked) return;
+      const brief = refresh(events, trial.update)?.brief;
+      feedback.innerHTML = decision(brief, prior.sequence, button.dataset.choice);
+      feedback.scrollIntoView({ block: "nearest" });
+    });
+  }
   menu.value = update;
   function draw() {
     const trial = selection.refresh;
+    choices.hidden = !trial.checked;
+    feedback.textContent = "";
     delta.innerHTML = trial.checked
       ? result(refresh(events, trial.update)?.brief)
       : "<h2>Latest packet not checked</h2><p>Compare the latest entries with the 21:30 review. Which notes would Alex need to revisit?</p>";
@@ -118,7 +153,7 @@ export function renderRefresh(main, selection, save) {
   main.querySelector("#refresh-packet").addEventListener("click", () => {
     save({ refresh: { update: menu.value, checked: true } });
     draw();
-    delta.scrollIntoView({ block: "nearest" });
+    delta.parentElement.scrollIntoView({ block: "nearest" });
   });
   draw();
 }

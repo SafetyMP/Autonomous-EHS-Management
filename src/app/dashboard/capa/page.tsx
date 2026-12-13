@@ -2,7 +2,7 @@
 
 import type { inferRouterOutputs } from "@trpc/server";
 import Link from "next/link";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { VerificationBrief } from "@/components/dashboard/verification-brief";
 import { EhsEvidenceRegistrySection } from "@/components/dashboard/ehs-evidence-registry-section";
 import { OrgSwitcher } from "@/components/org-switcher";
@@ -130,7 +130,6 @@ function CapaIsoLinks({
 }
 
 export default function CapaPage() {
-  const verifyNotesFieldId = useId();
   const { organizationId } = useOrg();
   const utils = trpc.useUtils();
   const [title, setTitle] = useState("");
@@ -142,7 +141,6 @@ export default function CapaPage() {
   const [auditFindingId, setAuditFindingId] = useState("");
   const [verifyTarget, setVerifyTarget] = useState<{ org: string; id: string } | null>(null);
   const verifyCapaId = verifyTarget && verifyTarget.org === organizationId ? verifyTarget.id : null;
-  const [verifyNotes, setVerifyNotes] = useState("");
   const [advancingId, setAdvancingId] = useState<string | null>(null);
   const [newOwnerUserId, setNewOwnerUserId] = useState("");
   const [capaInitialFlow, setCapaInitialFlow] = useState<"planned" | "pending_approval">("planned");
@@ -703,57 +701,22 @@ export default function CapaPage() {
               Verify effectiveness
             </h2>
             <p className="mt-2 text-base text-zinc-700">
-              Record how you confirmed the corrective action works (min. 20 characters). This is
-              stored on the CAPA and in the audit trail.
+              Record how you confirmed the corrective action works. Notes stay on the action.
+              The audit trail records the shift file version.
             </p>
-            <VerificationBrief key={organizationId + "/" + verifyCapaId} organizationId={organizationId} correctiveActionId={verifyCapaId} />
-            <label htmlFor={verifyNotesFieldId} className={`${labelClass} mt-4`}>
-              Verification notes
-            </label>
-            <textarea
-              id={verifyNotesFieldId}
-              className={`${textareaClass} min-h-[8rem]`}
-              value={verifyNotes}
-              onChange={(e) => setVerifyNotes(e.target.value)}
-              placeholder="e.g. 30-day follow-up inspection; no recurrence; interviews with area lead…"
-            />
-            <div className="mt-4 flex flex-wrap gap-3">
-              <button
-                type="button"
-                className={primaryBtn}
-                aria-busy={updateStatus.isPending}
-                disabled={updateStatus.isPending || verifyNotes.trim().length < 20}
-                onClick={() => {
-                  updateStatus.mutate(
-                    {
-                      organizationId,
-                      correctiveActionId: verifyCapaId,
-                      status: "verified",
-                      verificationNotes: verifyNotes.trim(),
-                    },
-                    {
-                      onSuccess: () => {
-                        setVerifyTarget(null);
-                        setVerifyNotes("");
-                      },
-                    },
-                  );
-                }}
-              >
-                Mark verified
-              </button>
-              <button
-                type="button"
-                className={secondaryBtn}
-                disabled={updateStatus.isPending}
-                onClick={() => {
-                  setVerifyTarget(null);
-                  setVerifyNotes("");
-                }}
-              >
-                Cancel
-              </button>
-            </div>
+            <VerificationBrief key={organizationId + "/" + verifyCapaId} organizationId={organizationId}
+              correctiveActionId={verifyCapaId} controls={{
+                label: "Mark verified", pending: updateStatus.isPending,
+                error: updateStatus.error?.message,
+                onConfirm: (expectedShiftVersion, verificationNotes) => updateStatus.mutate(
+                  {
+                    organizationId, correctiveActionId: verifyCapaId, status: "verified",
+                    expectedShiftVersion, verificationNotes,
+                  },
+                  { onSuccess: () => setVerifyTarget(null) },
+                ),
+                onCancel: () => setVerifyTarget(null),
+              }} />
           </div>
         </div>
       ) : null}
@@ -976,7 +939,7 @@ export default function CapaPage() {
                           if (!next) return;
                           if (next === "verified") {
                             setVerifyTarget({ org: organizationId, id: c.id });
-                            setVerifyNotes("");
+                            updateStatus.reset();
                             return;
                           }
                           setAdvancingId(c.id);

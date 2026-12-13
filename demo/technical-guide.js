@@ -53,7 +53,7 @@ function trialResult(fixture, abbreviated) {
   return {
     source: fixture.field,
     check: eligible
-      ? `This example assumes CAPA update permission in the action’s organization. The reviewer submits “${note}” and the permitted completed → verified change passes the note-length check.`
+      ? `This example assumes CAPA update permission in the action’s organization and an unchanged shift file. The reviewer submits “${note}” and the permitted completed → verified change passes the note-length check.`
       : `The reviewer submits “${note}”. Verification requires at least 20 characters after trimming. The request is rejected.`,
     record: eligible
       ? "Eligible transition · The full application would save the verifier and notes on the action, add a transition, and log an audit event in the same PostgreSQL transaction."
@@ -125,7 +125,7 @@ const componentNotes = {
     source +
     'src/server/db/schema.ts#L1034-L1053">Action record fields</a>',
   check:
-    'People judge whether a control worked in the field. If a reviewer requests verification, the server checks their permission in the organization, the allowed change of status and the verification notes. <a href="' +
+    'People judge whether a control worked in the field. If a reviewer requests verification, the server checks their permission in the organization, the allowed change of status, the shift file version and the verification notes. <a href="' +
     source +
     'src/server/trpc/routers/capa.ts#L541-L620">Verification checks</a>',
   record:

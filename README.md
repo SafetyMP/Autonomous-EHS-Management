@@ -18,7 +18,7 @@ Autonomous EHS helps safety teams spot gaps before they close a repair and avoid
 | Try a real status change | [Run the demo](#run-the-demo) | Local application with authentication, a seeded database and permission checks. |
 | Deploy the full application | [Self-hosting guide](docs/self-host-quickstart.md) | Configure your database, identity, backups and workers. Pin a published container SHA or digest. |
 
-What if the night shift challenges a record after the reviewer has read it? [Recheck the packet](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=refresh). Compare the earlier review with a late concern, a new supporting note or the same condition issued again. In the application, both verification forms can reload the saved entries before the reviewer makes a decision. This read does not lock the packet.
+What if the night shift challenges a record after the reviewer has read it? [Recheck the packet](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=refresh). As the shift lead, try Alex’s 21:30 draft after a concern arrives, then try it again with no new entries. In the application, the reviewer can keep writing while the team adds observations. If the shift file has changed when the reviewer saves, verification stops and the draft stays open for review.
 
 In the conveyor case, add both shifts’ observations from a loaded run, surface a conflicting earlier note and see why the reviewer still needs follow-up. [Run this with saved records](docs/shift-evidence.md).
 

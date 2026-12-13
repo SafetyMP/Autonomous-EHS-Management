@@ -14,7 +14,7 @@ const notes = "12345678901234567890";
 
 // Exercise the real procedure and compile its Drizzle WHERE clause. An empty
 // RETURNING result represents a row whose status changed since the initial read.
-function review(rowStillCurrent: boolean, permission = true) {
+function review(rowStillCurrent: boolean, permission = true, count = 0) {
   const reads = createListEntityFakeDb({
     rbacHit: permission,
     entityTable: correctiveAction,
@@ -30,14 +30,36 @@ function review(rowStillCurrent: boolean, permission = true) {
       return { returning: async () => rowStillCurrent ? [change] : [] };
     },
   }));
-  const tx = { update: () => ({ set }), insert };
+  const lock = vi.fn(async () => [{ status: "completed" }]);
+  const update = vi.fn(() => ({ set }));
+  const tx = {
+    update, insert,
+    select: () => ({ from: (table: unknown) => ({
+      where: (guard: SQL) => {
+        const query = new PgDialect().sqlToQuery(guard);
+        if (table === correctiveAction) {
+          expect(query.params).toEqual([correctiveActionId, organizationId]);
+          return { limit: () => ({ for: lock }) };
+        }
+        expect(table).toBe(workflowTransition);
+        expect(lock).toHaveBeenCalledWith("update");
+        expect(query.params).toEqual([organizationId, "capa_shift_review", correctiveActionId]);
+        return Array.from({ length: count }, (_, i) => ({
+          actor, notes: JSON.stringify({
+            format: 1, sequence: i + 1, revision: i + 1, at: "2026-11-17T21:42:00Z",
+            entry: { kind: "scope", condition: "Same text each time" },
+          }),
+        }));
+      },
+    }) }),
+  };
   const transaction = vi.fn(async (apply: (db: typeof tx) => Promise<unknown>) => apply(tx));
   const caller = capaRouter.createCaller({
     db: { ...reads, transaction } as unknown as TRPCContext["db"],
     session: { user: { id: actor } } as NonNullable<TRPCContext["session"]>,
     ip: "127.0.0.1",
   });
-  return { caller, insert, values, transaction };
+  return { caller, insert, values, transaction, update };
 }
 
 describe("CAPA verification commit", () => {
@@ -48,6 +70,20 @@ describe("CAPA verification commit", () => {
     expect(insert.mock.calls).toEqual([[workflowTransition], [auditLog]]);
     expect(values.mock.calls[0]?.[0]).toMatchObject({ fromStatus: "completed", toStatus: "verified", actorUserId: actor });
     expect(values.mock.calls[1]?.[0]).toMatchObject({ action: "capa.update_status", actorUserId: actor });
+  });
+
+  it.each([undefined, 0, 1, 3])("stops a stale or absent sequence (%s) before any writes", async (expectedShiftVersion) => {
+    const { caller, update, insert } = review(true, true, 2);
+    await expect(caller.updateStatus({ ...request, expectedShiftVersion, verificationNotes: notes }))
+      .rejects.toMatchObject({ code: "CONFLICT", message: expect.stringContaining("Shift evidence changed") });
+    expect(update).not.toHaveBeenCalled();
+    expect(insert).not.toHaveBeenCalled();
+  });
+
+  it.each([0, 1, 2])("records exactly the sequence seen (%i) without requiring completed shift coverage", async (version) => {
+    const { caller, values } = review(true, true, version);
+    await caller.updateStatus({ ...request, expectedShiftVersion: version, verificationNotes: notes });
+    expect(values.mock.calls[1]?.[0]).toMatchObject({ payload: { verified: true, shiftVersion: version } });
   });
 
   it("refuses a note that trims below the threshold before writing", async () => {

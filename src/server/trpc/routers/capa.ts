@@ -23,7 +23,7 @@ import { allowedCapaTransition } from "@/lib/workflow/capaTransitions";
 import { assertOrgMemberUserId } from "../assertOrgScoped";
 import { protectedMutation, protectedProcedure, router } from "../init";
 import { orgScope } from "../schemas/orgScope";
-import { recordShift, shiftHistory } from "./shiftReview";
+import { checkVerificationVersion, recordShift, shiftHistory } from "./shiftReview";
 
 const capaStatuses = correctiveActionStatusEnum.enumValues;
 
@@ -542,8 +542,9 @@ export const capaRouter = router({
   updateStatus: protectedMutation
     .input(
       orgScope.extend({
-        correctiveActionId: z.string().uuid(),
+        correctiveActionId: z.string().uuid().toLowerCase(),
         status: z.enum(capaStatuses),
+        expectedShiftVersion: z.number().int().nonnegative().optional(),
         verificationNotes: z.string().min(minVerificationNoteUnits).max(20_000).optional(),
       }),
     )
@@ -593,6 +594,13 @@ export const capaRouter = router({
       }
 
       return ctx.db.transaction(async (tx) => {
+        // Legacy callers can verify actions with no shift packet. A missing
+        // version must never mean "use whatever is currently on file".
+        const shiftVersion = input.expectedShiftVersion ?? 0;
+        if (evidence === "verificationNotes") {
+          await checkVerificationVersion(tx, input, shiftVersion);
+        }
+
         // Keep the selected approval valid until this status change commits.
         if (evidence === "approvedPlan") {
           const [approved] = await tx
@@ -663,7 +671,7 @@ export const capaRouter = router({
           payload: {
             from: existing.status,
             to: input.status,
-            ...(input.status === "verified" ? { verified: true } : {}),
+            ...(input.status === "verified" ? { verified: true, shiftVersion } : {}),
           },
         });
 

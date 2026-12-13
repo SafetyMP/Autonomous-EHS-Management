@@ -287,3 +287,38 @@
 .refresh-desk .revision-result p + p {
   margin-top: .8rem;
 }
+
+#draft-choice {
+  margin-top: 1rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--rule);
+}
+#draft-choice h3 {
+  margin: 0 0 .65rem;
+  font-size: 1.08rem;
+}
+.draft-actions {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.draft-actions button {
+  flex: 1 1 11rem;
+  color: var(--pine);
+  border: 1px solid var(--pine);
+  border-radius: 4px;
+  background: white;
+  font-weight: 650;
+  min-height: 44px;
+  padding: .55rem;
+  margin: 0;
+}
+.draft-actions button:hover {
+  background: var(--sage);
+}
+#draft-feedback:not(:empty) {
+  margin-top: .85rem;
+  padding: .8rem;
+  background: var(--sage);
+  border-left: 3px solid var(--pine);
+}
