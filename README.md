@@ -80,6 +80,8 @@ cp .env.demo.example .env.local
 
 Before starting, edit `.env.local`: set a unique `BETTER_AUTH_SECRET` of at least 32 characters and change `DEMO_ADMIN_PASSWORD`. Keep the supplied local database URL on **127.0.0.1:5433** and `DATABASE_USE_PG=1`.
 
+**Upgrading a local database?** Read the [PostgreSQL migration guide](docs/postgres-upgrade.md) before starting the new image. Existing Debian volumes require a logical restore.
+
 ```bash
 npm run demo:up
 npm run dev

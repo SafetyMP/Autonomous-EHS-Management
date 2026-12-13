@@ -10,6 +10,8 @@ The [GitHub Pages walkthrough](./github-pages-demo.md) is a separate read-only s
 
 ## Prerequisites
 
+For an existing Docker Compose database, follow the [PostgreSQL migration guide](./postgres-upgrade.md) before rebuilding.
+
 - **PostgreSQL 15+** with pgvector available and migrations applied (`npm run db:migrate` against your `DATABASE_URL`). Set `DATABASE_USE_PG=1` for standard PostgreSQL. Omit it for Neon serverless.
 - **Secrets** satisfying [`src/lib/env.ts`](../src/lib/env.ts): at minimum `DATABASE_URL`, `BETTER_AUTH_SECRET` (32+ chars), `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`.
 - **Rate-limit backend outside development:** configure valid `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. The production image requires these even when running on localhost; the startup guard does not treat localhost as development. Keep the guard enabled.
