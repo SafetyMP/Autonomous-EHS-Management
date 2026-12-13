@@ -3,6 +3,7 @@
 import type { inferRouterOutputs } from "@trpc/server";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
+import { VerificationBrief } from "@/components/dashboard/verification-brief";
 import { EhsEvidenceRegistrySection } from "@/components/dashboard/ehs-evidence-registry-section";
 import { OrgSwitcher } from "@/components/org-switcher";
 import { useOrg } from "@/components/org-context";
@@ -139,7 +140,8 @@ export default function CapaPage() {
   const [incidentId, setIncidentId] = useState("");
   const [auditIdForFinding, setAuditIdForFinding] = useState("");
   const [auditFindingId, setAuditFindingId] = useState("");
-  const [verifyCapaId, setVerifyCapaId] = useState<string | null>(null);
+  const [verifyTarget, setVerifyTarget] = useState<{ org: string; id: string } | null>(null);
+  const verifyCapaId = verifyTarget && verifyTarget.org === organizationId ? verifyTarget.id : null;
   const [verifyNotes, setVerifyNotes] = useState("");
   const [advancingId, setAdvancingId] = useState<string | null>(null);
   const [newOwnerUserId, setNewOwnerUserId] = useState("");
@@ -696,7 +698,7 @@ export default function CapaPage() {
           aria-modal="true"
           aria-labelledby="verify-capa-title"
         >
-          <div className="w-full max-w-lg rounded-lg border border-zinc-200 bg-white p-6 shadow-lg">
+          <div className="max-h-full w-full max-w-lg overflow-y-auto rounded-lg border border-zinc-200 bg-white p-6 shadow-lg">
             <h2 id="verify-capa-title" className="text-lg font-semibold text-zinc-900">
               Verify effectiveness
             </h2>
@@ -704,6 +706,7 @@ export default function CapaPage() {
               Record how you confirmed the corrective action works (min. 20 characters). This is
               stored on the CAPA and in the audit trail.
             </p>
+            <VerificationBrief key={organizationId + "/" + verifyCapaId} organizationId={organizationId} correctiveActionId={verifyCapaId} />
             <label htmlFor={verifyNotesFieldId} className={`${labelClass} mt-4`}>
               Verification notes
             </label>
@@ -730,7 +733,7 @@ export default function CapaPage() {
                     },
                     {
                       onSuccess: () => {
-                        setVerifyCapaId(null);
+                        setVerifyTarget(null);
                         setVerifyNotes("");
                       },
                     },
@@ -744,7 +747,7 @@ export default function CapaPage() {
                 className={secondaryBtn}
                 disabled={updateStatus.isPending}
                 onClick={() => {
-                  setVerifyCapaId(null);
+                  setVerifyTarget(null);
                   setVerifyNotes("");
                 }}
               >
@@ -972,7 +975,7 @@ export default function CapaPage() {
                           const next = nextCapaStatus(c.status);
                           if (!next) return;
                           if (next === "verified") {
-                            setVerifyCapaId(c.id);
+                            setVerifyTarget({ org: organizationId, id: c.id });
                             setVerifyNotes("");
                             return;
                           }

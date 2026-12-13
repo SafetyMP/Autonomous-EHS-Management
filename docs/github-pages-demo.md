@@ -13,6 +13,12 @@ Each selection loads a complete synthetic event sequence. Changing an input repl
 
 A simple per-shift checklist would count the two original notes for both conditions. A tracker with an explicit revision column, separate current and historical observations and a register of unresolved concerns can make the same distinctions as this example. Compare missed concerns, stale notes counted as current and handoff time using the same records before choosing a tool.
 
+## Review a change before verification
+
+[Open the refresh check](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=refresh). Alex reviewed entry 8 at 21:30. Choose **Check for changes** and compare the incoming note with the earlier review. Try a supporting observation, a reissued condition, no change and a failed refresh. The technical guide shows the sequence behind the selected response.
+
+The walkthrough runs the same [advisory calculation](../demo/revision-review.mjs) as the verification forms on fictional records. In the [application](shift-evidence.md), the form reads the saved packet for the selected action. A refresh cannot guarantee that evidence will remain unchanged through submission.
+
 ## Earlier shift handoff and dock round
 
 On Maya’s original conveyor packet, switch from the installation-only record to the day observation and then to both shifts. The drafting rules show first two gaps, then one, then a reported concern. The note is synthetic and never changes the source record.

@@ -10,9 +10,19 @@ In **Actions & approvals → Corrective actions**, open a completed action. Use 
 2. Observers sign in separately, open the same action and record their own shift, a unique observation ID, what they saw and when. Support must come from someone other than the condition issuer. A concern can come from the issuer too. The saved time records when the entry was made. Check original field times and observer independence against the source records.
 3. A reviewer other than the reporting person follows up on each open concern, citing the observation ID and the evidence for the resolution. A later revision never resolves a concern on its own.
 4. Once both shifts have supplied support and every concern has a recorded resolution, an authorized person outside the current observer list can record the packet review. A new observation reopens it. A new condition also moves all previous observations to history and requires both shifts again.
-5. Check the latest packet and any outstanding concerns with the team before using the separate **Verify effectiveness** form. Verification still uses its own human decision and notes. It does not require a shift packet or check its revision. Once verified, the action and its shift packet remain read-only. Escalate outstanding issues to the supervisor and record necessary follow-up as separate work.
+5. Open **Verify effectiveness** from the register or action details. Check **Shift evidence at verification** with the team before making a decision. The form displays a snapshot. The separate verification mutation uses the reviewer’s decision and notes. It does not require a shift packet or check its revision. Once verified, the action and its shift packet remain read-only. Escalate outstanding issues to the supervisor and record necessary follow-up as separate work.
 
 Use record references instead of personal information. The packet carries no attachments. Verify the references in the original source. The public demo simulates the steps with fixed fictional records and never writes to a server.
+
+## Check again while drafting verification notes
+
+[Try five simulated refreshes](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=refresh). In the application, opening either verification form requests the saved history for this organization and action. Choose **Check for changes** to read it again without losing draft notes. The time shown is when the browser received the snapshot. Entry numbers determine the order.
+
+- Expand **Changes since review** to compare later entries with the last recorded packet review. With no previous review, **Entries awaiting review** shows the whole history. An extra supporting note still needs review. A new issue with identical wording needs fresh support from both shifts.
+- Compare missing shifts with open concern IDs, including any from earlier conditions. On the action page, **Shift evidence review** provides the full record and follow-up controls.
+- An empty history means no packet was recorded. An unavailable read establishes nothing. The form hides the prior result while checking or after a failed refresh. Retry or ask the team about the original records.
+
+This is a point-in-time aid. A new entry can arrive after the read and before the reviewer submits notes. The form does not prevent verification, record a separate sign-off or attach the snapshot to the audit trail.
 
 ## Access and history
 

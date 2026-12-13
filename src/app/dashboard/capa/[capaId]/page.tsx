@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useId, useState } from "react";
 import { CapaSourcePanel, CapaStatusStepper } from "@/components/dashboard/capa-source-panel";
+import { VerificationBrief } from "@/components/dashboard/verification-brief";
 import { ShiftReviewPanel } from "@/components/dashboard/shift-review-panel";
 import { EffectivenessPanel } from "@/components/dashboard/effectiveness-panel";
 import { EhsEvidenceRegistrySection } from "@/components/dashboard/ehs-evidence-registry-section";
@@ -63,7 +64,7 @@ function CapaDetailContent() {
   const org = organizationId ?? "";
   const verifyNotesId = useId();
   const [verifyNotes, setVerifyNotes] = useState("");
-  const [showVerify, setShowVerify] = useState(false);
+  const [verifyTarget, setVerifyTarget] = useState<string | null>(null);
   const [savedMessage, setSavedMessage] = useState<string | null>(null);
 
   const utils = trpc.useUtils();
@@ -84,7 +85,7 @@ function CapaDetailContent() {
       void utils.capa.list.invalidate({ organizationId: org });
       await utils.capa.shiftHistory.invalidate({ organizationId: org, correctiveActionId: capaId! });
       setSavedMessage("Corrective action status saved.");
-      setShowVerify(false);
+      setVerifyTarget(null);
       setVerifyNotes("");
     },
   });
@@ -123,6 +124,7 @@ function CapaDetailContent() {
   }
 
   const { capa, sources, hasOpenApproval } = data;
+  const showVerify = verifyTarget === org + "/" + capa.id;
   const next = nextCapaStatus(capa.status);
   const ownerEmail =
     members?.find((m) => m.userId === capa.ownerUserId)?.email ?? capa.ownerUserId ?? "Unassigned";
@@ -227,7 +229,7 @@ function CapaDetailContent() {
                 });
               }}
             >
-              <p className={dfMuted}>Check the latest shift packet with your team first. Verification freezes its history, even if concerns remain open. This separate decision does not check the packet automatically.</p>
+              <VerificationBrief key={org + "/" + capa.id} organizationId={org} correctiveActionId={capa.id} />
               <label className="block text-sm font-semibold text-zinc-900" htmlFor={verifyNotesId}>
                 Effectiveness / verification notes (min 20 characters)
               </label>
@@ -253,7 +255,7 @@ function CapaDetailContent() {
                   type="button"
                   className="min-h-11 rounded-md border border-zinc-300 px-4 py-2 text-sm font-semibold"
                   disabled={updateStatus.isPending}
-                  onClick={() => setShowVerify(false)}
+                  onClick={() => setVerifyTarget(null)}
                 >
                   Cancel
                 </button>
@@ -270,7 +272,8 @@ function CapaDetailContent() {
               aria-busy={updateStatus.isPending}
               onClick={() => {
                 if (capa.status === "completed") {
-                  setShowVerify(true);
+                  setVerifyNotes("");
+                  setVerifyTarget(org + "/" + capa.id);
                   return;
                 }
                 if (!next) return;

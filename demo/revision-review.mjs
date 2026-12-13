@@ -95,3 +95,20 @@ export function reviewShifts(actionId, events) {
   const ready = !missing.length && !open.size;
   return { revision, condition, missing, current, historical, concerns: [...open.values()], ready, reviewed };
 }
+
+/**
+ * An advisory view of a successful history read, never a status transition.
+ * A missing or failed read must not be supplied as an empty event stream.
+ * @param {string} actionId
+ * @param {Parameters<typeof reviewShifts>[1]} events
+ */
+export function verificationBrief(actionId, events) {
+  const state = reviewShifts(actionId, events);
+  const lastReview = events.map((entry) => entry.kind).lastIndexOf("review") + 1;
+  /** @type {"absent" | "concern" | "missing" | "review" | "reviewed"} */
+  const disposition = !state.revision ? "absent" :
+    state.concerns.length ? "concern" :
+    state.missing.length ? "missing" :
+    state.reviewed ? "reviewed" : "review";
+  return { ...state, sequence: events.length, lastReview, changes: events.slice(lastReview), disposition };
+}

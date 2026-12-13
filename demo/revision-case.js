@@ -7,7 +7,7 @@ const conditions = [
   "The guard is in position during a loaded run.",
 ];
 const concernRef = "A-03";
-const letter = (revision) => revision === 1 ? "A" : "B";
+const letter = (revision) => ["A", "B", "C"][revision - 1];
 const stamp = (at) => at.slice(8, 10) + " Nov · " + at.slice(11, 16);
 
 export function readRevision(params) {
@@ -69,6 +69,10 @@ function replay({ scope, coverage, concern, signed }) {
   return { events, report: reviewShifts(action.id, events) };
 }
 
+export function reviewedExample() {
+  return replay({ scope: "b", coverage: "both", concern: "none", signed: true }).events;
+}
+
 function outcome(report) {
   if (report.concerns.length) return ["Concern still open", "Val Ortiz, shift supervisor, needs to check A-03 against the signed log. New shift notes cannot settle that report."];
   if (!report.ready) {
@@ -97,7 +101,7 @@ function note(events, report) {
   ].join("\n");
 }
 
-function history(events) {
+export function history(events) {
   return '<ol class="revision-log">' + events.map((e) =>
     '<li><strong>' + stamp(e.at) + ' · ' + e.actor + '</strong><span>' +
     eventDetail(e) + '</span></li>'
@@ -134,6 +138,7 @@ export function renderRevision(main, selection, save) {
         <div id="revision-summary" role="status" tabindex="-1"></div>
         <button type="button" class="work-link" id="shift-review">Replay Alex’s review</button>
         <p class="revision-limit">Only the evidence review changes. This exercise cannot verify or close the action.</p>
+        <a data-section="refresh" href="#/case?section=refresh" class="work-link refresh-link">Check for changes before verification</a>
         <a id="shift-download" download="CAPA-021-revision-handoff.txt">Download evidence handoff</a>
       </div>
       <details class="revision-history"><summary>Inspect the original and current notes · UTC</summary><div id="revision-notes"></div></details>

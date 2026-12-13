@@ -8,9 +8,10 @@ import {
 import { normalizeRound, writeRound, renderRound } from "./field-round.js";
 import { phases, trials, renderGuide } from "./technical-guide.js";
 import { readRevision, writeRevision, renderRevision, renderRevisionTrace } from "./revision-case.js";
+import { readRefresh, renderRefresh } from "./refresh-case.js";
 
 const main = document.querySelector("#main");
-const sections = ["brief", "round", "packet", "pilot", "revision"];
+const sections = ["brief", "round", "packet", "pilot", "revision", "refresh"];
 function known(value, options, fallback) {
   return Object.hasOwn(options, value) ? value : fallback;
 }
@@ -50,6 +51,7 @@ function readLocation() {
   return {
     section,
     revision: readRevision(params),
+    refresh: readRefresh(params),
     round: normalizeRound(params),
     view: technical ? "technical" : "case",
     packet: known(
@@ -79,6 +81,10 @@ function readLocation() {
 function link(view, state, section = state.section) {
   const params = new URLSearchParams();
   params.set("section", section);
+  if (section === "refresh") {
+    params.set("update", state.refresh.update);
+    if (state.refresh.checked) params.set("checked", "yes");
+  }
   writeRound(params, state.round);
   writeRevision(params, state.revision);
   if (state.packet !== "installation") params.set("packet", state.packet);
@@ -133,7 +139,9 @@ function technical() {
 }
 function show() {
   selection = readLocation();
-  if (selection.section === "revision") {
+  if (selection.section === "refresh") {
+    renderRefresh(main, selection, save);
+  } else if (selection.section === "revision") {
     if (selection.view === "technical")
       renderRevisionTrace(main, selection, link("case", selection));
     else renderRevision(main, selection, save);

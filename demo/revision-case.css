@@ -262,3 +262,28 @@
     padding-left: .5rem;
   }
 }
+
+.revision-case .refresh-link {
+  display: flex;
+  margin-top: .8rem;
+}
+.refresh-prior {
+  padding: .8rem 1rem;
+  border-left: 3px solid #dfad47;
+  background: #234940;
+}
+.refresh-prior strong {
+  color: #f2cf81;
+}
+.refresh-desk .revision-inputs > label,
+.refresh-desk .revision-result h2:first-child {
+  margin-top: 0;
+}
+#refresh-packet {
+  border: 0;
+  margin: 1rem 0 .5rem;
+  width: 100%;
+}
+.refresh-desk .revision-result p + p {
+  margin-top: .8rem;
+}
