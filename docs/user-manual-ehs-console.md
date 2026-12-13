@@ -631,7 +631,7 @@ New rows appear in **Title / Status / Linked incident / Actions** table.
 
 1. Open the CAPA from the register (**Open** or row link) to reach the detail page.
 2. Review **Source & context** if traceability matters for your audit.
-3. Tap **Advance** (labels vary by status—e.g. **Start work**, **Verify effectiveness**) until status reads **verified**.
+3. Use **Advance** for the appropriate next step. At **Verify effectiveness**, choose **Check for changes** and review the [latest shift evidence](shift-evidence.md). An unavailable packet differs from an empty one. The snapshot can change after the check. Verification is a separate human decision and freezes the packet.
 
 Empty registry: **No corrective actions yet.**
 
