@@ -1,15 +1,22 @@
-# Keep build context small and avoid leaking local-only files into the image.
+# Send only Next.js build inputs and the local npm adapter manifest.
+**
+!package.json
+!package-lock.json
+!tools/release-npm/package.json
+!demo/effectiveness.mjs
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!types/**
+!public/**
+!src/**
 
-.git
-.github
-.cursor
-.next
-node_modules
-coverage
-*.log
-.env
-.env.*
-!.env.demo.example
-playwright-report
-test-results
+# Exclude local files even inside the included directories.
+**/.env*
+**/.npmrc
+**/.git
+**/node_modules
+**/*.key
+**/*.pem
+**/*.log
 **/.DS_Store

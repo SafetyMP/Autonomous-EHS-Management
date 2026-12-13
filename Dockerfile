@@ -18,10 +18,11 @@
 # Build (from repo root):
 #   docker build -t ehs-web:local .
 #
-# Run (example — use your real secrets manager in production):
-#   docker run --rm -p 3000:3000 \
-#     -e DATABASE_URL="postgresql://..." \
-#     -e BETTER_AUTH_SECRET="..." \  # min 32 chars — see src/lib/env.ts
+# Run locally after supplying the runtime variables via your secrets manager.
+# Set DATABASE_USE_PG=1 for a standard PostgreSQL connection. Omit it for Neon.
+#   docker run --rm -p 127.0.0.1:3000:3000 \
+#     -e DATABASE_URL -e DATABASE_USE_PG -e BETTER_AUTH_SECRET \
+#     -e UPSTASH_REDIS_REST_URL -e UPSTASH_REDIS_REST_TOKEN \
 #     -e BETTER_AUTH_URL="http://localhost:3000" \
 #     -e NEXT_PUBLIC_APP_URL="http://localhost:3000" \
 #     ehs-web:local
@@ -33,14 +34,15 @@
 #   env at runtime   → ConfigMap + Secret (never commit raw Secret YAML with data)
 # =============================================================================
 
-FROM node:22-bookworm-slim@sha256:53ada149d435c38b14476cb57e4a7da73c15595aba79bd6971b547ceb6d018bf AS base
+FROM node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 AS base
 WORKDIR /app
 # Disable Next telemetry in CI/images unless org policy wants it.
 ENV NEXT_TELEMETRY_DISABLED=1
 
 FROM base AS deps
 COPY package.json package-lock.json ./
-RUN npm ci
+COPY tools/release-npm/package.json ./tools/release-npm/
+RUN npm ci --ignore-scripts --no-audit --no-fund
 
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
@@ -53,23 +55,29 @@ ENV SKIP_ENV_VALIDATION=1
 # Full Next production build; emits .next/standalone for the runner stage.
 RUN npm run build
 
-FROM base AS runner
+# Match the build's musl runtime. Only the Node executable is needed from the toolchain.
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runner
+RUN apk add --no-cache libstdc++=15.2.0-r9 libgcc=15.2.0-r9
+COPY --from=base /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 ENV PORT=3000
 # Listen on all interfaces inside the container so port mapping works from the host / ingress.
 ENV HOSTNAME=0.0.0.0
 
 # Run as non-root: limits blast radius if the Node process is compromised.
-RUN addgroup --system --gid 1001 nodejs \
-  && adduser --system --uid 1001 nextjs
+RUN addgroup -S -g 1001 nodejs \
+  && adduser -S -D -H -u 1001 -G nodejs nextjs
 
 # Next standalone layout: server.js at WORKDIR root; static files under .next/static.
 COPY --from=builder /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+# Only the Next.js cache needs to be writable by the server.
+RUN mkdir -p .next/cache && chown -R nextjs:nodejs .next/cache
 
-USER nextjs
+USER 1001:1001
 EXPOSE 3000
 
 CMD ["node", "server.js"]

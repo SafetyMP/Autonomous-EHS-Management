@@ -3,7 +3,9 @@
 #
 # Setup:
 #   1) cp .env.docker.example .env.docker
-#   2) Edit secrets (never commit .env.docker — covered by root .gitignore via .env*)
+#   2) Replace the sample secrets in .env.docker. The production-mode server also
+#      requires UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN for rate limiting.
+#      Keep this file private and out of version control.
 #   3) docker compose --env-file .env.docker up --build
 #
 # Then run migrations once against the DB:
@@ -11,13 +13,14 @@
 #
 services:
   postgres:
-    image: postgres:16-alpine
+    # Drizzle migrations 0003 and 0004 require the vector extension.
+    image: pgvector/pgvector:pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
     environment:
       POSTGRES_USER: ehs
       POSTGRES_PASSWORD: ehs
       POSTGRES_DB: ehs
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - ehs_compose_pg:/var/lib/postgresql/data
     healthcheck:
@@ -31,9 +34,11 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     env_file:
       - .env.docker
+    environment:
+      DATABASE_USE_PG: "1"
     depends_on:
       postgres:
         condition: service_healthy

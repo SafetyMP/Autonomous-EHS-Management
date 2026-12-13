@@ -1,0 +1,6 @@
+{
+  "name": "@local/release-npm",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Use the npm executable already provided by the release toolchain. Do not install a second, bundled CLI."
+}
