@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import {
   FieldOutboxStatusBar,
@@ -28,9 +29,27 @@ export function DashboardShell({
 }) {
   const { data: session, isPending } = authClient.useSession();
 
+  const [signOutState, setSignOutState] = useState<"idle" | "pending" | "failed" | "done">("idle");
+
   async function signOut() {
-    await authClient.signOut();
-    window.location.href = "/";
+    if (signOutState === "pending") return;
+    setSignOutState("pending");
+    const result = await authClient.signOut().catch(() => null);
+    if (!result || result.error || !result.data?.success) {
+      setSignOutState("failed");
+      return;
+    }
+
+    setSignOutState("done");
+    // Better Auth handles the provider's end-session redirect when present.
+    if (result.data.redirect && result.data.url) return;
+    // End this document's query cache and outbox loop. Replace the current
+    // dashboard history entry so Back does not immediately reopen it.
+    window.location.replace("/");
+  }
+
+  if (signOutState === "done") {
+    return <p role="status">Signed out.</p>;
   }
 
   if (isPending) {
@@ -60,9 +79,22 @@ export function DashboardShell({
   const sessionDense = workspaceWidth === "wide";
 
   return (
-    <OrgGate shellMax={shellMax} sessionDense={sessionDense} signOut={signOut} session={session}>
-      {children}
-    </OrgGate>
+    <>
+      {signOutState === "failed" && (
+        <p role="alert" className="p-4 text-red-700">
+          Could not confirm sign-out. Please try again.
+        </p>
+      )}
+      <OrgGate
+        shellMax={shellMax}
+        sessionDense={sessionDense}
+        signOut={signOut}
+        signingOut={signOutState === "pending"}
+        session={session}
+      >
+        {children}
+      </OrgGate>
+    </>
   );
 }
 
@@ -71,12 +103,14 @@ function OrgGate({
   shellMax,
   sessionDense,
   signOut,
+  signingOut,
   session,
 }: {
   children: React.ReactNode;
   shellMax: string;
   sessionDense: boolean;
   signOut: () => void;
+  signingOut: boolean;
   session: { user: { id: string; name: string; email: string } };
 }) {
   const { data: orgs, isLoading } = trpc.organization.mine.useQuery();
@@ -115,6 +149,7 @@ function OrgGate({
             sessionDense={sessionDense}
             session={session}
             signOut={signOut}
+            signingOut={signingOut}
           >
             {children}
           </DashboardWorkspace>
@@ -132,12 +167,14 @@ function DashboardWorkspace({
   sessionDense,
   session,
   signOut,
+  signingOut,
 }: {
   children: React.ReactNode;
   shellMax: string;
   sessionDense: boolean;
   session: { user: { id: string; name: string; email: string } };
   signOut: () => void;
+  signingOut: boolean;
 }) {
   const { organizationId } = useOrg();
   const outboxOn = isFieldOutboxEnabled();
@@ -160,8 +197,13 @@ function DashboardWorkspace({
           <span className="font-medium text-foreground">{session.user.name}</span>
           <span className="text-text-muted"> ({session.user.email})</span>
         </div>
-        <button type="button" onClick={() => void signOut()} className="btn-secondary touch-target">
-          Sign out
+        <button
+          type="button"
+          disabled={signingOut}
+          onClick={() => void signOut()}
+          className="btn-secondary touch-target"
+        >
+          {signingOut ? "Signing out…" : "Sign out"}
         </button>
       </div>
       <DashboardBreadcrumbs />
