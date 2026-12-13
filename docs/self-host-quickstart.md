@@ -4,7 +4,7 @@ Reference deployment for **tenant-owned** Autonomous EHS: Docker image, Kubernet
 
 The [GitHub Pages walkthrough](./github-pages-demo.md) is a separate read-only static demonstration with synthetic examples. It does not host this application, authentication, API routes, or PostgreSQL. Follow this guide for an operational installation.
 
-**Related:** [GOVERNANCE.md](../GOVERNANCE.md), [open-source-tco.md](./open-source-tco.md), [README local demo](../README.md#run-the-demo), [JOB_QUEUE.md](./JOB_QUEUE.md), [runbooks/cron-metrics-observability.md](./runbooks/cron-metrics-observability.md), [REPO_SETUP.md](../REPO_SETUP.md).
+**Related:** [GOVERNANCE.md](../GOVERNANCE.md), [open-source-tco.md](evaluation/open-source-tco.md), [README local demo](../README.md#run-the-demo), [JOB_QUEUE.md](./JOB_QUEUE.md), [runbooks/cron-metrics-observability.md](./runbooks/cron-metrics-observability.md), [REPO_SETUP.md](../REPO_SETUP.md).
 
 ---
 

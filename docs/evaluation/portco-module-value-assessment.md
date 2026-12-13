@@ -6,13 +6,13 @@ Module-by-module evaluation of whether Autonomous EHS implementations deliver en
 
 | Deliverable | Document |
 |-------------|----------|
-| Tier 1 pilot scope (90 days, one site) | [qa/portco-tier1-pilot-scope.md](./qa/portco-tier1-pilot-scope.md) — **Core + selected Connected**; Tier-4 agency gaps OOS |
-| Ranked maturation + partnership contracts | [roadmap/ranked-portfolio.md](./roadmap/ranked-portfolio.md) ([ADR-S-002](./adr/ADR-S-002-ranked-portfolio-barriers.md)) |
-| UAT sign-off + audit trail gaps | [qa/portco-uat-signoff-record.md](./qa/portco-uat-signoff-record.md) |
-| iPaaS / SI budget worksheet | [procurement-portco-integration-budget.md](./procurement-portco-integration-budget.md) |
-| Program vs agency boundary (counsel) | [regulatory-posture-boundary.md](./regulatory-posture-boundary.md) |
+| Tier 1 pilot scope (90 days, one site) | [qa/portco-tier1-pilot-scope.md](../qa/portco-tier1-pilot-scope.md) — **Core + selected Connected**; Tier-4 agency gaps OOS |
+| Ranked maturation + partnership contracts | [roadmap/ranked-portfolio.md](../roadmap/ranked-portfolio.md) ([ADR-S-002](../adr/ADR-S-002-ranked-portfolio-barriers.md)) |
+| UAT sign-off + audit trail gaps | [qa/portco-uat-signoff-record.md](../qa/portco-uat-signoff-record.md) |
+| iPaaS / SI budget worksheet | [procurement-portco-integration-budget.md](procurement-portco-integration-budget.md) |
+| Program vs agency boundary (counsel) | [regulatory-posture-boundary.md](../regulatory-posture-boundary.md) |
 
-**Related:** [module-maturity.md](./module-maturity.md), [procurement-readiness.md](./procurement-readiness.md), [workflow-depth.md](./workflow-depth.md), [architecture-map.md](./architecture-map.md), [barrier-resolution-playbook.md](./barrier-resolution-playbook.md) (D-001..D-012).
+**Related:** [module-maturity.md](../module-maturity.md), [procurement-readiness.md](../procurement-readiness.md), [workflow-depth.md](../workflow-depth.md), [architecture-map.md](../architecture-map.md), [barrier-resolution-playbook.md](../barrier-resolution-playbook.md) (D-001..D-012).
 
 ---
 
@@ -43,20 +43,20 @@ The implementation is **real operational software** (Postgres system of record, 
 
 ### Tier 1 — Anchor modules
 
-Pure transition tables, approval integration, `writeAuditLog`, smoke coverage. See [portco-tier1-pilot-scope.md](./qa/portco-tier1-pilot-scope.md).
+Pure transition tables, approval integration, `writeAuditLog`, smoke coverage. See [portco-tier1-pilot-scope.md](../qa/portco-tier1-pilot-scope.md).
 
 | Module | Evidence |
 |--------|----------|
-| Incidents | [`incidentTransitions.ts`](../src/lib/workflow/incidentTransitions.ts), smoke intake |
-| CAPA | [`capaTransitions.ts`](../src/lib/workflow/capaTransitions.ts), approval path |
+| Incidents | [`incidentTransitions.ts`](../../src/lib/workflow/incidentTransitions.ts), smoke intake |
+| CAPA | [`capaTransitions.ts`](../../src/lib/workflow/capaTransitions.ts), approval path |
 | Approvals | Serial chains for CAPA, PTW, env permits |
 | Observations | SLA → `escalation_event` |
 | Contractors | Credentials, renewal queue, `hris_contractor_sync` |
-| Integrations | HRIS v2, SCIM, OIDC JIT ([playbook](./roadmap/hris-portco-integration-playbook.md)) |
+| Integrations | HRIS v2, SCIM, OIDC JIT ([playbook](../roadmap/hris-portco-integration-playbook.md)) |
 
 ### Tier 2 — Solid operational
 
-Inspections, PTW, env regulatory permits, risk/JSAs, command center, environment registers, training, documents, audit trail/retention. Good value; gaps vs incumbents documented in [procurement-readiness.md](./procurement-readiness.md) §12.
+Inspections, PTW, env regulatory permits, risk/JSAs, command center, environment registers, training, documents, audit trail/retention. Good value; gaps vs incumbents documented in [procurement-readiness.md](../procurement-readiness.md) §12.
 
 ### Tier 3 — Breadth registers
 
@@ -64,7 +64,7 @@ Internal audits, mgmt review, emergency, MOC, ISO context, consultation, program
 
 ### Tier 4 — Explicit gaps
 
-OSHA agency e-filing, full DSAR automation, native Workday OAuth, occupational health, first-class notifications, code-defined workflow configurability. See [regulatory-posture-boundary.md](./regulatory-posture-boundary.md) and [portco-deferred-connectors.md](./roadmap/portco-deferred-connectors.md).
+OSHA agency e-filing, full DSAR automation, native Workday OAuth, occupational health, first-class notifications, code-defined workflow configurability. See [regulatory-posture-boundary.md](../regulatory-posture-boundary.md) and [portco-deferred-connectors.md](../roadmap/portco-deferred-connectors.md).
 
 ---
 

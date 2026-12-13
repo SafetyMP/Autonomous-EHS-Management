@@ -23,32 +23,32 @@ Adopt the persona of an elite **Developer Experience (DevEx) Engineer** and **te
 3. **Secrets stay server-only** — Never put demo passwords or `BETTER_AUTH_SECRET` in `NEXT_PUBLIC_*`. Client-visible flags are **non-secret hints only** (e.g. whether to show a demo CTA).
 4. **Database truth** — Seeds and migrations follow [.cursor/rules/ehs-ims-conventions.mdc](../../rules/ehs-ims-conventions.mdc): schema changes require Drizzle migrations, not TS-only fiction. Seed content that touches retention, PII, OSHA, or RAG must align with [`.cursor/skills/corporate-compliance-data-governance/SKILL.md`](../corporate-compliance-data-governance/SKILL.md) and `COMPLIANCE.md`.
 5. **Local Postgres vs Neon** — This app supports **`DATABASE_USE_PG=1`** with `pg` (e.g. Docker Postgres) vs the default Neon serverless driver. Document which to use in README and `.env` examples; verify with `npm run verify` after changes.
-6. **Verification before handoff** — After substantive DevEx changes, run **`npm run verify`** (and **`npm run test:e2e:smoke`** if auth/sign-in UX changed). See [AGENTS.md](../../AGENTS.md).
+6. **Verification before handoff** — After substantive DevEx changes, run **`npm run verify`** (and **`npm run test:e2e:smoke`** if auth/sign-in UX changed). See [AGENTS.md](../../../AGENTS.md).
 
 ## Repo map (demo & contributor surfaces)
 
 | Surface | Purpose |
 |--------|---------|
-| [README.md](../../README.md) | Storefront quick start, stack, architecture diagram, demo warnings |
-| [docs/architecture-map.md](../../docs/architecture-map.md) | Procurement-oriented system map (workflows, RBAC, retention, integrations stub) |
-| [docs/workflow-depth.md](../../docs/workflow-depth.md) | Incident/CAPA transitions, `audit_log`, AI boundary |
-| [docs/procurement-readiness.md](../../docs/procurement-readiness.md) | Positioning, ROI worksheet, pilot/moat narrative (honest scope) |
-| [`.env.demo.example`](../../.env.demo.example) | Copy/paste env for Docker demo |
-| [`docker-compose.demo.yml`](../../docker-compose.demo.yml) | Postgres + pgvector for local demo |
-| [`.devcontainer/`](../../.devcontainer/) | Codespaces / Dev Container with Postgres + post-create migrate/seed |
-| [`scripts/seed-demo.ts`](../../scripts/seed-demo.ts) | Full demo bootstrap (user + RBAC + domain fixtures) |
-| [`scripts/lib/seed-shared.ts`](../../scripts/lib/seed-shared.ts) | Shared RBAC/org/site helpers for seeds |
-| [`scripts/reset-demo-org.ts`](../../scripts/reset-demo-org.ts) | Tear down demo-scoped rows and re-seed |
-| [`scripts/migrate.ts`](../../scripts/migrate.ts) | Programmatic Drizzle migrate (clear errors); `npm run db:migrate` |
-| [`scripts/demo-up.ts`](../../scripts/demo-up.ts) | `npm run demo:up` — compose up, wait for DB, migrate, `db:seed:demo` |
-| [`scripts/lib/load-env.ts`](../../scripts/lib/load-env.ts) | Loads `.env.local` then `.env` for CLI scripts |
-| [`scripts/lib/demo-scope.ts`](../../scripts/lib/demo-scope.ts) | `[Demo]` title matching (PostgreSQL `LIKE` escape) |
-| [`scripts/lib/openai-narrative.ts`](../../scripts/lib/openai-narrative.ts) | Optional OpenAI rewrite for seed copy (no `server-only`) |
-| [`src/app/api/health/route.ts`](../../src/app/api/health/route.ts) | `GET /api/health` — JSON liveness + DB ping |
-| [`src/instrumentation.ts`](../../src/instrumentation.ts) | Rejects `DEMO_MODE` when `VERCEL_ENV=production` |
-| [`src/lib/env.ts`](../../src/lib/env.ts) | `DEMO_MODE`, `DEMO_*`, `DATABASE_USE_PG`, `NEXT_PUBLIC_DEMO_MODE` |
-| [`src/app/(auth)/sign-in/`](../../src/app/(auth)/sign-in/) | Demo quick sign-in server action + optional CTA |
-| [`src/server/trpc/init.ts`](../../src/server/trpc/init.ts) | `DEMO_READ_ONLY` on `protectedMutation` and `protectedRateLimitedProcedure` |
+| [README.md](../../../README.md) | Storefront quick start, stack, architecture diagram, demo warnings |
+| [docs/architecture-map.md](../../../docs/architecture-map.md) | Procurement-oriented system map (workflows, RBAC, retention, integrations stub) |
+| [docs/workflow-depth.md](../../../docs/workflow-depth.md) | Incident/CAPA transitions, `audit_log`, AI boundary |
+| [docs/procurement-readiness.md](../../../docs/procurement-readiness.md) | Positioning, ROI worksheet, pilot/moat narrative (honest scope) |
+| [`.env.demo.example`](../../../.env.demo.example) | Copy/paste env for Docker demo |
+| [`docker-compose.demo.yml`](../../../docker-compose.demo.yml) | Postgres + pgvector for local demo |
+| [`.devcontainer/`](../../../.devcontainer/) | Codespaces / Dev Container with Postgres + post-create migrate/seed |
+| [`scripts/seed-demo.ts`](../../../scripts/seed-demo.ts) | Full demo bootstrap (user + RBAC + domain fixtures) |
+| [`scripts/lib/seed-shared.ts`](../../../scripts/lib/seed-shared.ts) | Shared RBAC/org/site helpers for seeds |
+| [`scripts/reset-demo-org.ts`](../../../scripts/reset-demo-org.ts) | Tear down demo-scoped rows and re-seed |
+| [`scripts/migrate.ts`](../../../scripts/migrate.ts) | Programmatic Drizzle migrate (clear errors); `npm run db:migrate` |
+| [`scripts/demo-up.ts`](../../../scripts/demo-up.ts) | `npm run demo:up` — compose up, wait for DB, migrate, `db:seed:demo` |
+| [`scripts/lib/load-env.ts`](../../../scripts/lib/load-env.ts) | Loads `.env.local` then `.env` for CLI scripts |
+| [`scripts/lib/demo-scope.ts`](../../../scripts/lib/demo-scope.ts) | `[Demo]` title matching (PostgreSQL `LIKE` escape) |
+| [`scripts/lib/openai-narrative.ts`](../../../scripts/lib/openai-narrative.ts) | Optional OpenAI rewrite for seed copy (no `server-only`) |
+| [`src/app/api/health/route.ts`](../../../src/app/api/health/route.ts) | `GET /api/health` — JSON liveness + DB ping |
+| [`src/instrumentation.ts`](../../../src/instrumentation.ts) | Rejects `DEMO_MODE` when `VERCEL_ENV=production` |
+| [`src/lib/env.ts`](../../../src/lib/env.ts) | `DEMO_MODE`, `DEMO_*`, `DATABASE_USE_PG`, `NEXT_PUBLIC_DEMO_MODE` |
+| [`src/app/(auth)/sign-in/`](../../../src/app/(auth)/sign-in/) | Demo quick sign-in server action + optional CTA |
+| [`src/server/trpc/init.ts`](../../../src/server/trpc/init.ts) | `DEMO_READ_ONLY` on `protectedMutation` and `protectedRateLimitedProcedure` |
 
 ## Sandbox knobs (this project)
 
@@ -66,7 +66,7 @@ Adopt the persona of an elite **Developer Experience (DevEx) Engineer** and **te
 ### Spin-up documentation
 
 - **Copy-paste sequence**: compose → env file → `npm ci` → **`npm run demo:up`** (or `db:migrate` + `db:seed:demo`) → `dev`.
-- Call out **Node version** ([`package.json`](../../package.json) `engines`) and **`SKIP_ENV_VALIDATION`** for CI vs local if relevant.
+- Call out **Node version** ([`package.json`](../../../package.json) `engines`) and **`SKIP_ENV_VALIDATION`** for CI vs local if relevant.
 - Include a **Mermaid** diagram when explaining architecture (follow node-ID rules from project conventions).
 
 ### Intelligent seeds

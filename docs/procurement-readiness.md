@@ -6,7 +6,7 @@ It covers: ROI framing, pilot structure, economic moat narrative, implementation
 
 **Technical counterpart:** [architecture-map.md](./architecture-map.md).
 
-**PortCo module value & pilot pack:** [portco-module-value-assessment.md](./portco-module-value-assessment.md) — Tier 1 scope, UAT sign-off, integration budget, regulatory boundary.
+**PortCo module value & pilot pack:** [portco-module-value-assessment.md](evaluation/portco-module-value-assessment.md) — Tier 1 scope, UAT sign-off, integration budget, regulatory boundary.
 
 **Market / competitor snapshot (engineering-grounded):** [competitive-intelligence-market-viability.md](./competitive-intelligence-market-viability.md).
 
@@ -16,13 +16,13 @@ It covers: ROI framing, pilot structure, economic moat narrative, implementation
 
 **Preferred phrase:** *Self-hosted corporate EHS management* — emphasizes finding work, incident-to-corrective-action traceability, and ownership of records. **“Autonomous”** here means **scheduled reliability, SLA escalation records, integrations, and field outbox replay**, with optional **proposal-only AI** ([README](../README.md), [docs/ai-governed-intake.md](./ai-governed-intake.md))—not LLM-owned approvals or regulatory transitions.
 
-**Category label (RFP consistency):** **IMS-style EHS console** — integrated management system breadth for incidents, CAPA, permits, training, and audit evidence in one Postgres schema. **Not** a full **EHSQ suite replacement** (occupational health clinic depth, agency e-filing, no-code workflow design)—see [portco-module-value-assessment.md](./portco-module-value-assessment.md) and §12 below.
+**Category label (RFP consistency):** **IMS-style EHS console** — integrated management system breadth for incidents, CAPA, permits, training, and audit evidence in one Postgres schema. **Not** a full **EHSQ suite replacement** (occupational health clinic depth, agency e-filing, no-code workflow design)—see [portco-module-value-assessment.md](evaluation/portco-module-value-assessment.md) and §12 below.
 
 **Product names:** **Autonomous EHS** (repo and diligence), **EHS Console** (signed-in UI and [user manual](./user-manual-ehs-console.md)).
 
 **Supporting line:** *Find work, connect incidents to corrective actions, and retain ownership of records.* People remain accountable for approvals, investigation closure, and effectiveness verification.
 
-**Open source evergreen:** Apache 2.0, migrations in-repo, and published governance ([`GOVERNANCE.md`](../GOVERNANCE.md), [`open-source-tco.md`](./open-source-tco.md)) support **tenant-owned longevity** and forkability—distinct from per-seat SaaS lock-in, without implying zero ops or a commercial support SLA unless your org contracts for one separately.
+**Open source evergreen:** Apache 2.0, migrations in-repo, and published governance ([`GOVERNANCE.md`](../GOVERNANCE.md), [`open-source-tco.md`](evaluation/open-source-tco.md)) support **tenant-owned longevity** and forkability—distinct from per-seat SaaS lock-in, without implying zero ops or a commercial support SLA unless your org contracts for one separately.
 
 ---
 
@@ -145,7 +145,7 @@ Avoid claiming **contractor network effects** until network features exist.
 | Product screenshots | [Asset inventory](./assets/README.md); verify capture date and scope before using as current UI evidence |
 | Use case documentation | [user-manual-ehs-console.md](./user-manual-ehs-console.md) |
 | Case studies | [Synthetic narratives and pilot template](./case-studies/); no customer outcome claim |
-| OSS / TCO snapshot | [`open-source-tco.md`](./open-source-tco.md) |
+| OSS / TCO snapshot | [`open-source-tco.md`](evaluation/open-source-tco.md) |
 | OSS governance & evergreen intent | [`GOVERNANCE.md`](../GOVERNANCE.md) |
 | Self-host reference deployment | [`self-host-quickstart.md`](./self-host-quickstart.md) |
 | Integration inbound contract | [`integration-inbound-contract.md`](./integration-inbound-contract.md) |
@@ -172,7 +172,7 @@ Use this in **enterprise questionnaires** so buyers do not assume filing-ready a
 |-----------------|---------------|-------------------------|
 | **OSHA agency-formatted electronic filing** | **`compliance.regulatoryOsha.agencyExportPlaceholder` only** — not submission-ready ([`ROADMAP.md`](../ROADMAP.md) barriers, [`oshaAgencyExportScaffold.ts`](../src/lib/regulatory/oshaAgencyExportScaffold.ts)). | Program data and internal injury/illness exports may be available; **direct agency submission formats** require counsel review and additional product work. |
 | **Full DSAR automation** | Intake / policy surfaces exist; end-to-end export/erasure needs **counsel process** ([`ROADMAP.md`](../ROADMAP.md)). | Privacy tooling is **governance-aligned**, not a one-click “erase everything” guarantee. |
-| **Turnkey HRIS / Workday connector** | **iPaaS playbooks ship** ([`docs/runbooks/`](./runbooks/)); named vendor OAuth modules remain roadmap. Plan Workato/Boomi middleware + SCIM for PortCo pilots. Budget worksheet: [procurement-portco-integration-budget.md](./procurement-portco-integration-budget.md). |
+| **Turnkey HRIS / Workday connector** | **iPaaS playbooks ship** ([`docs/runbooks/`](./runbooks/)); named vendor OAuth modules remain roadmap. Plan Workato/Boomi middleware + SCIM for PortCo pilots. Budget worksheet: [procurement-portco-integration-budget.md](evaluation/procurement-portco-integration-budget.md). |
 | **Customer MCP server** | **Context Sync REST** ships; native MCP server **does not** ([adr/0001-mcp-context-sync-strategy.md](./adr/0001-mcp-context-sync-strategy.md)). | Agent read access is **governed REST**, not MCP-branded; Cursor MCP is **internal dev tooling only**. |
 | **Occupational health clinic depth** | Not targeted at Cority-class medical surveillance in v1. | Occupational health programs may need a **specialist module** or partner system. |
 | **Environmental regulatory permits vs PTW** | **Permits to work** (`/dashboard/permits`) are **field authorization** (PTW). **Environmental permits** (`/dashboard/environmental-permits`) are a **regulatory register** (metadata, renewals, conditions)—**not** agency filing-ready by default (see [COMPLIANCE.md](../COMPLIANCE.md)). | Buyers should map **Cority/Enablon-style** permit tracking to the environmental permit module + obligations/monitoring; **do not** conflate with PTW. |

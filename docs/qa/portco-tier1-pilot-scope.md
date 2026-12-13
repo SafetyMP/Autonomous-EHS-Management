@@ -4,7 +4,7 @@ Scoped pilot definition for private-equity portfolio companies. Limits go-live s
 
 **Maturity terms:** [module-maturity.md](../module-maturity.md) / [ADR-S-001](../adr/ADR-S-001-honesty-promotion.md). **Wedge ranking:** [ranked-portfolio.md](../roadmap/ranked-portfolio.md) (R-013) + [ADR-S-002](../adr/ADR-S-002-ranked-portfolio-barriers.md).
 
-**Related:** [portco-module-value-assessment.md](../portco-module-value-assessment.md), [procurement-readiness.md](../procurement-readiness.md) §2 / §12, [portco-staging-pilot.md](./portco-staging-pilot.md) (integration JML), [staging-uat-desk-to-field.md](./staging-uat-desk-to-field.md) (business UAT).
+**Related:** [portco-module-value-assessment.md](../evaluation/portco-module-value-assessment.md), [procurement-readiness.md](../procurement-readiness.md) §2 / §12, [portco-staging-pilot.md](./portco-staging-pilot.md) (integration JML), [staging-uat-desk-to-field.md](./staging-uat-desk-to-field.md) (business UAT).
 
 ---
 
@@ -67,7 +67,7 @@ These remain **out of scope** for pilot success and buyer statements even if an 
 |------|--------|
 | OSHA agency e-filing | Placeholder only — D-001 blocked ([procurement-readiness.md](../procurement-readiness.md) §12) |
 | Full DSAR automation | Intake only — D-002 blocked ([DSAR_PROCESS.md](../DSAR_PROCESS.md)) |
-| Native Workday / ADP / BambooHR OAuth | iPaaS path ([procurement-portco-integration-budget.md](../procurement-portco-integration-budget.md)) |
+| Native Workday / ADP / BambooHR OAuth | iPaaS path ([procurement-portco-integration-budget.md](../evaluation/procurement-portco-integration-budget.md)) |
 | Occupational health clinic depth | Tier-4 gap — not Core |
 | Native iOS/Android field app | Responsive web only — D-006 blocked |
 | No-code workflow designer | Code-defined workflows only |

@@ -5,7 +5,7 @@ description: "Run EHS director UAT on incident, CAPA, audit, and field UX workfl
 
 # EHS Program Director UAT
 
-In this repository, apply this rubric when reviewing UX and workflows—e.g. [`src/app/dashboard/incidents/`](src/app/dashboard/incidents/), CAPA and other dashboard routes, and server behavior that affects auditability (such as `audit_log` and relevant tRPC routers).
+In this repository, apply this rubric when reviewing UX and workflows—e.g. [`src/app/dashboard/incidents/`](../../../src/app/dashboard/incidents/), CAPA and other dashboard routes, and server behavior that affects auditability (such as `audit_log` and relevant tRPC routers).
 
 ## 1. Persona and Objective
 
