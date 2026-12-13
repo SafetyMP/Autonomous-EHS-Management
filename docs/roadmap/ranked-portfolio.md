@@ -60,7 +60,7 @@ Each epic extends the deterministic spine with human-gated approvals. AI paths r
 
 ## PortCo Tier-1 wedge
 
-Pilot limited to **Core + selected Connected** per [portco-tier1-pilot-scope.md](../qa/portco-tier1-pilot-scope.md). Tier-4 agency gaps (Workday native OAuth, OSHA e-file, OH clinic depth, no-code designer, native mobile) stay out of scope with buyer-facing statements in procurement §12. See also [portco-module-value-assessment.md](../portco-module-value-assessment.md) and [procurement-portco-integration-budget.md](../procurement-portco-integration-budget.md).
+Pilot limited to **Core + selected Connected** per [portco-tier1-pilot-scope.md](../qa/portco-tier1-pilot-scope.md). Tier-4 agency gaps (Workday native OAuth, OSHA e-file, OH clinic depth, no-code designer, native mobile) stay out of scope with buyer-facing statements in procurement §12. See also [portco-module-value-assessment.md](../evaluation/portco-module-value-assessment.md) and [procurement-portco-integration-budget.md](../evaluation/procurement-portco-integration-budget.md).
 
 ## Related decisions (R-014)
 

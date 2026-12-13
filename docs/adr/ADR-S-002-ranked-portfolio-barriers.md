@@ -99,5 +99,5 @@ Pilot scope stays **Core + selected Connected** per [`docs/qa/portco-tier1-pilot
 - [`docs/roadmap/ranked-portfolio.md`](../roadmap/ranked-portfolio.md)
 - [`docs/barrier-resolution-playbook.md`](../barrier-resolution-playbook.md)
 - [`docs/qa/portco-tier1-pilot-scope.md`](../qa/portco-tier1-pilot-scope.md)
-- [`docs/portco-module-value-assessment.md`](../portco-module-value-assessment.md)
-- [`docs/procurement-portco-integration-budget.md`](../procurement-portco-integration-budget.md)
+- [`docs/evaluation/portco-module-value-assessment.md`](../evaluation/portco-module-value-assessment.md)
+- [`docs/evaluation/procurement-portco-integration-budget.md`](../evaluation/procurement-portco-integration-budget.md)

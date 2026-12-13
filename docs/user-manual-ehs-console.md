@@ -39,7 +39,7 @@ This manual describes the **full authenticated application**. The [public read-o
 22a. [Contractors & visitors](#contractors--visitors)
 23. [Audits (ISO internal audit programme)](#audits-iso-internal-audit-programme)
 24. [Organization context (ISO Clause 4)](#organization-context-iso-clause-4)
-25. [Tasks & reviews (Task hub)](#tasks-reviews-task-hub)
+25. [Tasks & reviews (Task hub)](#tasks--reviews-task-hub)
 26. [Program register](#program-register)
 26a. [Assurance hub](#assurance-hub)
 26b. [Emergency prep](#emergency-prep)
@@ -1322,7 +1322,7 @@ Use **Previous page** / **Next page** underneath the grid (buttons disable appro
 
 ---
 
-## Appendix A: Micro‑copy pack (tooltips and toasts)
+## Appendix A: Micro-copy pack (tooltips and toasts)
 
 > The screens today mostly use inline banners and muted tables rather than centralized toast banners. Paste these snippets when UX adds overlays.
 

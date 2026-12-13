@@ -28,7 +28,7 @@ Act as **DevOps / SRE** for this codebase: automate delivery, keep environments 
 | Merge verification | [`AGENTS.md`](../../../AGENTS.md) — `npm run verify`, `npm run verify:all` |
 | CI workflow | [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) |
 | Runtime env contract | [`src/lib/env.ts`](../../../src/lib/env.ts) |
-| Vercel project config (cron, etc.) | [`vercel.ts`](../../../vercel.ts) |
+| Vercel project config (cron, etc.) | [`vercel.json`](../../../vercel.json) |
 | Next build / headers | [`next.config.ts`](../../../next.config.ts) |
 | Production-oriented container image | [`Dockerfile`](../../../Dockerfile) (standalone output) |
 | Kubernetes manifests (Kustomize) | [`deploy/k8s/`](../../../deploy/k8s/) |
@@ -39,7 +39,7 @@ Act as **DevOps / SRE** for this codebase: automate delivery, keep environments 
 | Local app + Postgres (Compose) | [`docker-compose.yml`](../../../docker-compose.yml); env template [`.env.docker.example`](../../../.env.docker.example) |
 | Local/demo Postgres (pgvector) | [`docker-compose.demo.yml`](../../../docker-compose.demo.yml); devcontainer [`.devcontainer/`](../../../.devcontainer/) |
 
-**Cron / jobs:** [`vercel.ts`](../../../vercel.ts) schedules HTTP cron for **`GET /api/cron/reminders`** (`0 8 * * *`) and **`GET /api/cron/data-retention`** (`30 9 * * *`). All of these use **`Authorization: Bearer <CRON_SECRET>`** (see [`src/lib/env.ts`](../../../src/lib/env.ts)). On **Kubernetes**, use **`CronJob`** manifests under [`deploy/k8s/`](../../../deploy/k8s/) (`cronjob-*.yaml`) with the same secret — **Vercel cron does not run on self-hosted clusters**. **`GET /api/cron/metrics`** is **not** a scheduled job: it exposes Prometheus-style rollups from `cron_job_run` for scraping. Use your collector (Prometheus, VictoriaMetrics, etc.) against the app **`ClusterIP`** (same pattern as CronJobs curling `ehs-web:3000`); **`bearer_token_file`** or equivalent is preferred. Do **not** add a third CronJob solely to poll metrics unless your platform cannot scrape authenticated HTTP endpoints.
+**Cron / jobs:** [`vercel.json`](../../../vercel.json) schedules HTTP cron for **`GET /api/cron/reminders`** (`0 8 * * *`) and **`GET /api/cron/data-retention`** (`30 9 * * *`). All of these use **`Authorization: Bearer <CRON_SECRET>`** (see [`src/lib/env.ts`](../../../src/lib/env.ts)). On **Kubernetes**, use **`CronJob`** manifests under [`deploy/k8s/`](../../../deploy/k8s/) (`cronjob-*.yaml`) with the same secret — **Vercel cron does not run on self-hosted clusters**. **`GET /api/cron/metrics`** is **not** a scheduled job: it exposes Prometheus-style rollups from `cron_job_run` for scraping. Use your collector (Prometheus, VictoriaMetrics, etc.) against the app **`ClusterIP`** (same pattern as CronJobs curling `ehs-web:3000`); **`bearer_token_file`** or equivalent is preferred. Do **not** add a third CronJob solely to poll metrics unless your platform cannot scrape authenticated HTTP endpoints.
 
 **Database:** App expects **PostgreSQL** (`DATABASE_URL`). Production may use **Neon**; local/demo may use **docker-compose.demo.yml** (`DATABASE_USE_PG=1` per Devex skill). Migrations: `npm run db:migrate` against the target URL.
 

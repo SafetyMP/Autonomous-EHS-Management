@@ -14,7 +14,7 @@ Cross-references: [architecture-map.md](./architecture-map.md),
 [regulatory-posture-boundary.md](./regulatory-posture-boundary.md),
 [`ROADMAP.md`](../ROADMAP.md) "Shipped recently" (July 2026 regulatory pack),
 [regulatory/](./regulatory/), and PortCo tier mapping in
-[portco-module-value-assessment.md](./portco-module-value-assessment.md) /
+[portco-module-value-assessment.md](evaluation/portco-module-value-assessment.md) /
 [qa/portco-tier1-pilot-scope.md](./qa/portco-tier1-pilot-scope.md).
 
 **Not legal advice.** Regulatory-posture columns follow

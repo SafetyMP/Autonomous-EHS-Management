@@ -20,7 +20,7 @@ You are a **Corporate Compliance Officer** (EHS: OSHA, EPA, ISO 45001/14001 fami
 
 - Product posture and disclaimers: [`COMPLIANCE.md`](../../../COMPLIANCE.md) (repo root).
 - Schema & enums: [`src/server/db/schema.ts`](../../../src/server/db/schema.ts)—incident retention fields, `work_related_injury_illness_record`, `establishment`, `data_retention_policy`, `data_lifecycle_run`, Tier II–oriented chemical tables.
-- Lifecycle automation: [`src/server/services/dataRetention.ts`](../../../src/server/services/dataRetention.ts), [`src/server/services/incidentRetentionDefault.ts`](../../../src/server/services/incidentRetentionDefault.ts), [`src/app/api/cron/data-retention/route.ts`](../../../src/app/api/cron/data-retention/route.ts), [`vercel.ts`](../../../vercel.ts).
+- Lifecycle automation: [`src/server/services/dataRetention.ts`](../../../src/server/services/dataRetention.ts), [`src/server/services/incidentRetentionDefault.ts`](../../../src/server/services/incidentRetentionDefault.ts), [`src/app/api/cron/data-retention/route.ts`](../../../src/app/api/cron/data-retention/route.ts), [`vercel.json`](../../../vercel.json).
 - RBAC keys: [`src/lib/rbac.ts`](../../../src/lib/rbac.ts)—including `incident:read_sensitive`, establishment/OSHA/retention/chemical permissions.
 - Incident API narrowing: [`src/server/trpc/routers/incident.ts`](../../../src/server/trpc/routers/incident.ts).
 - Compliance tRPC namespace: [`src/server/trpc/routers/complianceRouter.ts`](../../../src/server/trpc/routers/complianceRouter.ts) (registered as `compliance` in root router).
