@@ -107,10 +107,11 @@ function history(events) {
 // Views are rebuilt only on navigation. Keep focus on each control during replay.
 export function renderRevision(main, selection, save) {
   main.innerHTML = `<article class="shift-brief revision-case">
-    <header class="shift-hero">
-      <div><p class="case-kicker">North plant · CAPA-021</p>
-        <h1>What happens to a safety fix when the check changes?</h1>
-        <p>Alex reviewed two notes from an idle conveyor. Can Maya use them to assess a loaded run?</p>
+    <header class="shift-hero" data-case-opening="ehs">
+      <div><p class="case-kicker">North plant · Shift coordinator</p>
+        <h1>What happens to a safety fix under load?</h1>
+        <p>After a near miss, maintenance fitted a guard on Line 3. Both shifts checked it while the conveyor was idle. Alex, the safety reviewer, now needs to know if it stays in place as cartons pass.</p>
+        <p><strong>Compare A and B.</strong> Which notes can you send Alex, and what should the next shift check?</p>
       </div>
       <figure class="brief-figure"><figcaption>Packaging line 3 · Conveyor guard</figcaption>
         <div class="conveyor-drawing" role="img" aria-label="Two belts meet at the transfer point where the guard was installed."><span class="guard-callout">Transfer point</span><i class="transfer-guard"></i><i class="conveyor-box"></i><i class="conveyor-bed feed"></i><i class="conveyor-bed discharge"></i></div>

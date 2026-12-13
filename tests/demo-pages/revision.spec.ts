@@ -6,6 +6,10 @@ for (const width of [320, 1280]) {
   test(`shift observations follow the selected revision at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("./");
+    const brief = page.locator('[data-case-opening="ehs"]');
+    await expect(brief).toContainText(/Shift coordinator/i);
+    await expect(brief).toContainText(/near miss.*idle.*cartons pass/);
+    await expect(page.locator("#shift-scope-a")).toBeInViewport({ ratio: 1 });
     const summary = page.locator("#revision-summary");
     const evidence = page.locator("#shift-observations");
     const review = page.getByRole("button", { name: "Replay Alex’s review" });

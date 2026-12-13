@@ -4,7 +4,9 @@
 [![Pages demo](https://github.com/SafetyMP/Autonomous-EHS-Management/actions/workflows/pages-demo.yml/badge.svg?branch=main)](https://github.com/SafetyMP/Autonomous-EHS-Management/actions/workflows/pages-demo.yml)
 [![License: Apache-2.0](docs/assets/badges/license-apache-2.0.svg)](LICENSE)
 
-When the condition under review changes, which shift observations still apply? Autonomous EHS helps safety teams keep each observation with its original condition and carry open concerns into the next review. The self-hosted application stores records in PostgreSQL. Authorized people decide when to close work. Optional AI can suggest wording.
+**Do both crews need to check again?** After a near miss, North plant fitted a guard on a conveyor. Both shifts saw it in place while the belt was idle. The safety reviewer now needs to know what happens as cartons pass. As shift coordinator, [compare the two conditions](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=revision) and decide what evidence to request before the next handoff.
+
+Autonomous EHS helps safety teams spot gaps before they close a repair and avoid sending crews back for observations already on file. The self-hosted application stores each observation with its original condition in PostgreSQL and carries open concerns forward. Authorized people decide when to close work. Optional AI can suggest wording.
 
 **[Try the walkthrough](https://safetymp.github.io/Autonomous-EHS-Management/)** · [Run locally](#run-the-demo) · [Documentation](docs/README.md) · [Releases](https://github.com/SafetyMP/Autonomous-EHS-Management/releases) · [Container](https://github.com/SafetyMP/Autonomous-EHS-Management/pkgs/container/autonomous-ehs-management%2Fehs-web)
 
@@ -16,7 +18,7 @@ When the condition under review changes, which shift observations still apply? A
 | Try a real status change | [Run the demo](#run-the-demo) | Local application with authentication, a seeded database and permission checks. |
 | Deploy the full application | [Self-hosting guide](docs/self-host-quickstart.md) | Configure your database, identity, backups and workers. Pin a published container SHA or digest. |
 
-[Compare two conditions](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=revision) for the same conveyor action. Switch from idle to loaded operation. Both original observations stay in history. Add both new shifts, surface a conflicting earlier note and see why the reviewer still needs follow-up. [Run this with saved records](docs/shift-evidence.md).
+In the conveyor case, add both shifts’ observations from a loaded run, surface a conflicting earlier note and see why the reviewer still needs follow-up. [Run this with saved records](docs/shift-evidence.md).
 
 In the [dock walkthrough](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=round), collect observations from different shifts at River Distribution. Then open [Maya’s conveyor case](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=packet) and decide whether the observations show that a repair worked. Drafting a handoff leaves the action’s status unchanged.
 
