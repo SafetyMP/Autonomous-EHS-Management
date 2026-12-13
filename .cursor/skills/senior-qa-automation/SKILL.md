@@ -32,7 +32,7 @@ Merge bar for this repo: [`AGENTS.md`](../../../AGENTS.md) (`npm run verify`, op
 | Smoke E2E | `tests/e2e/smoke/` (see `AGENTS.md`) |
 | Vitest env bootstrap | [`tests/vitest.setup.ts`](../../../tests/vitest.setup.ts) (`SKIP_ENV_VALIDATION`, Upstash vars cleared) |
 | Drizzle chain fakes | [`tests/helpers/fake-db.ts`](../../../tests/helpers/fake-db.ts) |
-| `server-only` test alias | [`tests/mocks/server-only.ts`](../../../tests/mocks/server-only.ts) via [`vitest.config.ts`](../../../vitest.config.ts) |
+| `server-only` test alias | [`tests/mocks/server-only.ts`](../../../tests/mocks/server-only.ts) via [`vitest.config.mts`](../../../vitest.config.mts) |
 
 ## tRPC / server procedures
 
@@ -52,7 +52,7 @@ Default: **no** `it.fails` in CI. Use at most one **documented** `it.fails` or s
 
 ## Execution checklist
 
-1. Place new files under the correct tree; extend `vitest.config.ts` `include` only if you add a new top-level test directory.
+1. Place new files under the correct tree; extend `vitest.config.mts` `include` only if you add a new top-level test directory.
 2. Run `npm run verify` before handoff.
 3. For Playwright smoke or auth env, follow `AGENTS.md`—do not weaken dashboard gate tests.
 
