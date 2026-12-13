@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { EvidenceUri } from "@/components/dashboard/evidence-uri";
 import {
   dfControl,
   dfHelperXs,
@@ -61,18 +62,12 @@ export function EhsEvidenceRegistrySection({
             (rows ?? []).map((r) => (
               <li key={r.id} className="py-2">
                 <span className="font-medium">{r.fileName}</span>
-                {r.storageUri.match(/^https?:\/\//i) ? (
-                  <a
-                    href={r.storageUri}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`ml-2 ${dfInlineNavLink}`}
-                  >
-                    Open
-                  </a>
-                ) : (
-                  <code className="ml-2 text-xs">{r.storageUri}</code>
-                )}
+                <EvidenceUri
+                  uri={r.storageUri}
+                  linkLabel="Open"
+                  className={`ml-2 ${dfInlineNavLink}`}
+                  fallbackClassName="ml-2 text-xs"
+                />
               </li>
             ))
           )}

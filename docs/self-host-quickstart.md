@@ -10,7 +10,7 @@ The [GitHub Pages walkthrough](./github-pages-demo.md) is a separate read-only s
 
 ## Prerequisites
 
-- **PostgreSQL 15+** with migrations applied (`npm run db:migrate` against your `DATABASE_URL`).
+- **PostgreSQL 15+** with pgvector available and migrations applied (`npm run db:migrate` against your `DATABASE_URL`). Set `DATABASE_USE_PG=1` for standard PostgreSQL. Omit it for Neon serverless.
 - **Secrets** satisfying [`src/lib/env.ts`](../src/lib/env.ts): at minimum `DATABASE_URL`, `BETTER_AUTH_SECRET` (32+ chars), `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`.
 - **Rate-limit backend outside development:** configure valid `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. The production image requires these even when running on localhost; the startup guard does not treat localhost as development. Keep the guard enabled.
 - **Production:** disable all demo flags (`DEMO_MODE`, `NEXT_PUBLIC_DEMO_MODE`, etc.).
@@ -19,7 +19,7 @@ The [GitHub Pages walkthrough](./github-pages-demo.md) is a separate read-only s
 
 ## 1. Build the container image
 
-The root [`Dockerfile`](../Dockerfile) produces a **Next.js standalone** image (Node 22).
+The root [`Dockerfile`](../Dockerfile) produces a **Next.js standalone** web image (Node 22). Run migrations, seed commands and the optional worker from a separate installation of the matching source revision with npm and development dependencies available.
 
 ```bash
 docker build -t ehs-web:local .
@@ -28,7 +28,7 @@ docker build -t ehs-web:local .
 Smoke-run after exporting your real `DATABASE_URL`, `BETTER_AUTH_SECRET`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` into the operator environment through your secret manager. The `-e NAME` arguments pass those values into Docker without embedding credentials in this example:
 
 ```bash
-docker run --rm -p 3000:3000 \
+docker run --rm -p 127.0.0.1:3000:3000 \
   -e DATABASE_URL \
   -e DATABASE_USE_PG=1 \
   -e BETTER_AUTH_SECRET \
@@ -122,13 +122,13 @@ When **`PG_BOSS_ENABLED=true`** on the web app:
 - `POST /api/integration/inbound` with `kind: "hris_membership_sync"` may return **`202 Accepted`** and enqueue async processing.
 - `integration.reprocessFailedEvent` queues replay jobs instead of running inline.
 
-You **must** run a long-lived worker (separate from the web pod):
+Before enabling the queue, start a long-lived worker from the matching source revision. Install dependencies with `npm ci --include=dev` so the [worker script](../scripts/job-worker.ts) can run with `tsx`. The standalone web image omits npm and the worker source.
 
 ```bash
 npm run job:worker
 ```
 
-In Kubernetes, add a second `Deployment` using the same image with command `npm run job:worker`, same `DATABASE_URL`, and `PG_BOSS_ENABLED=true`. Details: [JOB_QUEUE.md](./JOB_QUEUE.md).
+In Kubernetes, build a separate worker image with that installation and run it as a second `Deployment` with `npm run job:worker`. Configure the same `DATABASE_URL` and any custom `PG_BOSS_SCHEMA` on both deployments. Confirm the worker is listening before setting `PG_BOSS_ENABLED=true` on the web app. See [JOB_QUEUE.md](./JOB_QUEUE.md).
 
 **Vercel-only hosting:** keep `PG_BOSS_ENABLED` unset unless you operate a worker elsewhere against the same database.
 

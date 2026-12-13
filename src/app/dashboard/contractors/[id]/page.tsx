@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useId, useMemo, useState } from "react";
 import { OrgSwitcher } from "@/components/org-switcher";
+import { EvidenceUri } from "@/components/dashboard/evidence-uri";
 import { useOrg } from "@/components/org-context";
 import {
   dfControlFlexible,
@@ -161,8 +162,8 @@ export default function ContractorDetailPage() {
           </p>
           {compliance.reasons.length > 0 ? (
             <ul className="mt-2 list-disc pl-5 text-sm">
-              {compliance.reasons.map((r) => (
-                <li key={r}>{r}</li>
+              {compliance.reasons.map((reason, index) => (
+                <li key={`${index}:${reason}`}>{reason}</li>
               ))}
             </ul>
           ) : null}
@@ -424,14 +425,11 @@ export default function ContractorDetailPage() {
                   </td>
                   <td className="max-w-[12rem] truncate px-4 py-3 text-sm text-zinc-800">
                     {c.evidenceUri ? (
-                      <a
-                        href={c.evidenceUri.startsWith("http") ? c.evidenceUri : undefined}
+                      <EvidenceUri
+                        uri={c.evidenceUri}
+                        identifier={c.identifier}
                         className="text-emerald-900 underline"
-                        target={c.evidenceUri.startsWith("http") ? "_blank" : undefined}
-                        rel={c.evidenceUri.startsWith("http") ? "noopener noreferrer" : undefined}
-                      >
-                        {c.identifier ?? c.evidenceUri}
-                      </a>
+                      />
                     ) : (
                       (c.identifier ?? "—")
                     )}

@@ -1,22 +1,19 @@
-/**
- * Validate or sanitize absolute HTTP(S) URLs for persistence and link rendering.
- * Rejects javascript:, data:, and other non-http schemes.
- */
+/** Use the same URL policy for persistence and external links. */
 export function isSafeHttpUrl(raw: string): boolean {
-  try {
-    const protocol = new URL(raw).protocol;
-    return protocol === "https:" || protocol === "http:";
-  } catch {
-    return false;
-  }
+  return safeExternalHttpHref(raw) !== null;
 }
 
-/** Returns a normalized http(s) href, or null when unsafe / unparseable. */
+/** Return a normalized HTTP(S) link without embedded credentials. */
 export function safeExternalHttpHref(raw: string | null | undefined): string | null {
-  if (!raw) return null;
-  if (!isSafeHttpUrl(raw)) return null;
+  // URL repairs missing slashes and backslashes and silently drops some controls.
+  // Require an explicit authority before allowing a stored reference to become a link.
+  if (!raw || !/^https?:\/\/[^/]/i.test(raw) || /[\\\p{Cc}]/u.test(raw)) return null;
+
   try {
-    return new URL(raw).toString();
+    const url = new URL(raw);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    if (url.username || url.password) return null;
+    return url.href;
   } catch {
     return null;
   }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { OrgSwitcher } from "@/components/org-switcher";
+import { EvidenceUri } from "@/components/dashboard/evidence-uri";
 import { IncidentLinkedCapaSection } from "@/components/dashboard/incident-linked-capa-section";
 import { OshaInjuryIllnessSection } from "@/components/osha-injury-illness-section";
 import { useOrg } from "@/components/org-context";
@@ -387,18 +388,11 @@ function IncidentEvidenceSection({
                 className="flex flex-col gap-1 border-b border-zinc-100 py-2 last:border-b-0 sm:flex-row sm:justify-between"
               >
                 <span className="font-medium text-zinc-900">{r.fileName}</span>
-                {r.storageUri.match(/^https?:\/\//i) ? (
-                  <a
-                    href={r.storageUri}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`break-all ${dfInlineNavLink}`}
-                  >
-                    {r.storageUri}
-                  </a>
-                ) : (
-                  <code className="break-all text-xs text-zinc-700">{r.storageUri}</code>
-                )}
+                <EvidenceUri
+                  uri={r.storageUri}
+                  className={`break-all ${dfInlineNavLink}`}
+                  fallbackClassName="break-all text-xs text-zinc-700"
+                />
                 <span className={dfHelperXs}>
                   {r.byteSize} bytes · {new Date(r.createdAt).toLocaleString()}
                 </span>

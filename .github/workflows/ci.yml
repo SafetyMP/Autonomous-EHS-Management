@@ -193,19 +193,28 @@ jobs:
 
       - name: Detect publish-relevant changes
         id: changes
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          if ! git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+          # A new branch or shallow checkout can lack the pre-push commit.
+          # Rebuild in that case so an earlier commit in the push cannot be missed.
+          if [[ ! "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ ]] || ! git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if git diff --name-only HEAD~1 HEAD | grep -E \
-            '^(Dockerfile|\.dockerignore|package\.json|package-lock\.json|next\.config\.ts|tsconfig\.json|eslint\.config\.mjs|postcss\.config\.mjs|drizzle\.config\.ts|src/|public/|\.github/workflows/ci\.yml)' \
-            >/dev/null; then
-            echo "publish=true" >> "$GITHUB_OUTPUT"
-          else
+          # Keep these paths aligned with the Dockerfile and .dockerignore.
+          if git diff --quiet --no-renames "$BEFORE_SHA" HEAD -- \
+            Dockerfile .dockerignore .github/workflows/ci.yml \
+            package.json package-lock.json tools/release-npm/package.json \
+            next.config.ts tsconfig.json eslint.config.mjs postcss.config.mjs drizzle.config.ts \
+            demo/effectiveness.mjs src/ public/ types/; then
             echo "publish=false" >> "$GITHUB_OUTPUT"
             echo "No image-relevant paths changed; skipping GHCR publish."
+          else
+            result=$?
+            if [[ "$result" != 1 ]]; then exit "$result"; fi
+            echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Image coordinates
