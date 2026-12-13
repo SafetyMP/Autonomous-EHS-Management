@@ -203,25 +203,23 @@ curl -fsSL "https://api.scorecard.dev/projects/github.com/SafetyMP/Autonomous-EH
 
 Live score remains on the [Scorecard viewer](https://scorecard.dev/viewer/?uri=github.com/SafetyMP/Autonomous-EHS-Management); the committed SVG is a snapshot for README render reliability.
 
-### OpenSSF Best Practices Badge (Passing)
+### OpenSSF Best Practices assessment
 
-Self-certify at [bestpractices.dev](https://www.bestpractices.dev/en) (free; maintainer account required):
-
-1. **Add project** → enter repo URL `https://github.com/SafetyMP/Autonomous-EHS-Management`.
-2. Work through **Passing** criteria; cite these in-repo evidence URLs:
+1. Open the [existing project record](https://www.bestpractices.dev/en/projects/13490/passing) and confirm that the repository URL matches this project. Maintainers with edit access can continue the assessment there.
+2. Review the [passing criteria](https://www.bestpractices.dev/en/criteria/0). Use these links as evidence where applicable and verify the actual reporting, release and testing history separately.
 
 | Criterion area | Evidence in this repo |
 |----------------|----------------------|
 | Description & interaction | [README.md](README.md), [docs/README.md](docs/README.md) |
 | Contribution process | [CONTRIBUTING.md](CONTRIBUTING.md), [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| Vulnerability reporting | [SECURITY.md](SECURITY.md) (private advisory path enabled) |
+| Vulnerability reporting | [SECURITY.md](SECURITY.md) (private reporting instructions) |
 | Build & test | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), `npm run verify` in [AGENTS.md](AGENTS.md) |
 | Static analysis | [`.github/workflows/codeql-analysis.yml`](.github/workflows/codeql-analysis.yml) |
 | Supply-chain scorecard | [`.github/workflows/scorecard.yml`](.github/workflows/scorecard.yml) |
 | Dependency updates | [`.github/dependabot.yml`](.github/dependabot.yml) |
 | License | [LICENSE](LICENSE) (Apache-2.0) |
 
-3. When **Passing** is awarded, add the badge Markdown from the BadgeApp UI to [README.md](README.md) (hero badge row, after the Release shield).
+3. Verify the result on the project record before displaying any earned badge in [README.md](README.md).
 4. Optional next step: pursue **OpenSSF Baseline** on the same project entry.
 
 ---
