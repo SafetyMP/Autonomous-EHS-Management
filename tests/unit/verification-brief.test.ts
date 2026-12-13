@@ -55,6 +55,22 @@ describe("evidence shown alongside manual verification", () => {
     }
   });
 
+  it("asks to acknowledge each nonempty version and disables saving when the snapshot is unavailable", () => {
+    const controls = { label: "Mark verified", pending: false, onConfirm: vi.fn(), onCancel: vi.fn() };
+    function form(overrides: object) {
+      query.mockReturnValue({ isFetchedAfterMount: true, dataUpdatedAt: 1, data, ...overrides });
+      return renderToStaticMarkup(createElement(VerificationBrief, { ...packet, controls }));
+    }
+    expect(form({})).toContain("I checked the shift file through entry #4.");
+    expect(form({ data: { events: [...reviewed, concern] } })).toContain("through entry #5.");
+    expect(form({ data: { events: [] } })).not.toContain('type="checkbox"');
+    for (const state of [{ isError: true }, { isFetching: true }, { isPaused: true }]) {
+      expect(form(state)).not.toContain('type="checkbox"');
+      expect(form(state)).toMatch(/type="submit"[^>]*disabled/);
+    }
+    expect(controls.onConfirm).not.toHaveBeenCalled();
+  });
+
   it("shows the late concern alongside missing shifts on a new issue with identical words", () => {
     const events = [...reviewed, concern, renewed];
     expect(verificationBrief(actionId, events)).toMatchObject({

@@ -10,7 +10,7 @@ In **Actions & approvals → Corrective actions**, open a completed action. Use 
 2. Observers sign in separately, open the same action and record their own shift, a unique observation ID, what they saw and when. Support must come from someone other than the condition issuer. A concern can come from the issuer too. The saved time records when the entry was made. Check original field times and observer independence against the source records.
 3. A reviewer other than the reporting person follows up on each open concern, citing the observation ID and the evidence for the resolution. A later revision never resolves a concern on its own.
 4. Once both shifts have supplied support and every concern has a recorded resolution, an authorized person outside the current observer list can record the packet review. A new observation reopens it. A new condition also moves all previous observations to history and requires both shifts again.
-5. Open **Verify effectiveness** from the register or action details. Check **Shift evidence at verification** with the team before making a decision. The form displays a snapshot. The separate verification mutation uses the reviewer’s decision and notes. It does not require a shift packet or check its revision. Once verified, the action and its shift packet remain read-only. Escalate outstanding issues to the supervisor and record necessary follow-up as separate work.
+5. Open **Verify effectiveness** from the register or action details. Check **Shift evidence at verification** with the team before making a decision. If there are entries, acknowledge the last entry number after checking the file. The application allows verification without a shift packet. A matching sequence alone cannot judge whether the repair worked. Once verified, the action and its shift packet remain read-only. Escalate outstanding issues to the supervisor and record necessary follow-up as separate work.
 
 Use record references instead of personal information. The packet carries no attachments. Verify the references in the original source. The public demo simulates the steps with fixed fictional records and never writes to a server.
 
@@ -22,7 +22,13 @@ Use record references instead of personal information. The packet carries no att
 - Compare missing shifts with open concern IDs, including any from earlier conditions. On the action page, **Shift evidence review** provides the full record and follow-up controls.
 - An empty history means no packet was recorded. An unavailable read establishes nothing. The form hides the prior result while checking or after a failed refresh. Retry or ask the team about the original records.
 
-This is a point-in-time aid. A new entry can arrive after the read and before the reviewer submits notes. The form does not prevent verification, record a separate sign-off or attach the snapshot to the audit trail.
+If the night shift adds entry 9 while you draft against entry 8, a save against entry 8 stops. The form keeps your notes while it stays open. Choose **Check for changes**, read the new entries and revise your notes as needed. When the displayed sequence changes, the earlier acknowledgement clears. A failed or paused read disables confirmation. Once the review is complete, acknowledge the current entry and make a fresh decision. Acknowledging the file does not resolve a concern or count as a separate packet review.
+
+### Application integration
+
+For a transition to **verified**, pass the length of the reviewed `capa.shiftHistory` events array as `expectedShiftVersion` to `capa.updateStatus`. Omitting it asserts an empty history for compatibility with actions that never used shift evidence. A stale or future version returns `CONFLICT`. Reload and show the changes to a person before trying again. Never retry with the new version automatically.
+
+Shift entry and verification transactions acquire the same action row lock. Under the default PostgreSQL read committed isolation, verification reads the validated history in a separate statement after acquiring the lock. A mismatch leaves the action, transition history and audit trail unchanged. If verification commits first, later shift submissions encounter a verified action. On success the status audit includes `shiftVersion`. This comparison assumes append-only histories written by the application. It cannot establish that a person inspected the source records.
 
 ## Access and history
 

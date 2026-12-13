@@ -17,7 +17,9 @@ A simple per-shift checklist would count the two original notes for both conditi
 
 [Open the refresh check](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=refresh). Alex reviewed entry 8 at 21:30. Choose **Check for changes** and compare the incoming note with the earlier review. Try a supporting observation, a reissued condition, no change and a failed refresh. The technical guide shows the sequence behind the selected response.
 
-The walkthrough runs the same [advisory calculation](../demo/revision-review.mjs) as the verification forms on fictional records. In the [application](shift-evidence.md), the form reads the saved packet for the selected action. A refresh cannot guarantee that evidence will remain unchanged through submission.
+As the shift lead, choose **Try the 21:30 draft**. A late concern, a new supporting observation and a reissue all move the file to entry 9. The old draft refers to entry 8, so verification would stop. For the concern, follow up with Val Ortiz about the packing log. Select **No new entries** to see what matching numbers establish. Try **Pause and recheck** when the read fails.
+
+The walkthrough uses the same [sequence comparison](../demo/revision-review.mjs) as the [application](shift-evidence.md). The public site makes no submission. The application also checks permissions, status and notes, and compares the displayed version with the shift history while holding the action lock.
 
 ## Earlier shift handoff and dock round
 

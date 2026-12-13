@@ -1,7 +1,7 @@
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
-import { ReviewError, reviewShifts } from "../../../../demo/revision-review.mjs";
+import { matchesShiftVersion, ReviewError, reviewShifts } from "../../../../demo/revision-review.mjs";
 import { PERMISSIONS, assertPermission, userHasPermission } from "@/lib/rbac";
 import type { Db } from "@/server/db";
 import { correctiveAction, workflowTransition } from "@/server/db/schema";
@@ -54,6 +54,34 @@ function actionFilter(input: Packet) {
   );
 }
 
+// All shift writers and final verification lock this row before reading the
+// stream. A separate read after the lock sees the previous writer's commit.
+async function lockPacket(tx: Pick<Db, "select">, input: Packet) {
+  const [action] = await tx.select({ status: correctiveAction.status })
+    .from(correctiveAction).where(actionFilter(input)).limit(1).for("update");
+  if (!action) throw new TRPCError({ code: "NOT_FOUND" });
+  return action;
+}
+
+export async function checkVerificationVersion(
+  tx: Pick<Db, "select">, input: Packet, expected: number,
+) {
+  const key = packet.parse(input);
+  const action = await lockPacket(tx, key);
+  if (action.status !== "completed") {
+    throw new TRPCError({ code: "CONFLICT", message: "The corrective action changed. Reload it before recording a transition." });
+  }
+  const events = await loadEvents(tx, key);
+  if (!matchesShiftVersion(expected, events.length)) {
+    throw new TRPCError({
+      code: "CONFLICT",
+      message: "Shift evidence changed. Verification was not saved. Choose Check for changes and review the new entries before submitting again.",
+    });
+  }
+  // Validate the append-only prefix without imposing a packet-review requirement.
+  reviewShifts(key.correctiveActionId, events);
+}
+
 function status(state: ReturnType<typeof reviewShifts>) {
   if (!state.revision) return "unstarted";
   if (state.concerns.length) return "concern";
@@ -84,10 +112,7 @@ export const recordShift = protectedMutation.input(packet.extend({
   return db.transaction(async (tx) => {
     await assertPermission(tx, user.id, organizationId, PERMISSIONS.CAPA_READ);
     await assertPermission(tx, user.id, organizationId, isReview ? PERMISSIONS.CAPA_APPROVE : PERMISSIONS.CAPA_UPDATE);
-    // All shift writers lock the same parent before reading or extending its log.
-    const [action] = await tx.select({ status: correctiveAction.status })
-      .from(correctiveAction).where(actionFilter(input)).limit(1).for("update");
-    if (!action) throw new TRPCError({ code: "NOT_FOUND" });
+    const action = await lockPacket(tx, input);
     if (action.status !== "completed") {
       throw new TRPCError({ code: "BAD_REQUEST", message: "Record evidence on a completed action awaiting verification." });
     }

@@ -50,3 +50,34 @@ test("a fabricated update cannot restore a checked state", async ({ page }) => {
   await page.goto("./#/case?section=refresh&update=constructor&checked=yes");
   await expect(page.locator("#packet-delta")).toContainText("Latest packet not checked");
 });
+
+for (const width of [390, 1280]) {
+  test(`shift lead rehearses a draft collision at ${width}px`, async ({page}) => {
+    await page.setViewportSize({width, height: 844});
+    await page.goto("./#/case?section=refresh");
+    const choice = page.getByRole("button", {name: "Try the 21:30 draft"});
+    const feedback = page.locator("#draft-feedback");
+    for (const [update, result, next] of [
+      ["late", "Verification would stop", "Val Ortiz"],
+      ["support", "Verification would stop", "additional supporting note"],
+      ["reissue", "Verification would stop", "Maya needs new accounts"],
+      ["same", "The entries still match", "Alex’s review covers"],
+      ["unavailable", "Pause the handoff", "Retry the check"],
+    ] as const) {
+      await page.locator("#shift-update").selectOption(update);
+      await expect(choice).toBeHidden();
+      await page.locator("#refresh-packet").click();
+      await expect(page.locator("#packet-delta")).toContainText(next);
+      await expect(feedback).toBeEmpty();
+      await choice.press("Enter");
+      await expect(feedback).toContainText(result);
+      if (result === "Verification would stop") {
+        await expect(feedback).toContainText("entry 8. The file now ends at entry 9");
+        await expect(feedback).toContainText("saves no verification");
+      }
+      await page.getByRole("button", {name: "Pause and recheck"}).click();
+      await expect(feedback).toContainText(update === "same" ? "optional" : "Keep the file open");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}

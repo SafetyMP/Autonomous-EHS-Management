@@ -112,3 +112,12 @@ export function verificationBrief(actionId, events) {
     state.reviewed ? "reviewed" : "review";
   return { ...state, sequence: events.length, lastReview, changes: events.slice(lastReview), disposition };
 }
+
+/**
+ * Compare two versions of the same validated, append-only action history.
+ * @param {number} draft
+ * @param {number} latest
+ */
+export function matchesShiftVersion(draft, latest) {
+  return Number.isSafeInteger(draft) && draft >= 0 && draft === latest;
+}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useId, useState } from "react";
+import { dfControl } from "@/lib/dashboard-field-styles";
 import { verificationBrief } from "../../../demo/revision-review.mjs";
 import { trpc } from "@/trpc/react";
 
@@ -31,7 +33,17 @@ function summarize(id: string, events: Entry[]) {
   }
 }
 
-export function VerificationBrief(packet: Packet) {
+type Controls = {
+  label: string;
+  pending: boolean;
+  error?: string;
+  onConfirm: (version: number, notes: string) => void;
+  onCancel: () => void;
+};
+
+export function VerificationBrief({ controls, ...packet }: Packet & { controls?: Controls }) {
+  const field = useId();
+  const [notes, setNotes] = useState("");
   const history = trpc.capa.shiftHistory.useQuery(packet, {
     refetchOnMount: "always",
     retry: false,
@@ -42,7 +54,7 @@ export function VerificationBrief(packet: Packet) {
   const snapshot = !waiting && !history.isPaused && !history.isError && history.data
     ? summarize(packet.correctiveActionId, history.data.events)
     : null;
-  return (
+  const brief = (
     <section aria-label="Shift evidence at verification" className="my-4 min-w-0 space-y-2 rounded-lg border border-zinc-300 bg-zinc-50 p-3 text-sm text-zinc-900 [overflow-wrap:anywhere]">
       <p className="font-semibold">Shift evidence at verification</p>
       <div role="status" aria-atomic="true" className="space-y-1">
@@ -70,10 +82,41 @@ export function VerificationBrief(packet: Packet) {
             <li key={i}>#{snapshot.lastReview + i + 1} · {entryLabel(entry)}</li>)}
         </ol>
       </details>}
-      <button type="button" disabled={history.isFetching} className="btn-secondary" onClick={() => void history.refetch()}>
+      <button type="button" disabled={history.isFetching || controls?.pending} className="btn-secondary" onClick={() => void history.refetch()}>
         Check for changes
       </button>
-      <p>Evidence can change after this check. Verification freezes the packet even if concerns remain open. You decide whether to proceed.</p>
+      <p>A new entry before save stops verification. Verification freezes the packet even if concerns remain open. You decide whether to proceed.</p>
     </section>
+  );
+  if (!controls) return brief;
+  return (
+    <form className="mt-3 space-y-3" onSubmit={(event) => {
+      event.preventDefault();
+      if (!snapshot || controls.pending || notes.trim().length < 20) return;
+      controls.onConfirm(snapshot.sequence, notes.trim());
+    }}>
+      {brief}
+      <label className="block text-sm font-semibold text-zinc-900" htmlFor={field}>
+        Effectiveness / verification notes (min 20 characters)
+      </label>
+      <textarea id={field} required minLength={20} maxLength={20000} rows={4} className={dfControl}
+        value={notes} disabled={controls.pending} onChange={(e) => setNotes(e.target.value)} />
+      {snapshot && snapshot.sequence > 0 && (
+        <label key={snapshot.sequence} className="flex min-h-11 items-center gap-2">
+          <input type="checkbox" required disabled={controls.pending} />
+          I checked the shift file through entry #{snapshot.sequence}.
+        </label>
+      )}
+      {controls.error && <p role="alert" className="text-sm text-red-800">{controls.error}</p>}
+      <div className="flex flex-wrap gap-2">
+        <button type="submit" className="btn-primary" disabled={!snapshot || controls.pending || notes.trim().length < 20}
+          aria-busy={controls.pending}>
+          {controls.pending ? "Saving…" : controls.label}
+        </button>
+        <button type="button" className="btn-secondary" disabled={controls.pending} onClick={controls.onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
   );
 }

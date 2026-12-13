@@ -278,6 +278,10 @@ it.runIf(process.env.CAPA_POSTGRES_TEST === "1")("shift history survives revisio
       ...observation, reference: "C1", result: "concern", note: "Contrary observation received",
     } });
     expect((await reviewer.shiftHistory(packet)).state.reviewed).toBe(false);
+    const verify = { ...packet, status: "verified", verificationNotes: "Separate field follow-up documented." } as const;
+    // A late concern arrived while the reviewer was drafting the note.
+    await expect(reviewer.updateStatus({ ...verify, expectedShiftVersion: 4 })).rejects.toMatchObject({ code: "CONFLICT" });
+    await expect(reviewer.updateStatus(verify)).rejects.toMatchObject({ code: "CONFLICT" });
     await reviewer.recordShift({ ...packet, expectedVersion: 5, entry: { kind: "scope", condition: "Changed condition" } });
     await expect(observer.recordShift({ ...packet, expectedVersion: 5, entry: { ...observation, reference: "old" } }))
       .rejects.toMatchObject({ code: "CONFLICT" });
@@ -294,6 +298,14 @@ it.runIf(process.env.CAPA_POSTGRES_TEST === "1")("shift history survives revisio
       .toEqual({ sequence: 7, revision: 2, state: "collecting" });
     const [stored] = await db.select().from(correctiveAction).where(eq(correctiveAction.id, action.id));
     expect(stored).toMatchObject({ status: "completed", verificationNotes: null });
+    await expect(reviewer.updateStatus({
+      ...verify, correctiveActionId: action.id.toUpperCase(), expectedShiftVersion: 7,
+    })).resolves.toMatchObject({ status: "verified" });
+    await expect(reviewer.recordShift({ ...packet, expectedVersion: 7, entry: first.entry }))
+      .rejects.toMatchObject({ code: "BAD_REQUEST" });
+    const audit = await db.select().from(auditLog).where(eq(auditLog.entityId, action.id));
+    expect(audit.filter((row) => row.action === "capa.update_status"))
+      .toEqual([expect.objectContaining({ payload: expect.objectContaining({ shiftVersion: 7 }) })]);
   } finally {
     await pool.end();
   }
