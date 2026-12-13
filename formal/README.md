@@ -2,7 +2,7 @@
 
 [Application guide](../README.md) · [Documentation](../docs/README.md) · [Verification workflow](../.github/workflows/lean.yml)
 
-From the repository root with Elan installed, run both checks used in CI. The first command validates the four workflow models and their generated tables. Retention runs separately.
+From the repository root with Elan installed, run both checks used in CI. The first command checks the workflow models, including the generated tables and the shift evidence proof. Retention runs separately.
 
 ```bash
 npm run verify:lean
@@ -34,3 +34,7 @@ Incident status writes compare the current organization and status with the revi
 ## Controlled documents
 
 Controlled-document metadata edits now use the [Lean-generated status list](DocumentMetadata.lean) in the database update. Draft and approved records accept edits. Obsolete and retained obsolete records reject them. The writer changes only the submitted fields and records an audit event after a successful update. A PostgreSQL test checks a concurrent retirement and two edits to different fields. This applies to the metadata editor. [Document router](../src/server/trpc/routers/document.ts)
+
+## Shift evidence
+
+[ShiftReview.lean](ShiftReview.lean) models one action with a sequential history of accepted entries. It proves that revising the condition resets readiness and review, a recorded review needs both supporting revisions and no unresolved concerns, and a concern persists through any sequence without its specific resolution. The proof assumes valid events. [The browser and server evaluator](../demo/revision-review.mjs) checks identity separation, reference uniqueness and sequence rules. [Runtime tests](../tests/unit/revision-review.test.ts) compare it with a revision-aware tracker. The proof does not cover JavaScript execution, database behavior, the truth of an observation or authorization.

@@ -7,9 +7,10 @@ import {
 } from "./case.js";
 import { normalizeRound, writeRound, renderRound } from "./field-round.js";
 import { phases, trials, renderGuide } from "./technical-guide.js";
+import { readRevision, writeRevision, renderRevision, renderRevisionTrace } from "./revision-case.js";
 
 const main = document.querySelector("#main");
-const sections = ["brief", "round", "packet", "pilot"];
+const sections = ["brief", "round", "packet", "pilot", "revision"];
 function known(value, options, fallback) {
   return Object.hasOwn(options, value) ? value : fallback;
 }
@@ -34,7 +35,7 @@ function readLocation() {
   const requestedSection = params.get("section");
   let section = sections.includes(requestedSection)
     ? requestedSection
-    : "brief";
+    : "revision";
   // Previous shared links predate the business brief and section selector.
   if (!sections.includes(requestedSection)) {
     if (route === "/field") section = "round";
@@ -48,6 +49,7 @@ function readLocation() {
   }
   return {
     section,
+    revision: readRevision(params),
     round: normalizeRound(params),
     view: technical ? "technical" : "case",
     packet: known(
@@ -78,6 +80,7 @@ function link(view, state, section = state.section) {
   const params = new URLSearchParams();
   params.set("section", section);
   writeRound(params, state.round);
+  writeRevision(params, state.revision);
   if (state.packet !== "installation") params.set("packet", state.packet);
   if (state.handoff) params.set("handoff", state.handoff);
   if (state.trial !== "packet") params.set("trial", state.trial);
@@ -130,7 +133,11 @@ function technical() {
 }
 function show() {
   selection = readLocation();
-  if (selection.view === "technical") technical();
+  if (selection.section === "revision") {
+    if (selection.view === "technical")
+      renderRevisionTrace(main, selection, link("case", selection));
+    else renderRevision(main, selection, save);
+  } else if (selection.view === "technical") technical();
   else if (selection.section === "packet")
     renderPacket(main, selection, (patch) => {
       if (

@@ -222,7 +222,7 @@ jobs:
             Dockerfile .dockerignore .github/workflows/ci.yml \
             package.json package-lock.json tools/release-npm/package.json \
             next.config.ts tsconfig.json eslint.config.mjs postcss.config.mjs drizzle.config.ts \
-            demo/effectiveness.mjs src/ public/ types/; then
+            demo/effectiveness.mjs demo/revision-review.mjs src/ public/ types/; then
             echo "publish=false" >> "$GITHUB_OUTPUT"
             echo "No image-relevant paths changed; skipping GHCR publish."
           else

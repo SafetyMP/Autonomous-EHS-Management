@@ -55,6 +55,16 @@ test.describe("core spine CAPA lifecycle (@smoke)", () => {
     await page.getByRole("button", { name: /^Mark complete$/ }).click();
     await expect(page.locator('[data-capa-status="completed"]')).toBeVisible({ timeout: 30_000 });
 
+    // The shift review persists its own history independently of verification.
+    await page.getByLabel("Condition 1 and work record reference").fill("Idle line · WO-1");
+    await page.getByRole("button", { name: "Issue condition 1" }).click();
+    await expect(page.getByText("Saved entry 1 for condition 1.")).toBeVisible();
+    await page.getByText("Issue a revised condition").click();
+    await page.getByLabel("Condition 2 and work record reference").fill("Loaded line · WO-1");
+    await page.getByRole("button", { name: "Issue condition 2" }).click();
+    await expect(page.getByText("Saved entry 2 for condition 2.")).toBeVisible();
+    await expect(page.locator('[data-capa-status="completed"]')).toBeVisible();
+
     await page.getByRole("button", { name: /^Verify effectiveness$/ }).click();
     await page
       .getByLabel(/Effectiveness \/ verification notes/i)
@@ -63,6 +73,8 @@ test.describe("core spine CAPA lifecycle (@smoke)", () => {
     await expect(page.locator('[data-capa-status="verified"]')).toBeVisible({ timeout: 30_000 });
     await page.reload();
     await expect(page.locator('[data-capa-status="verified"]')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText("Condition 2 · Loaded line · WO-1")).toBeVisible();
+    await expect(page.getByText("Issue a revised condition")).toHaveCount(0);
     await expect(
       page.getByText("Playwright verification notes confirming corrective action effectiveness."),
     ).toBeVisible();

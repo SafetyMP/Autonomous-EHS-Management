@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useId, useState } from "react";
 import { CapaSourcePanel, CapaStatusStepper } from "@/components/dashboard/capa-source-panel";
+import { ShiftReviewPanel } from "@/components/dashboard/shift-review-panel";
 import { EffectivenessPanel } from "@/components/dashboard/effectiveness-panel";
 import { EhsEvidenceRegistrySection } from "@/components/dashboard/ehs-evidence-registry-section";
 import { OrgSwitcher } from "@/components/org-switcher";
@@ -81,6 +82,7 @@ function CapaDetailContent() {
     onSuccess: async () => {
       await utils.capa.get.invalidate({ organizationId: org, correctiveActionId: capaId! });
       void utils.capa.list.invalidate({ organizationId: org });
+      await utils.capa.shiftHistory.invalidate({ organizationId: org, correctiveActionId: capaId! });
       setSavedMessage("Corrective action status saved.");
       setShowVerify(false);
       setVerifyNotes("");
@@ -198,6 +200,11 @@ function CapaDetailContent() {
         </p>
       </section>
 
+      {(capa.status === "completed" || capa.status === "verified") && (
+        <ShiftReviewPanel key={"shift/" + org + "/" + capa.id} organizationId={org} correctiveActionId={capa.id}
+          readOnly={capa.status === "verified"} members={members} />
+      )}
+
       {capa.status === "completed" && <EffectivenessPanel key={`${org}/${capa.id}`} owner={ownerEmail} />}
 
       {next && capa.status !== "verified" ? (
@@ -220,6 +227,7 @@ function CapaDetailContent() {
                 });
               }}
             >
+              <p className={dfMuted}>Check the latest shift packet with your team first. Verification freezes its history, even if concerns remain open. This separate decision does not check the packet automatically.</p>
               <label className="block text-sm font-semibold text-zinc-900" htmlFor={verifyNotesId}>
                 Effectiveness / verification notes (min 20 characters)
               </label>
