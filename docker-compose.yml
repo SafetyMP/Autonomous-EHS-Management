@@ -2,7 +2,7 @@
 # Not used in CI — for developer / SRE smoke of container parity before Kubernetes.
 #
 # Setup:
-#   1) cp .env.docker.example .env.docker
+#   1) cp deploy/env/.env.docker.example .env.docker
 #   2) Replace the sample secrets in .env.docker. The production-mode server also
 #      requires UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN for rate limiting.
 #      Keep this file private and out of version control.

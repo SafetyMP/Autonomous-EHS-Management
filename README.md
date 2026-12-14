@@ -23,7 +23,7 @@ Use Node.js 22, npm 10.9.2 and Docker with Compose.
 git clone https://github.com/SafetyMP/Autonomous-EHS-Management.git
 cd Autonomous-EHS-Management
 npm ci
-cp .env.demo.example .env.local
+cp deploy/env/.env.demo.example .env.local
 ```
 
 In `.env.local`, set a unique `BETTER_AUTH_SECRET` of at least 32 characters and change `DEMO_ADMIN_PASSWORD`. Keep `DATABASE_USE_PG=1` and the local database at `127.0.0.1:5433`. Read the [upgrade guide](docs/runbooks/postgres-upgrade.md) before reusing a database.
@@ -33,14 +33,14 @@ npm run demo:up
 npm run dev
 ```
 
-`demo:up` starts PostgreSQL, migrates it and seeds local accounts. Choose **Try demo admin** at [local sign-in](http://localhost:3000/sign-in). Stop the server with Ctrl+C, then run `docker compose -f docker-compose.demo.yml stop`. Disable demo mode in production.
+`demo:up` starts PostgreSQL, migrates it and seeds local accounts. Choose **Try demo admin** at [local sign-in](http://localhost:3000/sign-in). Stop the server with Ctrl+C, then run `docker compose --project-directory . -f deploy/docker-compose.demo.yml stop`. Disable demo mode in production.
 
 ## Test and contribute
 
 - Run `npm run verify` for ESLint, TypeScript and Vitest. [Database and browser tests](docs/qa/README.md) need additional setup.
-- For [Pages](docs/engineering/github-pages-demo.md), install Chromium with `npx playwright install chromium` and run `npx playwright test --config playwright.demo.config.ts`.
+- For [Pages](docs/engineering/github-pages-demo.md), install Chromium with `npx playwright install chromium` and run `npm run test:pages`.
 - Read the [architecture](docs/engineering/architecture-map.md), [contributor guide](.github/CONTRIBUTING.md) and [repository rules](AGENTS.md).
 
 Check [module maturity](docs/module-maturity.md) and [reporting limits](docs/regulatory/COMPLIANCE.md) before deployment. The application makes no certification or agency filing determination.
 
-[Documentation](docs/README.md) · [Self-hosting](docs/runbooks/self-host-quickstart.md) · [Releases](https://github.com/SafetyMP/Autonomous-EHS-Management/releases) · [Container](https://github.com/SafetyMP/Autonomous-EHS-Management/pkgs/container/autonomous-ehs-management%2Fehs-web) · [Support](.github/SUPPORT.md) · [Security](SECURITY.md) · [Apache 2.0](LICENSE)
+[Documentation](docs/README.md) · [Self-hosting](docs/runbooks/self-host-quickstart.md) · [Releases](https://github.com/SafetyMP/Autonomous-EHS-Management/releases) · [Container](https://github.com/SafetyMP/Autonomous-EHS-Management/pkgs/container/autonomous-ehs-management%2Fehs-web) · [Support](.github/SUPPORT.md) · [Security](.github/SECURITY.md) · [Apache 2.0](LICENSE)

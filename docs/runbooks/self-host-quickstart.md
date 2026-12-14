@@ -157,4 +157,4 @@ External systems POST to **`POST /api/integration/inbound`** with bearer **`INTE
 
 ## Terraform / EKS starter
 
-Optional VPC + EKS in [`infra/terraform/`](../../infra/terraform/). Promotion and OIDC deploy paths: [docs/engineering/REPO_SETUP.md](../engineering/REPO_SETUP.md), [`.github/workflows/cd-promote-production.yml`](../../.github/workflows/cd-promote-production.yml).
+Optional VPC + EKS in [`deploy/terraform/`](../../deploy/terraform/). Promotion and OIDC deploy paths: [docs/engineering/REPO_SETUP.md](../engineering/REPO_SETUP.md), [`.github/workflows/cd-promote-production.yml`](../../.github/workflows/cd-promote-production.yml).

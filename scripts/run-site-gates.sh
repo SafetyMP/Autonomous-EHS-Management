@@ -6,7 +6,7 @@ cd "$ROOT"
 
 set -a
 # shellcheck disable=SC1091
-source "$ROOT/.env.ci"
+source "$ROOT/deploy/env/.env.ci"
 set +a
 
 export DATABASE_URL="${DATABASE_URL:-postgresql://ci:ci@127.0.0.1:5433/ehs_ci}"

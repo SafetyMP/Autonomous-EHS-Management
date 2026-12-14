@@ -1,6 +1,6 @@
 # Autonomous EHS documentation
 
-[Local setup](../README.md#run-the-application-locally) · [Engineering](engineering/README.md) · [Console workflows](workflows/README.md) · [Operations](runbooks/README.md) · [Testing](qa/README.md) · [Support](../.github/SUPPORT.md)
+[Local setup](../README.md#run-the-application-locally) · [Deployment files](../deploy/) · [Engineering](engineering/README.md) · [Console workflows](workflows/README.md) · [Operations](runbooks/README.md) · [Testing](qa/README.md) · [Support](../.github/SUPPORT.md)
 
 ## Start with the application
 
@@ -27,7 +27,7 @@
 | Identity | [OIDC provisioning](runbooks/OIDC_JIT_PROVISIONING.md) · [HR integration playbook](roadmap/hris-portco-integration-playbook.md) |
 | Data exchange | [Inbound contract](integrations/integration-inbound-contract.md) · [Field mapping](integrations/integration-connector-mapping.md) · [Outbound webhooks](integrations/operational-webhooks.md) · [Context Sync](runbooks/context-sync-provenance.md) |
 | Regulatory scope | [Reporting limits](regulatory/regulatory-posture-boundary.md) · [Dated program guides](regulatory/) |
-| Security | [Private reporting](../SECURITY.md) · [Threat model](../specs/threat-model.yaml) · [Audit logs](runbooks/audit-log-governance.md) |
+| Security | [Private reporting](../.github/SECURITY.md) · [Threat model](../specs/threat-model.yaml) · [Audit logs](runbooks/audit-log-governance.md) |
 
 ## Plan a pilot
 
@@ -41,8 +41,8 @@ The [public shift exercise](https://safetymp.github.io/Autonomous-EHS-Management
 
 - [Governance](engineering/GOVERNANCE.md) · [Code of conduct](../.github/CODE_OF_CONDUCT.md) · [Roadmap](roadmap/ROADMAP.md) · [Engineering plans](roadmap/README.md)
 - [Repository setup](engineering/REPO_SETUP.md) · [GitHub and demo metadata](engineering/repository-discovery.md) · [Development tools and deployment](engineering/cursor-tool-connections-deployment.md)
-- [Repository rules](../AGENTS.md) · [Implementation context](engineering/CONTEXT.md) · [Factory history](history/factory-overlay.md)
+- [Repository rules](../AGENTS.md) · [Implementation context](engineering/CONTEXT.md) · [Historical changelog](history/CHANGELOG.md) · [Factory history](history/factory-overlay.md)
 
 The [decision records](adr/) and [QA dossiers](qa/) describe their recorded revisions. The [Calm Focus dossier](qa/calm-focus-final-dossier.md) and [earlier navigation map](qa/ia-task-mode-map.md) predate the corporate overview. Use the console manual for current labels.
 
-Update this index and the relevant README links when adding or retiring a guide. Community guides live in [GitHub resources](../.github/). Private reporting instructions remain in [SECURITY.md](../SECURITY.md).
+Update this index and the relevant README links when adding or retiring a guide. Community guides live in [GitHub resources](../.github/). Private reporting instructions remain in [SECURITY.md](../.github/SECURITY.md).

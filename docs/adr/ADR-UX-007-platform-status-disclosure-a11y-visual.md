@@ -104,7 +104,7 @@ When banner body text exceeds **two lines** at the desktop content width:
 
 | Item | Contract |
 |------|----------|
-| Manifest path (preferred) | `evidence/calm-focus-visual-manifest.json` |
+| Manifest path (preferred) | `docs/qa/evidence/calm-focus-visual-manifest.json` |
 | Alternate harness path | `.corp-harness/evidence/calm-focus-visual-manifest.json` (acceptable if site evidence root is harness-scoped; promote packet must cite the path used) |
 | Canonical surfaces (4) | (1) desk_contributor Today collapsed 1440×900; (2) desk_supervisor Today collapsed 1440×900; (3) desk_supervisor Today KPI expanded 1440×900; (4) field Today 1440×900 **or** 390×844 per R-CF-PL-007 |
 | Manifest fields | Non-empty `sha256` per surface id; relative screenshot paths; viewport metadata |
@@ -117,10 +117,10 @@ Example shape (illustrative — not implemented here):
   "program": "ehs-ux",
   "cycle": "calm-focus-gen-1",
   "surfaces": [
-    { "id": "desk_contributor_today_collapsed", "viewport": "1440x900", "path": "evidence/visual/….png", "sha256": "<hex>" },
-    { "id": "desk_supervisor_today_collapsed", "viewport": "1440x900", "path": "evidence/visual/….png", "sha256": "<hex>" },
-    { "id": "desk_supervisor_today_kpi_expanded", "viewport": "1440x900", "path": "evidence/visual/….png", "sha256": "<hex>" },
-    { "id": "field_today", "viewport": "390x844", "path": "evidence/visual/….png", "sha256": "<hex>" }
+    { "id": "desk_contributor_today_collapsed", "viewport": "1440x900", "path": "docs/qa/evidence/visual/….png", "sha256": "<hex>" },
+    { "id": "desk_supervisor_today_collapsed", "viewport": "1440x900", "path": "docs/qa/evidence/visual/….png", "sha256": "<hex>" },
+    { "id": "desk_supervisor_today_kpi_expanded", "viewport": "1440x900", "path": "docs/qa/evidence/visual/….png", "sha256": "<hex>" },
+    { "id": "field_today", "viewport": "390x844", "path": "docs/qa/evidence/visual/….png", "sha256": "<hex>" }
   ]
 }
 ```
@@ -237,7 +237,7 @@ Falsification checklist (confirmed 2026-07-19):
 | Artifact | Path |
 |----------|------|
 | This ADR | `docs/adr/ADR-UX-007-platform-status-disclosure-a11y-visual.md` |
-| Visual manifest | `evidence/calm-focus-visual-manifest.json` (or `.corp-harness/evidence/…`) |
+| Visual manifest | `docs/qa/evidence/calm-focus-visual-manifest.json` (or `.corp-harness/evidence/…`) |
 | A11y digest | `evidence/calm-focus-a11y-[hash].txt` |
 | Claim lint digest | `evidence/calm-focus-claim-lint-[hash].txt` |
 | Banner / cohesion | module-maturity-check + G-CF-VISUAL-BANNERS screenshots |

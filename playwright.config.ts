@@ -2,7 +2,7 @@ import path from "node:path";
 import dotenv from "dotenv";
 import { defineConfig, devices } from "@playwright/test";
 
-dotenv.config({ path: path.join(__dirname, ".env.ci") });
+dotenv.config({ path: path.join(__dirname, "deploy/env/.env.ci") });
 
 export default defineConfig({
   testDir: path.join(__dirname, "tests/e2e"),

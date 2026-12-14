@@ -41,7 +41,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 FROM base AS deps
 COPY package.json package-lock.json ./
-COPY tools/release-npm/package.json ./tools/release-npm/
+COPY scripts/release-npm/package.json ./scripts/release-npm/
 RUN npm ci --ignore-scripts --no-audit --no-fund
 
 FROM base AS builder

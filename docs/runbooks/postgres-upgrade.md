@@ -13,7 +13,7 @@ A logical restore rebuilds the indexes using the destination's comparison rules.
 The commands below cover the single local demo database. For the full stack, use `docker-compose.yml` with your private `--env-file .env.docker` and the volume key `ehs_compose_pg`. The dev container uses `.devcontainer/docker-compose.yml` and `ehs_devcontainer_pg`. Keep its automatic migration and demo seed disabled during restoration. Use the same Compose project name, configuration and Docker context as the original deployment.
 
 1. Rehearse the restore first. Inventory roles, extensions, databases, collations, grants, tablespaces, database settings and the exact source volume and image. Retain the old image and configuration for rollback. Back up each database and protect the backups as sensitive data. A [database archive](https://www.postgresql.org/docs/16/app-pgdump.html) does not include cluster-wide roles or tablespaces.
-2. Stop all writers, including local clients and background jobs. Keep the previous database running under its original configuration. From that checkout, use a private directory on protected storage outside the repository. Run each command only after the preceding one succeeds.
+2. Stop all writers, including local clients and background jobs. Keep the previous database running under its original configuration. The commands below assume an older checkout with the Compose file in the repository root. If the file is under `deploy/`, substitute `docker compose --project-directory . -f deploy/docker-compose.demo.yml` for the Compose prefix. From that checkout, use a private directory on protected storage outside the repository. Run each command only after the preceding one succeeds.
 
 ```sh
 umask 077
@@ -38,7 +38,7 @@ volumes:
 YAML
 
 ehs_compose() {
-  docker compose -f docker-compose.demo.yml -f "$override" "$@"
+  docker compose --project-directory . -f deploy/docker-compose.demo.yml -f "$override" "$@"
 }
 ehs_compose config --volumes
 ehs_compose config | grep -F 'name: ehs_demo_pg16_alpine_v1'

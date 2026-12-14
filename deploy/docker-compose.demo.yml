@@ -1,6 +1,6 @@
 # Local Postgres with pgvector for demos and development.
-# Usage: docker compose -f docker-compose.demo.yml up -d
-# Then copy .env.demo.example to .env.local, set DATABASE_USE_PG=1, run migrations and demo seed.
+# Usage: docker compose --project-directory . -f deploy/docker-compose.demo.yml up -d
+# Then copy deploy/env/.env.demo.example to .env.local, set DATABASE_USE_PG=1, run migrations and demo seed.
 
 services:
   postgres:

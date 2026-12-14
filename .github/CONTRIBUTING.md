@@ -10,14 +10,14 @@ Help improve corporate EHS navigation, the incident-to-corrective-action workflo
 4. Make a focused change and run the applicable checks below.
 5. Open a PR using [the template](pull_request_template.md), with the problem, resulting behavior, and verification evidence.
 
-For retention, RAG safety, regulatory behavior, or incident/CAPA lifecycle changes, open a [Compliance issue](ISSUE_TEMPLATE/compliance_change.md) first and follow [docs/regulatory/COMPLIANCE.md](../docs/regulatory/COMPLIANCE.md). Use [.github/SUPPORT.md](SUPPORT.md) for troubleshooting and [SECURITY.md](../SECURITY.md) for private vulnerability reports.
+For retention, RAG safety, regulatory behavior, or incident/CAPA lifecycle changes, open a [Compliance issue](ISSUE_TEMPLATE/compliance_change.md) first and follow [docs/regulatory/COMPLIANCE.md](../docs/regulatory/COMPLIANCE.md). Use [.github/SUPPORT.md](SUPPORT.md) for troubleshooting and [SECURITY.md](SECURITY.md) for private vulnerability reports.
 
 ## Two surfaces, one repository
 
 | Change | Boundary to preserve | Verification |
 |---|---|---|
 | Full application (`src/`, database, server) | Authentication, organization scope, RBAC, workflow transitions, and human approvals | `./scripts/verify.sh`; applicable integration and browser checks from [AGENTS.md](../AGENTS.md) |
-| Public walkthrough (`demo/`) | Static, synthetic, read-only examples; no backend credentials or operational data | `npx playwright test --config playwright.demo.config.ts` |
+| Public walkthrough (`demo/`) | Static, synthetic, read-only examples; no backend credentials or operational data | `npm run test:pages` |
 | Documentation or metadata | Accurate product claims, working links, and clear demo/package distinction | Check affected links and commands; run repository checks required by [AGENTS.md](../AGENTS.md) |
 
 The walkthrough may illustrate a workflow; it must not suggest that it has performed a backend action. Full-application permission checks must not be loosened to make a demo work.

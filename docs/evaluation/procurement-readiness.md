@@ -152,7 +152,7 @@ Avoid claiming **contractor network effects** until network features exist.
 
 ## 11. Security diligence pointers
 
-For **SAST / appsec** reviews, point auditors to [SECURITY.md](../../SECURITY.md), [devsecops-sast skill](../../.cursor/skills/devsecops-sast-audit/SKILL.md), and high-risk paths: [`proxy.ts`](../../src/proxy.ts), auth, tRPC context, cron auth, RAG ingest URLs, `safeAppRelativePath` for redirects.
+For **SAST / appsec** reviews, point auditors to [SECURITY.md](../../.github/SECURITY.md), [devsecops-sast skill](../../.cursor/skills/devsecops-sast-audit/SKILL.md), and high-risk paths: [`proxy.ts`](../../src/proxy.ts), auth, tRPC context, cron auth, RAG ingest URLs, `safeAppRelativePath` for redirects.
 
 ---
 

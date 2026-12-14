@@ -158,9 +158,14 @@ for (const width of [390,1280]) {
     const click = (selector:string) => page.locator(selector).click();
     const status = page.locator("#follow-result");
     await page.goto("./");
+    await expect(page.locator("#desk-tech")).toBeHidden();
+    await expect(page.locator("#package-details")).not.toHaveAttribute("open", "");
+    await expect(page.locator(".desk-source")).toBeHidden();
     await click("#open-technical");
     await expect(page.locator("#draft-result")).toContainText("Draft entry 4 · Latest entry 6");
     await click("#close-technical");
+    await expect(page.locator("#desk-tech")).toBeHidden();
+    await expect(page.locator("#open-technical")).toBeFocused();
     for (const call of ["night","review"]) {
       await click(`[data-call="${call}"]`);
       await click(".desk-next");

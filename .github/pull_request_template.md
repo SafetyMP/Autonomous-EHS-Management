@@ -29,7 +29,7 @@ Record **passed**, **failed**, or **not run** with a reason and command output o
 | Repository checks (`./scripts/verify.sh`) | |
 | Applicable full-application integration / smoke browser tests | |
 | Applicable accessibility / responsive checks | |
-| Static walkthrough (`npx playwright test --config playwright.demo.config.ts`) when affected | |
+| Static walkthrough (`npm run test:pages`) when affected | |
 | Threat-model / adversarial checks when applicable | |
 | Supply-chain and other required CI jobs | |
 | Documentation links and documented setup changes when affected | |

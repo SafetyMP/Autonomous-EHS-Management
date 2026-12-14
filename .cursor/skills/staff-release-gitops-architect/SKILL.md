@@ -39,13 +39,13 @@ Act as the **release gatekeeper** and **GitOps architect** for Autonomous EHS: n
 | Manual GitHub / cloud checklist | [`docs/engineering/REPO_SETUP.md`](../../../docs/engineering/REPO_SETUP.md) |
 | CI (verify, audit, smoke) | [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) |
 | GHCR image + attestations | CI job `publish` in [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) |
-| Semantic release | CI job `release` in [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml); [`.releaserc.json`](../../../.releaserc.json) |
+| Semantic release | CI job `release` in [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml); [`scripts/release-npm/release.cjs`](../../../scripts/release-npm/release.cjs) |
 | Production promotion (Vercel + EKS) | [`.github/workflows/cd-promote-production.yml`](../../../.github/workflows/cd-promote-production.yml) |
 | Dependency updates | [`.github/dependabot.yml`](../../../.github/dependabot.yml) |
 | Contributor / regulated issue paths | [`.github/ISSUE_TEMPLATE/`](../../../.github/ISSUE_TEMPLATE/), [`.github/pull_request_template.md`](../../../.github/pull_request_template.md) |
 | Merge verification scripts | [`AGENTS.md`](../../../AGENTS.md) — `npm run verify`, `verify:all` |
 | Canonical GitHub slug (examples) | **SafetyMP/Autonomous-EHS-Management** — OIDC **`sub`** / trust policies must match actual org/repo |
-| License / contributing / disclosure | [`LICENSE`](../../../LICENSE), [`.github/CONTRIBUTING.md`](../../../.github/CONTRIBUTING.md), [`SECURITY.md`](../../../SECURITY.md); keep **`package.json`** `license` aligned |
+| License / contributing / disclosure | [`LICENSE`](../../../LICENSE), [`.github/CONTRIBUTING.md`](../../../.github/CONTRIBUTING.md), [`SECURITY.md`](../../../.github/SECURITY.md); keep **`package.json`** `license` aligned |
 
 After editing workflows that affect **`npm ci`**, run **`npm run verify`**. Follow **[`AGENTS.md`](../../../AGENTS.md)** CI parity.
 

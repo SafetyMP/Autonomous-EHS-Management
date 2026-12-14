@@ -1,5 +1,5 @@
 /**
- * `.env.ci` / `SKIP_ENV_VALIDATION` are applied in `vitest-env-preload.cjs` (runs first).
+ * `deploy/env/.env.ci` / `SKIP_ENV_VALIDATION` are applied in `vitest-env-preload.cjs` (runs first).
  * Publish validated env for `readValidatedEnv()` — avoids `require` of `.ts` under Vitest.
  */
 import { env } from "@/lib/env";

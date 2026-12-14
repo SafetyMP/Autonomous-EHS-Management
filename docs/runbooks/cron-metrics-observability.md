@@ -145,4 +145,4 @@ curl -sfS -H "Authorization: Bearer $CRON_SECRET" \
 
 Replace `NEXT_PUBLIC_APP_URL` with staging/prod origin.
 
-**Playwright:** [`tests/e2e/smoke/cron-metrics.spec.ts`](../../tests/e2e/smoke/cron-metrics.spec.ts) asserts 401 always; the Prometheus body assertion runs in **GitHub Actions** (or with `FORCE_CRON_METRICS_SMOKE=1` when local Postgres matches `.env.ci`). Optional deployed probe: [`.github/workflows/cron-metrics-probe.yml`](../../.github/workflows/cron-metrics-probe.yml) (**workflow_dispatch**).
+**Playwright:** [`tests/e2e/smoke/cron-metrics.spec.ts`](../../tests/e2e/smoke/cron-metrics.spec.ts) asserts 401 always; the Prometheus body assertion runs in **GitHub Actions** (or with `FORCE_CRON_METRICS_SMOKE=1` when local Postgres matches `deploy/env/.env.ci`). Optional deployed probe: [`.github/workflows/cron-metrics-probe.yml`](../../.github/workflows/cron-metrics-probe.yml) (**workflow_dispatch**).

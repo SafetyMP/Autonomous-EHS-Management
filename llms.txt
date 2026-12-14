@@ -21,7 +21,7 @@ This optional navigation index helps readers and agents find authoritative proje
 - [Architecture](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/engineering/architecture-map.md): full application system boundaries
 - [Codebase map](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/engineering/codebase-layout.md): source locations
 - [AI-governed intake](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/workflows/ai-governed-intake.md): proposal-only AI and human closure
-- [Security reporting](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/SECURITY.md): private vulnerability reporting; do not post active findings in public issues
+- [Security reporting](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/.github/SECURITY.md): private vulnerability reporting; do not post active findings in public issues
 
 ## Contributing and agent guidance
 

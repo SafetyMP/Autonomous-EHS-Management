@@ -1,7 +1,7 @@
 /**
  * Signed-in density gate credentials (AC-CF-D004 / AC-CF-D005).
  *
- * `.env.ci` injects fixture emails even without a local DB. Treat credentials as
+ * `deploy/env/.env.ci` injects fixture emails even without a local DB. Treat credentials as
  * usable only when CI is set or the operator opts in with PLAYWRIGHT_E2E_FORCE=1.
  *
  * Supervisor: PLAYWRIGHT_E2E_EMAIL / PLAYWRIGHT_E2E_PASSWORD (CI admin seed).

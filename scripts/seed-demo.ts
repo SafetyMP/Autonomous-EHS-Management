@@ -2,7 +2,7 @@
  * Demo bootstrap: user + RBAC, multi-domain fixtures (`[Demo]` scope).
  * Safe to re-run: each domain skips when demo rows already exist.
  *
- * Prerequisites: DATABASE_URL, BETTER_AUTH_*, NEXT_PUBLIC_APP_URL (see .env.demo.example).
+ * Prerequisites: DATABASE_URL, BETTER_AUTH_*, NEXT_PUBLIC_APP_URL (see deploy/env/.env.demo.example).
  *
  * Usage: npx tsx scripts/seed-demo.ts
  */

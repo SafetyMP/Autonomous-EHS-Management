@@ -37,14 +37,14 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Load CI environment (.env.ci)
+      - name: Load CI environment (deploy/env/.env.ci)
         run: |
           while IFS= read -r line || [ -n "$line" ]; do
             case "$line" in
               ''|\#*) continue ;;
             esac
             echo "$line" >> "$GITHUB_ENV"
-          done < .env.ci
+          done < deploy/env/.env.ci
       - run: npm ci
       - run: npm run lint
       - run: npx tsc --noEmit
@@ -102,14 +102,14 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Load CI environment (.env.ci)
+      - name: Load CI environment (deploy/env/.env.ci)
         run: |
           while IFS= read -r line || [ -n "$line" ]; do
             case "$line" in
               ''|\#*) continue ;;
             esac
             echo "$line" >> "$GITHUB_ENV"
-          done < .env.ci
+          done < deploy/env/.env.ci
       - run: npm ci
       - run: npm run db:migrate
       - run: npm run db:seed:ci
@@ -220,9 +220,9 @@ jobs:
           # Keep these paths aligned with the Dockerfile and .dockerignore.
           if git diff --quiet --no-renames "$BEFORE_SHA" HEAD -- \
             Dockerfile .dockerignore .github/workflows/ci.yml \
-            package.json package-lock.json tools/release-npm/package.json \
-            next.config.ts tsconfig.json eslint.config.mjs postcss.config.mjs drizzle.config.ts \
-            demo/effectiveness.mjs demo/revision-review.mjs src/ public/ types/; then
+            package.json package-lock.json scripts/release-npm/package.json \
+            next.config.ts tsconfig.json eslint.config.mjs postcss.config.mjs drizzle/drizzle.config.ts \
+            demo/effectiveness.mjs demo/revision-review.mjs src/ public/; then
             echo "publish=false" >> "$GITHUB_OUTPUT"
             echo "No image-relevant paths changed; skipping GHCR publish."
           else

@@ -2,13 +2,12 @@
 **
 !package.json
 !package-lock.json
-!tools/release-npm/package.json
+!scripts/release-npm/package.json
 !demo/effectiveness.mjs
 !demo/revision-review.mjs
 !next.config.ts
 !postcss.config.mjs
 !tsconfig.json
-!types/**
 !public/**
 !src/**
 

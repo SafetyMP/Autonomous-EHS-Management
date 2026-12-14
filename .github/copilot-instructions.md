@@ -10,7 +10,7 @@ Run `npm run verify` (lint + tsc + Vitest) or `./scripts/verify.sh`
 (full local gate: verify + audit-matrix greps + threat-model).
 Do not skip or weaken these gates.
 
-For `demo/` changes also run `npx playwright test --config playwright.demo.config.ts`. Full-app smoke uses `npm run test:e2e:smoke` against the documented seeded database and credentials. Report local verification, remote CI, and deployed-site evidence separately.
+For `demo/` changes also run `npm run test:pages`. Full-app smoke uses `npm run test:e2e:smoke` against the documented seeded database and credentials. Report local verification, remote CI, and deployed-site evidence separately.
 
 ## HITL
 

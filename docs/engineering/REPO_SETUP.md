@@ -100,11 +100,11 @@ Issue template links: [`.github/ISSUE_TEMPLATE/config.yml`](../../.github/ISSUE_
 
 Use [latest release notes](https://github.com/SafetyMP/Autonomous-EHS-Management/releases/latest) and the [published container package](https://github.com/SafetyMP/Autonomous-EHS-Management/pkgs/container/autonomous-ehs-management%2Fehs-web) for delivery artifacts. Select a full commit SHA that has a successful image publication; release notes and container publication are distinct evidence.
 
-Job: **`release`** in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) + [`.releaserc.json`](../../.releaserc.json).
+Job: **`release`** in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) + [`scripts/release-npm/release.cjs`](../../scripts/release-npm/release.cjs).
 
 - **Conventional Commits:** `feat:`, `fix:`, etc. Squash-merge PR titles should contain a compliant subject line.
 - **`GITHUB_TOKEN` permissions:** **`contents: write`**, **`issues: write`**, **`pull-requests: write`** — required for GitHub Releases and tags via the GitHub API.
-- **No direct push to trunk:** release notes and version tags are published with **`@semantic-release/github`** only. Do **not** use **`@semantic-release/git`** to commit [`CHANGELOG.md`](../../CHANGELOG.md) (or similar) back to `main`/`master` — the **`main-protection`** ruleset requires PRs and status checks, so that push fails with **GH013**. Historical changelog entries remain in-repo; new notes live on the GitHub Release.
+- **No direct push to trunk:** release notes and version tags are published with **`@semantic-release/github`** only. Do **not** use **`@semantic-release/git`** to commit [`CHANGELOG.md`](../history/CHANGELOG.md) (or similar) back to `main`/`master` — the **`main-protection`** ruleset requires PRs and status checks, so that push fails with **GH013**. Historical changelog entries remain in-repo; new notes live on the GitHub Release.
 - Optional alternative: a dedicated GitHub App (or fine-grained token) with a narrow ruleset bypass if you later need in-repo changelog commits — keep developer bypass lists empty.
 
 ---
@@ -162,7 +162,7 @@ Downstream Admission / policy engines (Kyverno, Ratify, Sigstore Admission) cons
 | [`LICENSE`](../../LICENSE) | **Apache License 2.0**. **`package.json`** `"license"` must stay **`Apache-2.0`** (**SPDX**). |
 | [`docs/engineering/GOVERNANCE.md`](GOVERNANCE.md) | Evergreen OSS: maintainers, merge bar, releases, security, forks. |
 | [`.github/CONTRIBUTING.md`](../../.github/CONTRIBUTING.md) | Entry path for contributors; merge bar stays **[`AGENTS.md`](../../AGENTS.md)**. |
-| [`SECURITY.md`](../../SECURITY.md) | Responsible disclosure — enable **Security → Private vulnerability reporting** on the GitHub repo. |
+| [`SECURITY.md`](../../.github/SECURITY.md) | Responsible disclosure — enable **Security → Private vulnerability reporting** on the GitHub repo. |
 
 ---
 
@@ -212,7 +212,7 @@ Live score remains on the [Scorecard viewer](https://scorecard.dev/viewer/?uri=g
 |----------------|----------------------|
 | Description & interaction | [README.md](../../README.md), [docs/README.md](../README.md) |
 | Contribution process | [.github/CONTRIBUTING.md](../../.github/CONTRIBUTING.md), [`.github/pull_request_template.md`](../../.github/pull_request_template.md) |
-| Vulnerability reporting | [SECURITY.md](../../SECURITY.md) (private reporting instructions) |
+| Vulnerability reporting | [SECURITY.md](../../.github/SECURITY.md) (private reporting instructions) |
 | Build & test | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), `npm run verify` in [AGENTS.md](../../AGENTS.md) |
 | Static analysis | [`.github/workflows/codeql-analysis.yml`](../../.github/workflows/codeql-analysis.yml) |
 | Supply-chain scorecard | [`.github/workflows/scorecard.yml`](../../.github/workflows/scorecard.yml) |

@@ -19,7 +19,7 @@ Search [existing issues](https://github.com/SafetyMP/Autonomous-EHS-Management/i
 - Reproduction steps, expected and actual behavior, and relevant browser/runtime versions.
 - Sanitized logs or screenshots using synthetic records.
 
-Do not publish credentials, tokens, personal information, or operational incident records. Follow [SECURITY.md](../SECURITY.md) for vulnerabilities instead of opening a public issue.
+Do not publish credentials, tokens, personal information, or operational incident records. Follow [SECURITY.md](SECURITY.md) for vulnerabilities instead of opening a public issue.
 
 For local database startup problems, confirm Docker is running and `.env.local` uses port **5433** from the example configuration. The full application's `/api/health` endpoint reports database availability; it is a diagnostic check, not evidence that every workflow or permission works.
 

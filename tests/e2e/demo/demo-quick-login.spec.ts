@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Requires a running dev server with DEMO_MODE + seeded demo user (e.g. `.env.local` from `.env.demo.example` after `npm run demo:up`).
+ * Requires a running dev server with DEMO_MODE + seeded demo user (e.g. `.env.local` from `deploy/env/.env.demo.example` after `npm run demo:up`).
  * Does not run in default CI (smoke uses @smoke grep).
  */
 test.describe("demo quick login", () => {

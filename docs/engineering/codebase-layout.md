@@ -85,15 +85,18 @@ The full application is built from `src/` and packaged by the root `Dockerfile`.
 | `tests/evals/` | Golden JSON for AI gateway |
 | `tests/helpers/` | Fake DB, shared fixtures |
 
-Evidence digests for visual capture land under [`evidence/`](../../evidence/) (`calm-focus-visual-manifest.json`, `visual/*.png`).
+Evidence digests for visual capture land under [`docs/qa/evidence/`](../qa/evidence/) (`calm-focus-visual-manifest.json`, `visual/*.png`).
 
 ## Infrastructure (outside `src/`)
 
 | Path | Purpose |
 |------|---------|
+| [`deploy/`](../../deploy/) | Environment templates, demo database, Kubernetes and Terraform |
+| [`scripts/release-npm/`](../../scripts/release-npm/) | Local npm adapter and semantic-release configuration |
+| [`drizzle/drizzle.config.ts`](../../drizzle/drizzle.config.ts) | Drizzle Kit configuration used by the npm database commands |
 | [`drizzle/migrations/`](../../drizzle/migrations/) | Committed SQL migrations |
 | [`deploy/k8s/`](../../deploy/k8s/) | Kubernetes manifests + CronJobs |
-| [`infra/terraform/`](../../infra/terraform/) | Optional EKS starter |
+| [`deploy/terraform/`](../../deploy/terraform/) | Optional EKS starter |
 | [`.github/workflows/`](../../.github/workflows/) | Full-app CI, Docker publication, production promotion; separate Pages workflow |
 | [`vercel.json`](../../vercel.json) | Optional full-app Vercel cron configuration; Git auto-deployment disabled |
 

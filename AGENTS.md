@@ -15,9 +15,9 @@ The current experience centers on a corporate overview and the incident-to-corre
 | Corporate navigation and user journey | [docs/workflows/user-manual-ehs-console.md](docs/workflows/user-manual-ehs-console.md), `src/lib/dashboard-nav-links.ts` |
 | Static walkthrough and its deployment | [docs/engineering/github-pages-demo.md](docs/engineering/github-pages-demo.md), `.github/workflows/pages-demo.yml` |
 | Full application operation | [docs/runbooks/self-host-quickstart.md](docs/runbooks/self-host-quickstart.md), [docs/engineering/architecture-map.md](docs/engineering/architecture-map.md) |
-| Vulnerabilities and compliance boundaries | [SECURITY.md](SECURITY.md), [docs/regulatory/COMPLIANCE.md](docs/regulatory/COMPLIANCE.md), [docs/workflows/ai-governed-intake.md](docs/workflows/ai-governed-intake.md) |
+| Vulnerabilities and compliance boundaries | [SECURITY.md](.github/SECURITY.md), [docs/regulatory/COMPLIANCE.md](docs/regulatory/COMPLIANCE.md), [docs/workflows/ai-governed-intake.md](docs/workflows/ai-governed-intake.md) |
 
-Historical factory/site-contract evidence remains in [docs/history/factory-overlay.md](docs/history/factory-overlay.md), `.corp-harness/`, and `_archives/`. Preserve its handoffs, digests, and evidence requirements; it does not activate a corporate harness for ordinary repository work. Dated ADRs, QA dossiers, and screenshots document their recorded revision and are not proof of the current deployment. Use current source and fresh verification for current behavior.
+Historical factory/site-contract evidence remains in [docs/history/factory-overlay.md](docs/history/factory-overlay.md), `.corp-harness/`, and `docs/history/archives/`. Preserve its handoffs, digests, and evidence requirements; it does not activate a corporate harness for ordinary repository work. Dated ADRs, QA dossiers, and screenshots document their recorded revision and are not proof of the current deployment. Use current source and fresh verification for current behavior.
 
 ## Commands
 
@@ -29,7 +29,7 @@ Historical factory/site-contract evidence remains in [docs/history/factory-overl
 | `./scripts/adversarial.sh` | Authorized local adversarial probes |
 | `npm run demo:up` then `npm run dev` | Full local app with PostgreSQL and seeded synthetic records; configure `.env.local` first per README |
 | `python3 -m http.server 4173 --bind 127.0.0.1` | Serve the separate static demo at `http://127.0.0.1:4173/demo/` from the repo root |
-| `npx playwright test --config playwright.demo.config.ts` | Static Pages walkthrough tests; independent of full-app authentication/database tests |
+| `npm run test:pages` | Static Pages walkthrough tests; independent of full-app authentication/database tests |
 
 ## Layout
 
@@ -89,11 +89,11 @@ CI workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs three re
 
 On trunk pushes, CI jobs **`release`** and **`publish`** run only after `supply-chain-audit`, `verify`, and `e2e-smoke` succeed (`needs:`). Production promote requires a full git SHA (not `latest`).
 
-The separate [Pages workflow](.github/workflows/pages-demo.yml) tests the static walkthrough and uploads **only `demo/`** from `main`. Pages success does not prove the full application is deployed or healthy. Report local checks, remote CI, package publication, and live deployment checks separately. For a deployed-demo check, run `DEMO_BASE_URL=https://safetymp.github.io/Autonomous-EHS-Management/ npx playwright test --config playwright.demo.config.ts`; this checks the published site, not unpublished local changes.
+The separate [Pages workflow](.github/workflows/pages-demo.yml) tests the static walkthrough and uploads **only `demo/`** from `main`. Pages success does not prove the full application is deployed or healthy. Report local checks, remote CI, package publication, and live deployment checks separately. For a deployed-demo check, run `DEMO_BASE_URL=https://safetymp.github.io/Autonomous-EHS-Management/ npm run test:pages`; this checks the published site, not unpublished local changes.
 
 ## Smoke E2E (Playwright `@smoke`)
 
-CI always runs signed-in smoke against service Postgres (`db:migrate` + `db:seed:ci`). Locally, signed-in specs **skip** unless `PLAYWRIGHT_E2E_EMAIL` / `PLAYWRIGHT_E2E_PASSWORD` are set against a migrated, seeded DB (see [`.env.example`](.env.example)).
+CI always runs signed-in smoke against service Postgres (`db:migrate` + `db:seed:ci`). Locally, signed-in specs **skip** unless `PLAYWRIGHT_E2E_EMAIL` / `PLAYWRIGHT_E2E_PASSWORD` are set against a migrated, seeded DB (see [`deploy/env/.env.example`](deploy/env/.env.example)).
 
 Primary smoke coverage lives under [`tests/e2e/smoke/`](tests/e2e/smoke/) (dashboard gate, cron auth, integration inbound, Context Sync REST, and related `@smoke` flows). Prefer `./scripts/integration-e2e.sh` or `npm run test:e2e:smoke` over inventing ad-hoc Playwright commands.
 
@@ -105,7 +105,7 @@ Not grepped by `test:e2e:smoke`. Use after `db:seed:ci` (admin + `e2e.contributo
 |---|---|---|
 | `a11y` | `tests/e2e/a11y/` | axe WCAG 2.2 AA; CI e2e-smoke step |
 | `density` | `tests/e2e/density/` | Corporate overview KPI-hidden + ≤12 controls; both desk personas (legacy Today test names remain) |
-| `visual` | `tests/e2e/visual/` | Screenshot digests → `evidence/calm-focus-visual-manifest.json`; set `PLAYWRIGHT_VISUAL=1` to capture |
+| `visual` | `tests/e2e/visual/` | Screenshot digests → `docs/qa/evidence/calm-focus-visual-manifest.json`; set `PLAYWRIGHT_VISUAL=1` to capture |
 
 Claim lint: `./scripts/check-wcag3-claims.sh` (also wired in CI `verify`). Historical Calm Focus UX package: [`docs/qa/calm-focus-final-dossier.md`](docs/qa/calm-focus-final-dossier.md); preserve its evidence without treating old screenshots as the current corporate overview.
 

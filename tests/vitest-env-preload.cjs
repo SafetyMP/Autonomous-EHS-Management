@@ -3,7 +3,7 @@ const path = require("node:path");
 const dotenv = require("dotenv");
 
 /** Runs before TS setupFiles so `import { env } from "@/lib/env"` sees injected vars. */
-const ciEnvPath = path.join(__dirname, "../.env.ci");
+const ciEnvPath = path.join(__dirname, "../deploy/env/.env.ci");
 if (fs.existsSync(ciEnvPath)) {
   dotenv.config({ path: ciEnvPath });
 }

@@ -8,7 +8,7 @@ We aim for a **harassment-free, professional** experience for everyone contribut
 
 - Use welcoming and inclusive language; assume good intent; disagree on substance, not personality.
 - Respect confidentiality of **non-public customer/regulated data**; do not paste production PII into issues or chats.
-- Follow the security reporting path in [`SECURITY.md`](../SECURITY.md) for vulnerabilities.
+- Follow the security reporting path in [`SECURITY.md`](SECURITY.md) for vulnerabilities.
 
 ## Unacceptable behavior
 

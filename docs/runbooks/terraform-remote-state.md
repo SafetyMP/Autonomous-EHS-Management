@@ -1,11 +1,11 @@
 # Terraform remote state (scaffold)
 
-This repo ships **application** Terraform under [`infra/terraform/`](../../infra/terraform/) (VPC + EKS starter). **Remote state** is org-specific: you choose the AWS account, S3 bucket, DynamoDB lock table, and KMS policy.
+This repo ships **application** Terraform under [`deploy/terraform/`](../../deploy/terraform/) (VPC + EKS starter). **Remote state** is org-specific: you choose the AWS account, S3 bucket, DynamoDB lock table, and KMS policy.
 
 ## References
 
-- Example backend block: [`infra/terraform/backend.example.tf`](../../infra/terraform/backend.example.tf)
-- Variable placeholders: [`infra/terraform/terraform.tfvars.example`](../../infra/terraform/terraform.tfvars.example)
+- Example backend block: [`deploy/terraform/backend.example.tf`](../../deploy/terraform/backend.example.tf)
+- Variable placeholders: [`deploy/terraform/terraform.tfvars.example`](../../deploy/terraform/terraform.tfvars.example)
 - GitHub rulesets, environments, and promotion flow: [`docs/engineering/REPO_SETUP.md`](../engineering/REPO_SETUP.md)
 
 ## Checklist

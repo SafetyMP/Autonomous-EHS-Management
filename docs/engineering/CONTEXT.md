@@ -139,7 +139,7 @@ Shipped programme-of-record surfaces (not agency SoR / not CB certification). Ca
 ```bash
 npm run verify           # eslint + tsc + vitest
 npm run verify:all       # add full-application Playwright smoke
-npx playwright test --config playwright.demo.config.ts  # static walkthrough
+npm run test:pages  # static walkthrough
 ```
 
 **Staging / business UAT:** [docs/qa/staging-uat-desk-to-field.md](../qa/staging-uat-desk-to-field.md).
@@ -163,7 +163,7 @@ Do not weaken smoke tests in `tests/e2e/smoke/` to green CI.
 
 - Touch **one router file** plus **matching UI route** unless cross-cutting infra.
 - **Corporate dashboard:** Shared navigation groups Overview, Actions & approvals, Incidents & observations, Audits & inspections, Programs & risks, and Reports & evidence, with Administration separate. Preserve existing routes, permission filters, and incident-to-CAPA continuity. Reuse [`dashboard/` primitives](../../src/components/dashboard/) and [theme tokens](../../src/app/globals.css); navigation lives in [`dashboard-nav-links.ts`](../../src/lib/dashboard-nav-links.ts) and [`dashboard-nav-filter.ts`](../../src/lib/dashboard-nav-filter.ts). Update the [user manual](../workflows/user-manual-ehs-console.md) when routes or labels change. Earlier Calm Focus / Today / Capture / Decide / Prove reports describe a historical navigation design, not the current information architecture.
-- **Static walkthrough:** Keep `demo/` synthetic and read-only. Validate navigation, responsive behavior, and accessibility with [`playwright.demo.config.ts`](../../playwright.demo.config.ts); never weaken application auth or permissions to support the walkthrough.
+- **Static walkthrough:** Keep `demo/` synthetic and read-only. Validate navigation, responsive behavior, and accessibility with [`tests/playwright.demo.config.ts`](../../tests/playwright.demo.config.ts); never weaken application auth or permissions to support the walkthrough.
 - **Planning IMS**: Extend [`src/server/trpc/routers/planning/`](../../src/server/trpc/routers/planning/) (sub-router file + [`index.ts`](../../src/server/trpc/routers/planning/index.ts) registration) rather than stuffing unrelated domains into `planning`.
 - Prefer **pure helpers** (`src/lib/workflow/*.ts`) for transition tables — keep procedures thin delegates.
 - When adding migrations: **`schema.ts` → `npm run db:generate` → review SQL → commit** under `drizzle/migrations/`.

@@ -10,7 +10,7 @@ test.describe("cron metrics (Prometheus exposition)", () => {
 
   test("@smoke returns Prometheus text when CRON_SECRET is set", async ({ request }) => {
     const secret = process.env.CRON_SECRET;
-    test.skip(!secret?.trim(), "CRON_SECRET missing (CI sets via .env.ci).");
+    test.skip(!secret?.trim(), "CRON_SECRET missing (CI sets via deploy/env/.env.ci).");
     const runDbBacked =
       process.env.GITHUB_ACTIONS === "true" || process.env.FORCE_CRON_METRICS_SMOKE === "1";
     test.skip(
