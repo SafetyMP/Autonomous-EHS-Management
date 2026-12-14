@@ -11,13 +11,13 @@ The current experience centers on a corporate overview and the incident-to-corre
 | Need | Source of truth |
 |---|---|
 | Product scope, local startup, release/package links | [README.md](README.md) |
-| Current documentation and implementation map | [docs/README.md](docs/README.md), [docs/codebase-layout.md](docs/codebase-layout.md), [CONTEXT.md](CONTEXT.md) |
+| Current documentation and implementation map | [docs/README.md](docs/README.md), [docs/engineering/codebase-layout.md](docs/engineering/codebase-layout.md), [docs/engineering/CONTEXT.md](docs/engineering/CONTEXT.md) |
 | Corporate navigation and user journey | [docs/user-manual-ehs-console.md](docs/user-manual-ehs-console.md), `src/lib/dashboard-nav-links.ts` |
 | Static walkthrough and its deployment | [docs/github-pages-demo.md](docs/github-pages-demo.md), `.github/workflows/pages-demo.yml` |
-| Full application operation | [docs/self-host-quickstart.md](docs/self-host-quickstart.md), [docs/architecture-map.md](docs/architecture-map.md) |
-| Vulnerabilities and compliance boundaries | [SECURITY.md](SECURITY.md), [COMPLIANCE.md](COMPLIANCE.md), [docs/ai-governed-intake.md](docs/ai-governed-intake.md) |
+| Full application operation | [docs/self-host-quickstart.md](docs/self-host-quickstart.md), [docs/engineering/architecture-map.md](docs/engineering/architecture-map.md) |
+| Vulnerabilities and compliance boundaries | [SECURITY.md](SECURITY.md), [docs/regulatory/COMPLIANCE.md](docs/regulatory/COMPLIANCE.md), [docs/workflows/ai-governed-intake.md](docs/workflows/ai-governed-intake.md) |
 
-Historical factory/site-contract evidence remains in [docs/factory-overlay.md](docs/factory-overlay.md), `.corp-harness/`, and `_archives/`. Preserve its handoffs, digests, and evidence requirements; it does not activate a corporate harness for ordinary repository work. Dated ADRs, QA dossiers, and screenshots document their recorded revision and are not proof of the current deployment. Use current source and fresh verification for current behavior.
+Historical factory/site-contract evidence remains in [docs/history/factory-overlay.md](docs/history/factory-overlay.md), `.corp-harness/`, and `_archives/`. Preserve its handoffs, digests, and evidence requirements; it does not activate a corporate harness for ordinary repository work. Dated ADRs, QA dossiers, and screenshots document their recorded revision and are not proof of the current deployment. Use current source and fresh verification for current behavior.
 
 ## Commands
 
@@ -46,7 +46,7 @@ Historical factory/site-contract evidence remains in [docs/factory-overlay.md](d
 | `.github/skills/` | Portable agent skills (SkillsMP / Copilot) |
 | `.cursor/skills/` | Cursor-local skills |
 
-Full map: [docs/codebase-layout.md](docs/codebase-layout.md).
+Full map: [docs/engineering/codebase-layout.md](docs/engineering/codebase-layout.md).
 
 ## Always
 
@@ -81,7 +81,7 @@ Full map: [docs/codebase-layout.md](docs/codebase-layout.md).
 | `./scripts/integration-e2e.sh` | Same smoke path as CI `e2e-smoke` (before adversarial) |
 | `./scripts/adversarial.sh` | CI `e2e-smoke` adversarial step (needs a running app URL) |
 
-CI workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs three required jobs (pin in rulesets — see [`REPO_SETUP.md`](REPO_SETUP.md)):
+CI workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs three required jobs (pin in rulesets — see [`docs/engineering/REPO_SETUP.md`](docs/engineering/REPO_SETUP.md)):
 
 1. **`supply-chain-audit`** — `npm audit --omit=dev --audit-level=high`
 2. **`verify`** — lint, `tsc`, Vitest

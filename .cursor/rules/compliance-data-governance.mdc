@@ -7,7 +7,7 @@ alwaysApply: false
 
 When the task touches **any** of the following, **read and follow** [`.cursor/skills/corporate-compliance-data-governance/SKILL.md`](../skills/corporate-compliance-data-governance/SKILL.md) before implementing:
 
-- [COMPLIANCE.md](../../COMPLIANCE.md) or product/regulatory **claims**
+- [docs/regulatory/COMPLIANCE.md](../../docs/regulatory/COMPLIANCE.md) or product/regulatory **claims**
 - Incident **retention**, `legal_hold`, `retain_until`, **anonymization**, or **data lifecycle** crons
 - **`data_retention_policy`**, **`work_related_injury_illness_record`**, **establishment**, **Tier II** / chemical inventory schema or `compliance.*` tRPC routers
 - **PII redaction** / **`redactForRagIngest`** / narrative exposure and **`incident:read_sensitive`**

@@ -24,7 +24,7 @@ In-app fields support **transition programme evidence** for context, aspects, an
 - Acceptable: “ISO 14001:2026 transition programme aids,” “ISO 14001:2026-style EMS fields”
 - Prohibited: “ISO 14001:2026 certified by this software,” “IAF transition complete”
 
-See [COMPLIANCE.md](../../COMPLIANCE.md) and [regulatory-posture-boundary.md](../regulatory-posture-boundary.md).
+See [docs/regulatory/COMPLIANCE.md](COMPLIANCE.md) and [regulatory-posture-boundary.md](regulatory-posture-boundary.md).
 
 ## Code pointers
 

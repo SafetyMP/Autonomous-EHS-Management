@@ -457,7 +457,7 @@ export default function AnalyticsPage() {
             <p className={`mt-2 ${dfHelperXs}`}>
               Runbook: <code className="rounded bg-zinc-100 px-1">docs/runbooks/cron-metrics-observability.md</code>
               {" · "}
-              <code className="rounded bg-zinc-100 px-1">docs/integration-connector-mapping.md</code>
+              <code className="rounded bg-zinc-100 px-1">docs/integrations/integration-connector-mapping.md</code>
             </p>
           </div>
         ) : null}

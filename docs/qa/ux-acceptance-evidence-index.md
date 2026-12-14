@@ -22,7 +22,7 @@ Honesty: no WCAG 3 conformance claims (AC-008). Barriers D-006 / D-010 remain bl
 | AC-015 | Status-region-first outbox | FieldOutboxStatusBar; outbox UAT | ADR-UX-003 |
 | AC-016 | Retry / conflict abandon UX | [outbox-retry-conflict-uat.md](./outbox-retry-conflict-uat.md) | ADR-UX-003 |
 | AC-017 | PWA safe-area + ≥44px targets | [pwa-safe-area-touch-targets.md](./pwa-safe-area-touch-targets.md) | ADR-UX-003 |
-| AC-018 | Device-loss / ops checklist honesty | `docs/offline-field-outbox.md` | ADR-UX-003 |
+| AC-018 | Device-loss / ops checklist honesty | `docs/workflows/offline-field-outbox.md` | ADR-UX-003 |
 | AC-019 | Keyboard E2E field → incident | `tests/e2e/a11y/keyboard-field-to-incident.a11y.spec.ts` | **ADR-UX-004** |
 | AC-020 | Serious/critical axe = fail on Gen-1 routes | `expectNoSeriousCriticalAxeViolations` | **ADR-UX-004** |
 | AC-021 | Glare contrast checklist | [glare-contrast-checklist.md](./glare-contrast-checklist.md) | **ADR-UX-004** |

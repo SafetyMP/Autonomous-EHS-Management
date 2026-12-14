@@ -7,7 +7,7 @@ This optional navigation index helps readers and agents find authoritative proje
 ## Start here
 
 - [Repository and quick start](https://github.com/SafetyMP/Autonomous-EHS-Management): product scope, local full-app setup, contribution links
-- [Public synthetic walkthrough](https://safetymp.github.io/Autonomous-EHS-Management/): two-shift dock round, conveyor-guard case, sponsor worksheet and verification guide
+- [Public synthetic walkthrough](https://safetymp.github.io/Autonomous-EHS-Management/): shift handoffs, manager workload comparison, pilot worksheet and verification evidence
 - [Walkthrough navigation index](https://safetymp.github.io/Autonomous-EHS-Management/llms.txt): public demo sources and artifact boundaries
 - [Releases](https://github.com/SafetyMP/Autonomous-EHS-Management/releases): versioned release notes and source archives
 - [Application container](https://github.com/SafetyMP/Autonomous-EHS-Management/pkgs/container/autonomous-ehs-management%2Fehs-web): full application images; select a published full-commit-SHA tag
@@ -18,15 +18,15 @@ This optional navigation index helps readers and agents find authoritative proje
 - [User manual](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/user-manual-ehs-console.md): corporate navigation and operational journeys
 - [Self-host quickstart](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/self-host-quickstart.md): full application infrastructure, configuration, and runtime checks
 - [Pages demo guide](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/github-pages-demo.md): separate static artifact, testing, and deployment
-- [Architecture](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/architecture-map.md): full application system boundaries
-- [Codebase map](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/codebase-layout.md): source locations
-- [AI-governed intake](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/ai-governed-intake.md): proposal-only AI and human closure
+- [Architecture](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/engineering/architecture-map.md): full application system boundaries
+- [Codebase map](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/engineering/codebase-layout.md): source locations
+- [AI-governed intake](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/workflows/ai-governed-intake.md): proposal-only AI and human closure
 - [Security reporting](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/SECURITY.md): private vulnerability reporting; do not post active findings in public issues
 
 ## Contributing and agent guidance
 
 - [Agent contract](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/AGENTS.md): Always / Ask first / Never, scoped commands, enforcement points, and progressive retrieval
-- [Contributing](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/CONTRIBUTING.md): contribution workflow and verification
+- [Contributing](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/.github/CONTRIBUTING.md): contribution workflow and verification
 - [Copilot instructions](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/.github/copilot-instructions.md): repository-wide coding context
 - [Path-specific instructions](https://github.com/SafetyMP/Autonomous-EHS-Management/tree/main/.github/instructions): TypeScript and test standards
 

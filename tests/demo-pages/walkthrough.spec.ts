@@ -19,7 +19,7 @@ const consequences = {
 test("all six restored shift decisions follow the dated evidence", async ({
   page,
 }) => {
-  await page.goto("./");
+  await page.goto("./#/case?section=revision");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "What happens to a safety fix",
   );
@@ -53,7 +53,7 @@ for (const width of [1440, 375]) {
     context,
   }) => {
     await page.setViewportSize({ width, height: 850 });
-    await page.goto("./");
+    await page.goto("./#/case?section=revision");
     await expect(page.locator(".conveyor-drawing")).toHaveAccessibleName(
       /transfer point/,
     );
@@ -268,7 +268,7 @@ test("a two-shift dock handover reflects visited stops and survives a round trip
   page,
   context,
 }) => {
-  await page.goto("./");
+  await page.goto("./#/case?section=revision");
   await page.getByRole("link", { name: "Walk the dock" }).click();
   const pick = (stop: string) =>
     page.locator('[data-round-stop="' + stop + '"]').click();
@@ -339,7 +339,7 @@ for (const width of [375, 1280]) {
   test(`the lead shift decision carries both observations into a bounded note at ${width}px`, async ({ page }) => {
     const { readFile } = await import("node:fs/promises");
     await page.setViewportSize({ width, height: 850 });
-    await page.goto("./");
+    await page.goto("./#/case?section=revision");
     await page.getByRole("link", { name: "Start the shift handoff" }).press("Enter");
     await expect(page.locator("#case-packet")).toHaveValue("evening");
     await expect(page.locator("#case-excerpt")).toContainText("Evening operator");

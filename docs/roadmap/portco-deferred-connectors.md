@@ -15,4 +15,4 @@ Items below are **intentionally deferred** until customer demand, maintenance bu
 
 **When to revisit:** RFP explicitly requires turnkey Workday without middleware, or PE sponsor mandates MCP-branded agent access. Track demand in procurement conversations; do not block PortCo pilots on these items.
 
-**Related:** [hris-portco-integration-playbook.md](./hris-portco-integration-playbook.md), [procurement-integrations-appendix.md](../procurement-integrations-appendix.md) §1.
+**Related:** [hris-portco-integration-playbook.md](./hris-portco-integration-playbook.md), [procurement-integrations-appendix.md](../evaluation/procurement-integrations-appendix.md) §1.

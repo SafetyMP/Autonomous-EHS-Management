@@ -23,4 +23,4 @@
 2. Signed upload → `ehsEvidence.register` with size/type policy + retention/hold alignment.
 3. Record artifact ID on barrier **D-009** and flip status only then.
 
-See [`COMPLIANCE.md`](../../COMPLIANCE.md) (*Attachment and blob storage*) and ranked portfolio **P4**.
+See [`docs/regulatory/COMPLIANCE.md`](../regulatory/COMPLIANCE.md) (*Attachment and blob storage*) and ranked portfolio **P4**.

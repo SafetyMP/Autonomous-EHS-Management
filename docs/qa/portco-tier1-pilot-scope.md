@@ -4,7 +4,7 @@ Scoped pilot definition for private-equity portfolio companies. Limits go-live s
 
 **Maturity terms:** [module-maturity.md](../module-maturity.md) / [ADR-S-001](../adr/ADR-S-001-honesty-promotion.md). **Wedge ranking:** [ranked-portfolio.md](../roadmap/ranked-portfolio.md) (R-013) + [ADR-S-002](../adr/ADR-S-002-ranked-portfolio-barriers.md).
 
-**Related:** [portco-module-value-assessment.md](../evaluation/portco-module-value-assessment.md), [procurement-readiness.md](../procurement-readiness.md) §2 / §12, [portco-staging-pilot.md](./portco-staging-pilot.md) (integration JML), [staging-uat-desk-to-field.md](./staging-uat-desk-to-field.md) (business UAT).
+**Related:** [portco-module-value-assessment.md](../evaluation/portco-module-value-assessment.md), [procurement-readiness.md](../evaluation/procurement-readiness.md) §2 / §12, [portco-staging-pilot.md](./portco-staging-pilot.md) (integration JML), [staging-uat-desk-to-field.md](./staging-uat-desk-to-field.md) (business UAT).
 
 ---
 
@@ -33,7 +33,7 @@ Parallel reporting against legacy tools continues through the **Verify** phase u
 ### Field capture expectations
 
 - **Mobile:** responsive web only—no native iOS/Android app in baseline scope.
-- **Offline:** durable field outbox requires tenant flag **`NEXT_PUBLIC_FIELD_OUTBOX=1`** ([offline-field-outbox.md](../offline-field-outbox.md)). Without it, intake forms need an online connection.
+- **Offline:** durable field outbox requires tenant flag **`NEXT_PUBLIC_FIELD_OUTBOX=1`** ([offline-field-outbox.md](../workflows/offline-field-outbox.md)). Without it, intake forms need an online connection.
 - **Photos** cannot be queued offline when outbox is enabled—workers should attach photos when connected or follow site SOP.
 
 ---
@@ -65,8 +65,8 @@ These remain **out of scope** for pilot success and buyer statements even if an 
 
 | Area | Reason |
 |------|--------|
-| OSHA agency e-filing | Placeholder only — D-001 blocked ([procurement-readiness.md](../procurement-readiness.md) §12) |
-| Full DSAR automation | Intake only — D-002 blocked ([DSAR_PROCESS.md](../DSAR_PROCESS.md)) |
+| OSHA agency e-filing | Placeholder only — D-001 blocked ([procurement-readiness.md](../evaluation/procurement-readiness.md) §12) |
+| Full DSAR automation | Intake only — D-002 blocked ([DSAR_PROCESS.md](../regulatory/DSAR_PROCESS.md)) |
 | Native Workday / ADP / BambooHR OAuth | iPaaS path ([procurement-portco-integration-budget.md](../evaluation/procurement-portco-integration-budget.md)) |
 | Occupational health clinic depth | Tier-4 gap — not Core |
 | Native iOS/Android field app | Responsive web only — D-006 blocked |
@@ -107,7 +107,7 @@ Seed or configure via [`scripts/seed.ts`](../../scripts/seed.ts) patterns; mirro
 
 ---
 
-## ROI metrics (fill from [procurement-readiness.md](../procurement-readiness.md) §6)
+## ROI metrics (fill from [procurement-readiness.md](../evaluation/procurement-readiness.md) §6)
 
 | Metric | Baseline | Pilot target |
 |--------|----------|--------------|

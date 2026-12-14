@@ -2,7 +2,7 @@
 
 Use this after a customer pilot to support procurement narratives. Replace bracketed fields; obtain marketing/legal approval before publication.
 
-**Related:** [procurement-readiness.md](../procurement-readiness.md) (ROI worksheet).
+**Related:** [procurement-readiness.md](../evaluation/procurement-readiness.md) (ROI worksheet).
 
 ---
 

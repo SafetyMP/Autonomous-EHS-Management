@@ -1,6 +1,9 @@
 schema: threat-model/v1.1
 product: Autonomous EHS Management System
-updated: "2026-07-26"
+updated: "2026-12-13"
+# The integration_inbound review covers a documentation-only change to connectorKeys.ts.
+# The mapping guide now lives at docs/integrations/integration-connector-mapping.md.
+# The accepted connector keys, tenant boundaries and deny cases are unchanged.
 # 2026-07-26: context_sync_artifacts cell unchanged — Context Sync service edits were
 # TypeScript noUncheckedIndexedAccess hardening only (parse/URI/diff/capability helpers);
 # session-bound trust boundary and anonymous deny oracles remain authoritative.

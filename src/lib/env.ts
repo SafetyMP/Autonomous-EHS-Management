@@ -151,7 +151,7 @@ export const env = createEnv({
     OIDC_CLIENT_ID: z.string().optional(),
     OIDC_CLIENT_SECRET: z.string().optional(),
     OIDC_PROVIDER_ID: z.string().min(1).optional(),
-    /** Set to `"true"` to JIT-link OAuth users to `OIDC_JIT_DEFAULT_ORG_ID` (see docs/OIDC_JIT_PROVISIONING.md). */
+    /** Set to `"true"` to JIT-link OAuth users to `OIDC_JIT_DEFAULT_ORG_ID` (see docs/runbooks/OIDC_JIT_PROVISIONING.md). */
     OIDC_JIT_ENABLED: z.literal("true").optional(),
     /** Existing organization UUID for JIT membership when `OIDC_JIT_ENABLED=true`. */
     OIDC_JIT_DEFAULT_ORG_ID: z.string().uuid().optional(),
@@ -163,7 +163,7 @@ export const env = createEnv({
     INTEGRATION_INBOUND_SECRET: z.string().min(16).optional(),
     /** Optional HTTPS webhook (e.g. Slack incoming) for cron handler failures. */
     CRON_FAILURE_WEBHOOK_URL: z.string().url().optional(),
-    /** When `"true"`, dev logging enqueue path is active (see docs/JOB_QUEUE.md); durable queue not wired yet. */
+    /** When `"true"`, dev logging enqueue path is active (see docs/runbooks/JOB_QUEUE.md); durable queue not wired yet. */
     JOB_QUEUE_ENABLED: z.literal("true").optional(),
     /** When `"true"`, enqueue uses pg-boss (requires worker: `npm run job:worker`). */
     PG_BOSS_ENABLED: z.literal("true").optional(),

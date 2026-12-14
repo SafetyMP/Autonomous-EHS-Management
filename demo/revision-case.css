@@ -1,10 +1,9 @@
 .revision-case {
-  --pine: #173b35;
-  --moss: #41584d;
-  --sage: #e6efe7;
-  --rule: #c6d1c9;
+  --revision-ink: var(--graphite);
+  --revision-subtle: var(--steel);
+  --revision-sheet: var(--sheet);
   --gutter: clamp(1.15rem, 3.5vw, 2.5rem);
-  color: var(--pine);
+  color: var(--revision-ink);
 }
 .revision-case .shift-hero {
   grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
@@ -59,23 +58,23 @@
   gap: .5rem;
   padding: .8rem;
   background: #fff;
-  border: 1px solid #7a8a80;
+  border: 1px solid #657286;
   border-radius: 4px;
   font-size: .86rem;
-  color: var(--moss);
+  color: var(--revision-subtle);
 }
 .revision-desk fieldset strong {
-  color: var(--pine);
+  color: var(--revision-ink);
   display: block;
   font-size: 1rem;
 }
 .revision-desk fieldset label:has(:checked) {
-  border-color: var(--pine);
-  box-shadow: inset 0 0 0 1px var(--pine);
-  background: var(--sage);
+  border-color: var(--revision-ink);
+  box-shadow: inset 0 0 0 1px var(--revision-ink);
+  background: var(--revision-sheet);
 }
 .revision-desk input {
-  accent-color: var(--pine);
+  accent-color: var(--revision-ink);
   margin: .16rem 0;
   flex: none;
   width: 1.05rem;
@@ -90,15 +89,15 @@
   padding: .56rem;
   min-height: 44px;
   width: 100%;
-  color: var(--pine);
+  color: var(--revision-ink);
   background: #fff;
-  border: 1px solid #7a8a80;
+  border: 1px solid #657286;
   border-radius: 3px;
 }
 .revision-desk select:disabled {
   cursor: default;
-  color: var(--moss);
-  background: #f3f4f1;
+  color: var(--revision-subtle);
+  background: var(--sheet);
   opacity: 1;
 }
 .revision-desk p {
@@ -106,8 +105,8 @@
 }
 .revision-result {
   padding: 1.25rem;
-  background: #f4f6f2;
-  border-top: 4px solid var(--pine);
+  background: var(--sheet);
+  border-top: 4px solid var(--revision-ink);
 }
 .revision-result h2 {
   margin: .9rem 0 .2rem;
@@ -134,7 +133,7 @@
 .revision-register dd + dd,
 .revision-result .revision-limit,
 .revision-inputs #shift-dispute {
-  color: var(--moss);
+  color: var(--revision-subtle);
   font-size: .9rem;
   margin-top: .5rem;
 }
@@ -169,7 +168,7 @@
   padding: 0;
 }
 .revision-log li {
-  border-top: 1px solid #c6d1c9;
+  border-top: 1px solid var(--rule);
   display: grid;
   grid-template-columns: 16rem 1fr;
   gap: .3rem;
@@ -185,7 +184,7 @@
   display: none;
 }
 #revision-summary:focus-visible {
-  outline: 2px solid var(--pine);
+  outline: 2px solid var(--revision-ink);
   outline-offset: 4px;
 }
 @media (max-width: 820px) {
@@ -197,8 +196,8 @@
     margin-top: .6rem;
     text-align: left;
     border: 0;
-    border-left: 4px solid #dfad47;
-    background: var(--pine);
+    border-left: 4px solid var(--signal);
+    background: var(--revision-ink);
     color: white;
     font-size: .92rem;
     font-weight: 700;
@@ -269,11 +268,11 @@
 }
 .refresh-prior {
   padding: .8rem 1rem;
-  border-left: 3px solid #dfad47;
-  background: #234940;
+  border-left: 3px solid var(--signal);
+  background: var(--graphite);
 }
 .refresh-prior strong {
-  color: #f2cf81;
+  color: var(--signal);
 }
 .refresh-desk .revision-inputs > label,
 .refresh-desk .revision-result h2:first-child {
@@ -304,8 +303,8 @@
 }
 .draft-actions button {
   flex: 1 1 11rem;
-  color: var(--pine);
-  border: 1px solid var(--pine);
+  color: var(--revision-ink);
+  border: 1px solid var(--revision-ink);
   border-radius: 4px;
   background: white;
   font-weight: 650;
@@ -314,11 +313,11 @@
   margin: 0;
 }
 .draft-actions button:hover {
-  background: var(--sage);
+  background: var(--revision-sheet);
 }
 #draft-feedback:not(:empty) {
   margin-top: .85rem;
   padding: .8rem;
-  background: var(--sage);
-  border-left: 3px solid var(--pine);
+  background: var(--revision-sheet);
+  border-left: 3px solid var(--revision-ink);
 }

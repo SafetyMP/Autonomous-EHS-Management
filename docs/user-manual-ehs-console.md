@@ -1146,7 +1146,7 @@ Identity administrators, integration engineers, anyone granted **integration:rea
 ### SOP — Check status
 
 1. Open **Integrations**. Heading **Integrations**. Intro text explains events are readable with **`integration:read`** and points to NDJSON warehouse export—the following paragraphs list inbound URLs, bearer secrets, and doc paths for administrators.
-2. **PortCo identity (SCIM & OIDC JIT)** — when your role includes org admin controls, configure **SCIM 2.0** bearer tokens and **group→role mappings**, or **OIDC JIT claim rules** for multi-entity portfolios. Rotate tokens when counsel or IdP policy requires it. Engineering detail: [OIDC_JIT_PROVISIONING.md](./OIDC_JIT_PROVISIONING.md), [hris-portco-integration-playbook.md](./roadmap/hris-portco-integration-playbook.md).
+2. **PortCo identity (SCIM & OIDC JIT)** — when your role includes org admin controls, configure **SCIM 2.0** bearer tokens and **group→role mappings**, or **OIDC JIT claim rules** for multi-entity portfolios. Rotate tokens when counsel or IdP policy requires it. Engineering detail: [OIDC_JIT_PROVISIONING.md](runbooks/OIDC_JIT_PROVISIONING.md), [hris-portco-integration-playbook.md](./roadmap/hris-portco-integration-playbook.md).
 3. **HRIS platform & roster drift** — copy the **inbound URL** and **bearer secret** for iPaaS connectors; pick connector presets (Workday, ADP, BambooHR) when shown. Review **Roster drift** rows after nightly reconciliation; use **Reconcile now** when your runbook calls for manual follow-up. Connector runbooks: [docs/runbooks/](./runbooks/).
 4. **Download NDJSON (500 newest)** gathers a downloadable slice once data returns (shows **Preparing export…** while running).
 5. **Connector field mapping (operator notes)** stores JSON mapping drafts per connector; pick **Connector** from the drop-down list, edit the textarea JSON, tap **Save mapping** (**Saving…** while storing).
@@ -1158,14 +1158,14 @@ Command center may spotlight **Integration backlog (*N* failed)** with shortcuts
 
 ### Context Sync (org administrators)
 
-Separate from **Organization context (ISO 4)** above. When your role includes org admin controls, the **Context Sync (org admin)** panel on this page enables **governed REST read access** for IDE and agent tooling (`/api/contextsync/*`)—tenant opt-in, rate limits, and audit expectations apply. This is **not** a customer MCP server and **not** ISO scope editing. Engineering details: [procurement-integrations-appendix.md](./procurement-integrations-appendix.md).
+Separate from **Organization context (ISO 4)** above. When your role includes org admin controls, the **Context Sync (org admin)** panel on this page enables **governed REST read access** for IDE and agent tooling (`/api/contextsync/*`)—tenant opt-in, rate limits, and audit expectations apply. This is **not** a customer MCP server and **not** ISO scope editing. Engineering details: [procurement-integrations-appendix.md](evaluation/procurement-integrations-appendix.md).
 
 ### What if things go wrong?
 
 | Problem | What to try |
 |---------|--------------|
 | Page errors with permission wording | Confirm your role exposes integration permissions—coordinate with administrators. |
-| Retry keeps failing | Copy the surfaced error excerpt and follow internal runbooks cited on-screen (**docs/integration-connector-mapping.md**, etc.). |
+| Retry keeps failing | Copy the surfaced error excerpt and follow internal runbooks cited on-screen (**docs/integrations/integration-connector-mapping.md**, etc.). |
 
 ---
 
@@ -1406,9 +1406,9 @@ Topics end users normally should **not** need:
 2. **Sign-up hint text:** The sign-up page may mention running local seed commands during lab builds. Production should route through central account lifecycle.
 3. **“No organization membership” engineering panel:** Replace or hide technical instructions in customer-facing builds; keep a support runbook entry mapping symptoms to membership provisioning.
 4. **Installable web prompt:** The `beforeinstallprompt` hook is Chromium-oriented; Safari users often see no install banner—expected. Copy must stay progressive-web / home-screen shortcut language (not native store).
-5. **Field outbox / offline queue:** When `NEXT_PUBLIC_FIELD_OUTBOX=1`, the durable **Offline sync queue** status region on the dashboard (not a toast alone) shows pending/failed items, Retry, Remove from device, IndexedDB device-loss honesty, and photos-not-queued. Flag off → no offline-queue advertising. Engineering detail: [offline-field-outbox.md](./offline-field-outbox.md).
-6. **Integrations & audit exports:** Inbound secrets, SCIM bearer tokens, OIDC JIT rules, queue toggles (`PG_BOSS_ENABLED`), connector JSON, roster reconciliation cron, and webhook signatures are documented under [integration-connector-mapping.md](./integration-connector-mapping.md), [operational-webhooks.md](./operational-webhooks.md), [hris-portco-integration-playbook.md](./roadmap/hris-portco-integration-playbook.md), and [JOB_QUEUE.md](./JOB_QUEUE.md)—keep those aligned when the **Integrations** or **System audit trail** screens change.
-7. **Privacy intakes (DSAR):** The **Privacy** screen may literally cite `docs/DSAR_PROCESS.md` in a code font for operators. In this repository that file is [DSAR_PROCESS.md](./DSAR_PROCESS.md)—for engineering / DPO alignment, not a substitute for your company’s counsel-approved DSAR runbook. Field procedures should point to internal policy, not this path alone.
+5. **Field outbox / offline queue:** When `NEXT_PUBLIC_FIELD_OUTBOX=1`, the durable **Offline sync queue** status region on the dashboard (not a toast alone) shows pending/failed items, Retry, Remove from device, IndexedDB device-loss honesty, and photos-not-queued. Flag off → no offline-queue advertising. Engineering detail: [offline-field-outbox.md](workflows/offline-field-outbox.md).
+6. **Integrations & audit exports:** Inbound secrets, SCIM bearer tokens, OIDC JIT rules, queue toggles (`PG_BOSS_ENABLED`), connector JSON, roster reconciliation cron, and webhook signatures are documented under [integration-connector-mapping.md](integrations/integration-connector-mapping.md), [operational-webhooks.md](integrations/operational-webhooks.md), [hris-portco-integration-playbook.md](./roadmap/hris-portco-integration-playbook.md), and [JOB_QUEUE.md](runbooks/JOB_QUEUE.md)—keep those aligned when the **Integrations** or **System audit trail** screens change.
+7. **Privacy intakes (DSAR):** The **Privacy** screen may literally cite `docs/regulatory/DSAR_PROCESS.md` in a code font for operators. In this repository that file is [DSAR_PROCESS.md](regulatory/DSAR_PROCESS.md)—for engineering / DPO alignment, not a substitute for your company’s counsel-approved DSAR runbook. Field procedures should point to internal policy, not this path alone.
 
 When you modernize UI copy, keep end-user phrasing aligned with Appendix A.
 

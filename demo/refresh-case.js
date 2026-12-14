@@ -18,7 +18,7 @@ export function readRefresh(params) {
 }
 
 // Every trial starts at the same reviewed, synthetic prefix. Only the response changes.
-function refresh(events, update) {
+export function refresh(events, update) {
   if (update === "unavailable") return null;
   const prior = verificationBrief(action.id, events);
   const stamp = { actionId: action.id, at: "2026-11-17T21:42:00.000Z" };

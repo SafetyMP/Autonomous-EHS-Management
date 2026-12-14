@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Setup and troubleshooting
-    url: https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/SUPPORT.md
+    url: https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/.github/SUPPORT.md
     about: Choose the Pages walkthrough or full application, find setup help, and prepare a useful report.
   - name: Report a vulnerability privately
     url: https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/SECURITY.md

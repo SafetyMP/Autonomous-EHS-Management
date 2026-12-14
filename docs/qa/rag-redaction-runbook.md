@@ -20,7 +20,7 @@ There is **no** environment switch to disable ingest redaction. Treat unredacted
 | `rag:ingest` | `PERMISSIONS.RAG_INGEST` | `rag.ingest`, `rag.redactExistingSource`, embedding backfill mutations |
 | `ai:draft_use` (product key) | `PERMISSIONS.AI_DRAFT_USE` | `aiAssistant` / `aiDrafts` propose procedures |
 
-Procedures call `assertPermission` with these keys. AI drafts remain **proposal-only** — humans persist via domain mutations ([`docs/ai-governed-intake.md`](../ai-governed-intake.md)).
+Procedures call `assertPermission` with these keys. AI drafts remain **proposal-only** — humans persist via domain mutations ([`docs/workflows/ai-governed-intake.md`](../workflows/ai-governed-intake.md)).
 
 ## Operator checklist
 
@@ -30,6 +30,6 @@ Procedures call `assertPermission` with these keys. AI drafts remain **proposal-
 
 ## Related
 
-- [`COMPLIANCE.md`](../../COMPLIANCE.md) — RAG minimization backfill note
-- [`docs/ai-governed-intake.md`](../ai-governed-intake.md) — proposal-only AI contract
-- Barrier counsel blockers in [`docs/barrier-resolution-playbook.md`](../barrier-resolution-playbook.md)
+- [`docs/regulatory/COMPLIANCE.md`](../regulatory/COMPLIANCE.md) — RAG minimization backfill note
+- [`docs/workflows/ai-governed-intake.md`](../workflows/ai-governed-intake.md) — proposal-only AI contract
+- Barrier counsel blockers in [`docs/evaluation/barrier-resolution-playbook.md`](../evaluation/barrier-resolution-playbook.md)

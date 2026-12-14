@@ -4,7 +4,7 @@
 **Date:** 2026-07-19
 **Program:** `ehs` (corporate revision 1)
 **Requirements:** R-011 (platform ops maturity), R-012 (data / AI governance and retention honesty)
-**Related:** [JOB_QUEUE.md](../JOB_QUEUE.md), [cron-metrics-observability.md](../runbooks/cron-metrics-observability.md), [offline-field-outbox.md](../offline-field-outbox.md), [rag-redaction-runbook.md](../qa/rag-redaction-runbook.md), [retention-class-inventory.md](../qa/retention-class-inventory.md), [DSAR_PROCESS.md](../DSAR_PROCESS.md), [barrier-resolution-playbook.md](../barrier-resolution-playbook.md), [ADR-S-002](ADR-S-002-ranked-portfolio-barriers.md), [ADR-S-004](ADR-S-004-threat-model-demo-env.md)
+**Related:** [JOB_QUEUE.md](../runbooks/JOB_QUEUE.md), [cron-metrics-observability.md](../runbooks/cron-metrics-observability.md), [offline-field-outbox.md](../workflows/offline-field-outbox.md), [rag-redaction-runbook.md](../qa/rag-redaction-runbook.md), [retention-class-inventory.md](../qa/retention-class-inventory.md), [DSAR_PROCESS.md](../regulatory/DSAR_PROCESS.md), [barrier-resolution-playbook.md](../evaluation/barrier-resolution-playbook.md), [ADR-S-002](ADR-S-002-ranked-portfolio-barriers.md), [ADR-S-004](ADR-S-004-threat-model-demo-env.md)
 
 **Not legal advice.** Ops runbooks and retention inventories describe technical controls; counsel owns jurisdiction maps, DPIA, and claim expansion.
 
@@ -23,11 +23,11 @@ Corporate handoff revision 1 requires honest platform and governance posture:
 
 ### 2. Job model decision (R-011 / D-004)
 
-[`docs/JOB_QUEUE.md`](../JOB_QUEUE.md) records **HTTP cron as the default production job model**. `PG_BOSS_ENABLED` remains an **optional opt-in** that requires a long-lived worker Deployment and queue/failure alerts before any durable-queue completeness claim. Barrier **D-004** is marked `unblocked` with this ADR + JOB_QUEUE.md as the decision artifact.
+[`docs/runbooks/JOB_QUEUE.md`](../runbooks/JOB_QUEUE.md) records **HTTP cron as the default production job model**. `PG_BOSS_ENABLED` remains an **optional opt-in** that requires a long-lived worker Deployment and queue/failure alerts before any durable-queue completeness claim. Barrier **D-004** is marked `unblocked` with this ADR + JOB_QUEUE.md as the decision artifact.
 
 ### 3. Field outbox ops checklist (R-011 / D-010)
 
-[`docs/offline-field-outbox.md`](../offline-field-outbox.md) adds an operator checklist covering enablement, failed-sync triage, and device-loss acknowledgment. Photos offline and multi-device reconciliation remain **non-goals** until D-010 policy exists (status stays `blocked` for those claims).
+[`docs/workflows/offline-field-outbox.md`](../workflows/offline-field-outbox.md) adds an operator checklist covering enablement, failed-sync triage, and device-loss acknowledgment. Photos offline and multi-device reconciliation remain **non-goals** until D-010 policy exists (status stays `blocked` for those claims).
 
 ### 4. Evidence binary upload honesty (R-011 / D-009)
 
@@ -35,11 +35,11 @@ Corporate handoff revision 1 requires honest platform and governance posture:
 
 ### 5. RAG / AI governance (R-012)
 
-[`docs/qa/rag-redaction-runbook.md`](../qa/rag-redaction-runbook.md) records that ingest/prompt redaction runs by default, permission gates, and that DPIA-complete claims require counsel. [`docs/ai-governed-intake.md`](../ai-governed-intake.md) cross-links the runbook; AI remains proposal-only.
+[`docs/qa/rag-redaction-runbook.md`](../qa/rag-redaction-runbook.md) records that ingest/prompt redaction runs by default, permission gates, and that DPIA-complete claims require counsel. [`docs/workflows/ai-governed-intake.md`](../workflows/ai-governed-intake.md) cross-links the runbook; AI remains proposal-only.
 
 ### 6. Retention class inventory + DSAR (R-012)
 
-[`docs/qa/retention-class-inventory.md`](../qa/retention-class-inventory.md) lists cron-covered vs policy-only `data_retention_record_class` values. [`docs/DSAR_PROCESS.md`](../DSAR_PROCESS.md) keeps the intake + counsel-only contract (no automated export/erasure).
+[`docs/qa/retention-class-inventory.md`](../qa/retention-class-inventory.md) lists cron-covered vs policy-only `data_retention_record_class` values. [`docs/regulatory/DSAR_PROCESS.md`](../regulatory/DSAR_PROCESS.md) keeps the intake + counsel-only contract (no automated export/erasure).
 
 ### 7. Barrier notes for ops-stable IDs
 

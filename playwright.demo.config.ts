@@ -18,7 +18,10 @@ export default defineConfig({
   workers: 1,
   reporter: "list",
   webServer: configuredBaseURL ? undefined : {
-    command: "python3 -m http.server 4173 --bind 127.0.0.1",
+    // The default Python listen queue can reset a module request on a cold reload.
+    command: `python3 -c "from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler; ` +
+      `ThreadingHTTPServer.request_queue_size = 64; ` +
+      `ThreadingHTTPServer(('127.0.0.1', 4173), SimpleHTTPRequestHandler).serve_forever()"`,
     url: "http://127.0.0.1:4173/demo/",
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,

@@ -1,0 +1,82 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+for (const width of [320, 390, 1280]) {
+  test(`route the shift and compare the workload at ${width}px`, async ({ page, baseURL }) => {
+    await page.setViewportSize({width, height: 844});
+    const requests: string[] = [];
+    page.on("request", request => requests.push(request.url()));
+    const check = async () => {
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      const axe = new AxeBuilder({page}).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]);
+      expect((await axe.analyze()).violations).toEqual([]);
+    };
+    const call = (key: string) => page.locator(`[data-call="${key}"]`);
+    const receipt = page.locator("#dispatch-choice");
+    const next = page.locator(".desk-next");
+    await page.goto("./");
+    await expect(page.locator("h1")).toHaveText("Who needs a call before handoff?");
+    await expect(page.locator(".desk-log")).toContainText("A-02");
+    await expect(page.locator(".desk-log")).not.toContainText("B-02");
+    if (width < 730) {
+      await page.locator(".desk-jump button").press("Enter");
+      await expect(call("both")).toBeFocused();
+    }
+    await check();
+    await call("both").press("Enter");
+    await expect(receipt).toContainText("0 missed · 1 unnecessary");
+    await expect(receipt).toBeFocused();
+    await page.locator(".desk-retry").click();
+    await call("review").click();
+    await expect(receipt).toContainText("1 missed · 0 unnecessary");
+    await next.click();
+    await expect(page.locator(".desk-log")).toContainText("B-02");
+    await call("review").click();
+    await expect(receipt).toContainText("0 missed · 0 unnecessary");
+    await next.click();
+    await expect(page.locator(".desk-log")).toContainText("B-03");
+    await page.locator(".desk-log summary").click();
+    await expect(page.locator(".desk-log li")).toHaveCount(9);
+    await call("log").click();
+    await expect(receipt).toContainText("keep the draft open until Alex checks the new entry");
+    await expect(receipt).toContainText("0 missed · 0 unnecessary");
+    await page.reload();
+    await expect(receipt).toContainText("Alex saw entry 8");
+    await check();
+    await next.click();
+    await expect(page.locator("#desk-score tbody tr")).toHaveText([
+      "Your choices10", "Two names on file20", "Ask both crews every time15", "Follow the EHS evidence00",
+    ]);
+    await check();
+    await next.click();
+    await expect(page.locator("#case-totals")).toContainText("$9,600");
+    expect(requests.filter(url => url.startsWith("http")).every(url => url.startsWith(baseURL!))).toBe(true);
+  });
+}
+
+test("managers can compare without assuming the visitor made any decisions", async ({page}) => {
+  await page.goto("./");
+  await page.getByRole("link", {name:/For managers/}).click();
+  await expect(page.locator("h1")).toHaveText("Should we pilot EHS for shift handoffs?");
+  await expect(page.locator("#desk-score tbody tr")).toHaveCount(3);
+  await expect(page.getByRole("main")).not.toContainText("Your choices");
+  await page.locator(".desk-retry").click();
+  await expect(page.locator("[data-call]")).toHaveCount(4);
+  for (const input of ["constructor", "both.night.review.log", "review..log", "review&plan=both", "night.new-report"]) {
+    await page.goto("./#/dispatch?plan=" + input + "&receipt=yes");
+    await expect(page.locator("h1")).toHaveText("Who needs a call before handoff?");
+    await expect(page.locator(".desk-impact")).toHaveCount(0);
+  }
+});
+
+test("bookmark selections produce only local links to known shift choices", async ({page}) => {
+  await page.goto("./#/dispatch?plan=night&unused=notes");
+  await expect(page.locator(".desk-timeline [aria-current]")).toContainText("Night report");
+  for (const choice of ["both", "night", "review", "log"]) {
+    await expect(page.locator(`[data-call="${choice}"]`))
+      .toHaveAttribute("href", "#/dispatch?plan=night." + choice + "&receipt=yes");
+  }
+  await page.locator("[data-call=review]").click();
+  await expect(page.locator(".desk-next")).toHaveAttribute("href", "#/dispatch?plan=night.review");
+  await expect(page.locator(".desk-retry")).toHaveAttribute("href", "#/dispatch?plan=night");
+});

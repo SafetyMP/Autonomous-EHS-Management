@@ -1,4 +1,4 @@
-# CodeQL — JavaScript/TypeScript; optional merge gate when pinned in rulesets (see REPO_SETUP.md §6).
+# CodeQL — JavaScript/TypeScript; optional merge gate when pinned in rulesets (see docs/engineering/REPO_SETUP.md §6).
 name: CodeQL
 
 on:

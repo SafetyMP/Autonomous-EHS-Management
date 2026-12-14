@@ -35,7 +35,7 @@ Corporate acceptance left **UD-PL-UX-002** open: whether a mandatory centralized
 ### 4. Device-loss and ops checklist UX — AC-018 / R-PL-006
 
 - Status footnotes state: queue lives in **this browser’s IndexedDB**; lost/wiped/replaced devices lose unreplayed rows; **no server-side draft authority**; photos are **not** queued offline when the flag is on.
-- Ops checklist in `docs/offline-field-outbox.md` remains the support source; this ADR surfaces those hooks in chrome, not new queue APM.
+- Ops checklist in `docs/workflows/offline-field-outbox.md` remains the support source; this ADR surfaces those hooks in chrome, not new queue APM.
 
 ### 5. Unresolved decisions logged — AC-023
 
@@ -57,6 +57,6 @@ Corporate acceptance left **UD-PL-UX-002** open: whether a mandatory centralized
 |----------|------|
 | Outbox retry/conflict UAT | [`docs/qa/outbox-retry-conflict-uat.md`](../qa/outbox-retry-conflict-uat.md) |
 | PWA safe-area / touch targets | [`docs/qa/pwa-safe-area-touch-targets.md`](../qa/pwa-safe-area-touch-targets.md) |
-| Ops checklist | [`docs/offline-field-outbox.md`](../offline-field-outbox.md) |
+| Ops checklist | [`docs/workflows/offline-field-outbox.md`](../workflows/offline-field-outbox.md) |
 | Smoke | `tests/e2e/smoke/offline-dashboard-banner.spec.ts` |
 | Verify digest | [`.corp-harness/evidence/adr-ux-003-verify.txt`](../../.corp-harness/evidence/adr-ux-003-verify.txt) |

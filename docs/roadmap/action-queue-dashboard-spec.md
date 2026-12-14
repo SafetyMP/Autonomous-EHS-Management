@@ -2,7 +2,7 @@
 
 **Status:** Phase A/B shipped (`tasks.actionQueue`, nav badges, CAPA detail deep links); Phase C (role-aware layout refinements) in progress.  
 **Addresses:** CTO feedback on information density and “visual dashboard highlighting next action.”  
-**Related:** [workflow-depth.md](../workflow-depth.md) §5, [commandCenterSignals.ts](../../src/lib/dashboard/commandCenterSignals.ts), [staging-uat-desk-to-field.md](../qa/staging-uat-desk-to-field.md), [architecture-map.md](../architecture-map.md) §2a.
+**Related:** [workflow-depth.md](../workflows/workflow-depth.md) §5, [commandCenterSignals.ts](../../src/lib/dashboard/commandCenterSignals.ts), [staging-uat-desk-to-field.md](../qa/staging-uat-desk-to-field.md), [architecture-map.md](../engineering/architecture-map.md) §2a.
 
 **Navigation context:** This spec preserves the original problem statement and wireframes. The corporate redesign is documented in [ADR-UX-008](../adr/ADR-UX-008-corporate-navigation.md) and the [current user manual](../user-manual-ehs-console.md). The shared `tasks.actionQueue` API remains part of the application; historical screen descriptions below are not the current navigation contract.
 
@@ -35,7 +35,7 @@ There is **no cross-domain priority ranking**, **no record-level “do this next
 
 - Auto-close or auto-advance workflows to reduce UI clutter (compliance boundary).
 - Replace command center KPIs for supervisors/auditors — **re-tier hierarchy**, do not delete depth.
-- Email/Teams adapters in v1 of this spec (optional Phase B follow-on via [operational-webhooks.md](../operational-webhooks.md)).
+- Email/Teams adapters in v1 of this spec (optional Phase B follow-on via [operational-webhooks.md](../integrations/operational-webhooks.md)).
 
 ---
 
@@ -241,8 +241,8 @@ Wire into:
 ## 10. Documentation updates (on implement)
 
 - [user-manual-ehs-console.md](../user-manual-ehs-console.md) — “Your work” chapter ahead of KPI tour
-- [workflow-depth.md](../workflow-depth.md) §5 — link to this spec as implemented
-- Procurement screenshots when hero ships ([procurement-readiness.md](../procurement-readiness.md) §10)
+- [workflow-depth.md](../workflows/workflow-depth.md) §5 — link to this spec as implemented
+- Procurement screenshots when hero ships ([procurement-readiness.md](../evaluation/procurement-readiness.md) §10)
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: Compliance / data governance change
-about: Regulated workflows, retention, RAG safety, OSHA/Tier II, COMPLIANCE.md
+about: Regulated workflows, retention, RAG safety, OSHA/Tier II, docs/regulatory/COMPLIANCE.md
 title: "[compliance]: "
 labels: ""
 assignees: ""
@@ -8,7 +8,7 @@ assignees: ""
 
 ## Summary & risk
 
-Briefly describe the change and regulated surface area (`COMPLIANCE.md`, `audit_log`, RAG ingestion, OSHA sidecar schema, Tier II snapshots, retention policies, incident/CAPA lifecycle, etc.).
+Briefly describe the change and regulated surface area (`docs/regulatory/COMPLIANCE.md`, `audit_log`, RAG ingestion, OSHA sidecar schema, Tier II snapshots, retention policies, incident/CAPA lifecycle, etc.).
 
 Describe whether the change affects the full application, its deployment, or explanatory walkthrough content. A static example must not imply a real approval, filing, or compliance determination. Use synthetic examples and omit sensitive records.
 
@@ -37,7 +37,7 @@ Which commands will gate merge (e.g. `npm run verify`, targeted Vitest suites, s
 
 **Mandatory links**
 
-- [ ] Compliance doc or policy reference: **`COMPLIANCE.md`** § (fill in)
+- [ ] Compliance doc or policy reference: **`docs/regulatory/COMPLIANCE.md`** § (fill in)
 - [ ] Companion engineering issue or ADR:
 
 **Checklist**

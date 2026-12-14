@@ -15,7 +15,7 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 
 /**
  * Banned marketing phrases (R-005). Add a phrase here AND in
- * docs/regulatory-posture-boundary.md "Acceptable vs prohibited" AND in the
+ * docs/regulatory/regulatory-posture-boundary.md "Acceptable vs prohibited" AND in the
  * matching unit test in tests/unit/lifecycle/claim-lint.test.ts. Regex is
  * intentionally case-insensitive and word-boundary permissive so common
  * paraphrases still catch (e.g. "Filing-Ready", "filing ready").
@@ -103,9 +103,9 @@ export const WCAG3_BANNED_PHRASES = Object.freeze([
 /** Buyer-facing docs the lint scans (paths relative to repo root). */
 export const DEFAULT_TARGETS = Object.freeze([
   "README.md",
-  "docs/procurement-readiness.md",
-  "docs/regulatory-posture-boundary.md",
-  "COMPLIANCE.md",
+  "docs/evaluation/procurement-readiness.md",
+  "docs/regulatory/regulatory-posture-boundary.md",
+  "docs/regulatory/COMPLIANCE.md",
 ]);
 
 /** Design-intent disclaimer that labels a WCAG 3 readiness note (ADR-UX-007 §8). */
@@ -310,7 +310,7 @@ export async function runClaimLint({
     );
   }
   stderr.write(
-    `claim-lint: FAILED — ${violations.length} violation(s), ${missing.length} missing target(s). See ADR-S-001 and docs/regulatory-posture-boundary.md.\n`,
+    `claim-lint: FAILED — ${violations.length} violation(s), ${missing.length} missing target(s). See ADR-S-001 and docs/regulatory/regulatory-posture-boundary.md.\n`,
   );
   return 1;
 }

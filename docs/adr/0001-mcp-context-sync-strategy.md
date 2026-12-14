@@ -3,7 +3,7 @@
 **Status:** Accepted (roadmap direction)  
 **Date:** 2026-05-24  
 **Deciders:** Product / engineering (CTO feedback remediation)  
-**Related:** [procurement-integrations-appendix.md](../procurement-integrations-appendix.md), [CONTEXT.md](../../CONTEXT.md), [cursor-tool-connections-deployment.md](../cursor-tool-connections-deployment.md)
+**Related:** [procurement-integrations-appendix.md](../evaluation/procurement-integrations-appendix.md), [docs/engineering/CONTEXT.md](../engineering/CONTEXT.md), [cursor-tool-connections-deployment.md](../engineering/cursor-tool-connections-deployment.md)
 
 ---
 
@@ -16,7 +16,7 @@ Enterprise and PortCo buyers ask about:
 
 The repository today ships **Context Sync REST** (`/api/contextsync/*`) — session-bound, tenant opt-in, grants, rate limits, read-only IMS URIs. It does **not** ship a customer-facing **Model Context Protocol (MCP) server**.
 
-Internal **Cursor MCP** connections (Vercel, Neon, Slack) are contributor tooling only and must not appear in customer diligence ([procurement-readiness.md](../procurement-readiness.md) §4).
+Internal **Cursor MCP** connections (Vercel, Neon, Slack) are contributor tooling only and must not appear in customer diligence ([procurement-readiness.md](../evaluation/procurement-readiness.md) §4).
 
 ---
 
@@ -67,7 +67,7 @@ Buyers often mean **any governed tool access**, not the MCP wire format. Leading
 | Risk | Mitigation |
 |------|------------|
 | MCP adapter bypasses write guards | Adapter only calls Context Sync + explicitly allowlisted read tRPC; no generic SQL |
-| Confusion with Cursor MCP | [procurement-integrations-appendix.md](../procurement-integrations-appendix.md) §3 |
+| Confusion with Cursor MCP | [procurement-integrations-appendix.md](../evaluation/procurement-integrations-appendix.md) §3 |
 | Agent exfiltration at scale | Rate limits, daily read quotas, provenance caps (existing); extend monitoring |
 
 ---
@@ -133,7 +133,7 @@ Buyers often mean **any governed tool access**, not the MCP wire format. Leading
 - Context Sync routes: [`src/app/api/contextsync/`](../../src/app/api/contextsync/)
 - Authorization: [`src/server/services/contextSync/authorize.ts`](../../src/server/services/contextSync/authorize.ts)
 - Protocol admin tRPC: [`src/server/trpc/routers/contextSyncProtocol.ts`](../../src/server/trpc/routers/contextSyncProtocol.ts)
-- AI boundary: [ai-governed-intake.md](../ai-governed-intake.md)
+- AI boundary: [ai-governed-intake.md](../workflows/ai-governed-intake.md)
 - CTO evaluation plan: corrective actions matrix (P0–P3)
 
 ---

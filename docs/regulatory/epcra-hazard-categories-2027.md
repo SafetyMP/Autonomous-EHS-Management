@@ -18,7 +18,7 @@ Autonomous EHS stores SDS Section 2–style **hazard class + category** rows for
 - Acceptable: “HCS 2024–aligned hazard classes for programme inventory”
 - Prohibited without additional work: “Tier2 Submit,” “EPA e-filing,” “EPA Tier II system of record”
 
-See [COMPLIANCE.md](../../COMPLIANCE.md) and [regulatory-posture-boundary.md](../regulatory-posture-boundary.md).
+See [docs/regulatory/COMPLIANCE.md](COMPLIANCE.md) and [regulatory-posture-boundary.md](regulatory-posture-boundary.md).
 
 ## Catalog
 

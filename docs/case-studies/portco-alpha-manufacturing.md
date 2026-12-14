@@ -18,7 +18,7 @@
 
 - **Assumed start:** 2025-11-15 on self-hosted Autonomous EHS (Apache 2.0, tenant Postgres)
 - **Modules in the scenario:** Incidents, CAPA, approvals, audit trail export, contractor credentials
-- **Assumed training:** 2 desk sessions (EHS + supervisors); field observation intake via **mobile web** (no native app). **Offline outbox** used only when tenant enabled `NEXT_PUBLIC_FIELD_OUTBOX=1`—see [offline-field-outbox.md](../offline-field-outbox.md).
+- **Assumed training:** 2 desk sessions (EHS + supervisors); field observation intake via **mobile web** (no native app). **Offline outbox** used only when tenant enabled `NEXT_PUBLIC_FIELD_OUTBOX=1`—see [offline-field-outbox.md](../workflows/offline-field-outbox.md).
 
 ## Illustrative targets (not results)
 

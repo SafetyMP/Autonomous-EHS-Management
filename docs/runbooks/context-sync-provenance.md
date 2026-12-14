@@ -9,7 +9,7 @@
 
 ## Backlog — no bundled purge job
 
-1. Agree **retention / archival policy** per tenant with counsel where reads are regulated (coordinate with [COMPLIANCE.md](../../COMPLIANCE.md)).
+1. Agree **retention / archival policy** per tenant with counsel where reads are regulated (coordinate with [docs/regulatory/COMPLIANCE.md](../regulatory/COMPLIANCE.md)).
 2. If bulk deletes are approved, ship a guarded cron or worker job that prunes aged rows **subject to legal hold**, and summarizes actions in **`audit_log`** similar to credential-expiry housekeeping.
 
 Until automatic retention exists, monitor **`context_sync_provenance` cardinality** alongside normal PostgreSQL monitoring.

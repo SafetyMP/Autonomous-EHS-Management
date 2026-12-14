@@ -1,5 +1,29 @@
 # EHS shift handoff and verification
 
+## Run the shift desk
+
+[Work through three decisions](https://safetymp.github.io/Autonomous-EHS-Management/) or [open the manager comparison](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?benchmark=yes). The business question is whether asking for less paperwork leaves a gap. At North plant every shift needs a report for the current operating condition. A separate supervisor reconciles disputed log entries.
+
+| Time | Evidence available | What a targeted request would do |
+| --- | --- | --- |
+| 18:00 | Lee reported on a loaded run. Jo’s earlier note covers only an idle line. | Ask the night crew. Asking both crews repeats Lee’s work. |
+| 20:40 | Jo has supplied a loaded-run account. | Hand the reports to Alex for human review. |
+| 21:42 | After Alex reviewed entry 8, Sam’s entry 9 disputes the line number. | Ask Val to check the original log. The application would stop a save against entry 8. |
+
+The [shift desk](../demo/shift-desk.js) compares your calls against the [same evaluator](../demo/revision-review.mjs) used by the authenticated application. Each missed contact counts once. Each request to someone without an assigned follow-up counts once as extra. Sending a file for review makes no new evidence request. The snapshots stay fixed across choices so everyone sees the same incoming records. Each link stores only predefined selections.
+
+On these examples, a checklist that forwards a file once it has both names misses two follow-ups. Asking both crews every time creates five extra requests and still leaves the disputed log unassigned. A tracker that records changing conditions and open concerns can match the targeted route. This comparison tests specific rules on one fictional case. It says nothing about the error rate of another product or the financial return of a deployment.
+
+For a pilot, replay the same recently completed cases with your current system and the console. Count repeated requests, unresolved questions and staff minutes separately. Enter measured handling time and operating costs in the [cost worksheet](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=pilot). The worksheet uses separate assumptions and cannot infer savings from the shift exercise.
+
+## Compare the workflow with alternatives
+
+- For a team focused on recording who signed off and when, [BeaconHS](https://github.com/braedonsaunders/beaconhs/blob/abe32fe4c2d48fee740b88b0756f11c46f58535d/apps/web/src/app/%28app%29/corrective-actions/_actions.ts#L544-L656) records the verifier, notes and time separately from closure.
+- For a team with a numerical sampling target, [Corrective Action Engine](https://github.com/opencircuitlabs/corrective-action-engine/blob/74e41e374738a3ab1e589f9da2bf172b5930edf2/src/index.js#L73-L81) checks the effectiveness decision, sample count and closure approval.
+- For changing shift conditions, [Autonomous EHS](shift-evidence.md) checks which reports apply and whether the file changed before saving. An organization that already handles both checks reliably may gain little by migrating.
+
+These comparisons cover specific source paths. Neither of the simplified routing rules in the walkthrough represents a named competitor.
+
 ## Which notes still apply?
 
 [Open the revision check](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=revision) for a fictional follow-up to the North plant conveyor case. Maya Chen owns CAPA-021. Alex Morgan reviewed notes from both shifts while the line was idle. What can Alex conclude about a loaded run?
@@ -54,7 +78,7 @@ Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). No application secrets, d
 
 1. In repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. This is the [GitHub-documented configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow).
 2. Use [`.github/workflows/pages-demo.yml`](../.github/workflows/pages-demo.yml) to publish the `demo/` artifact. Keep full-app source, environment files, and database exports out of that artifact.
-3. Inspect the [workflow run](https://github.com/SafetyMP/Autonomous-EHS-Management/actions/workflows/pages-demo.yml) and its deployment URL. Confirm successful publication, then open the public URL and check the revision comparison, concern history, downloaded note, conveyor handoffs, worksheet values, selected trials, source links and refresh behavior under the repository subpath.
+3. Inspect the [workflow run](https://github.com/SafetyMP/Autonomous-EHS-Management/actions/workflows/pages-demo.yml) and its deployment URL. Confirm successful publication, then open the public URL and check the shift desk, management comparison, revision comparison, concern history, downloaded note, conveyor handoffs, worksheet values, selected trials, source links and refresh behavior under the repository subpath.
 4. Point repository homepage metadata at the Pages URL after those checks succeed.
 
 For each update, a successful workflow alone is not evidence that all walkthrough interactions work. Full-app CI, container publication, and production promotion remain separate from Pages publication.

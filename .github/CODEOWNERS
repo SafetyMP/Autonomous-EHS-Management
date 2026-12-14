@@ -1,6 +1,6 @@
 # Default owner: repo account (org teams under SafetyMP are not provisioned yet).
 # When @SafetyMP/ehs-* teams exist and are publicly visible with write access,
-# restore path-based teams per REPO_SETUP.md §1 / GOVERNANCE.md.
+# restore path-based teams per docs/engineering/REPO_SETUP.md §1 / docs/engineering/GOVERNANCE.md.
 
 * @SafetyMP
 
@@ -16,6 +16,6 @@
 /src/app/ @SafetyMP
 /src/components/ @SafetyMP
 
-COMPLIANCE.md @SafetyMP
+docs/regulatory/COMPLIANCE.md @SafetyMP
 /src/server/services/dataRetention.ts @SafetyMP
 /src/server/services/incidentRetentionDefault.ts @SafetyMP

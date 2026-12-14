@@ -11,6 +11,6 @@ Engineering specs and playbooks derived from enterprise diligence feedback. Desi
 
 **Architecture decisions:** [../adr/ADR-S-002-ranked-portfolio-barriers.md](../adr/ADR-S-002-ranked-portfolio-barriers.md), [../adr/0001-mcp-context-sync-strategy.md](../adr/0001-mcp-context-sync-strategy.md)
 
-**Procurement / RFP:** [../procurement-integrations-appendix.md](../procurement-integrations-appendix.md)
+**Procurement / RFP:** [../procurement-integrations-appendix.md](../evaluation/procurement-integrations-appendix.md)
 
 **Full docs index:** [../README.md](../README.md)

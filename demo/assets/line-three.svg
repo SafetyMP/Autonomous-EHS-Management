@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="170" viewBox="-5 -9 360 181" fill="none" stroke="#20252d" stroke-width="2" stroke-linejoin="round">
+  <defs>
+    <pattern id="blueprint" width="30" height="15" patternUnits="userSpaceOnUse">
+      <path stroke-width=".7" stroke="#9cabbd" d="m0 0 30 15M0 15 30 0"/>
+    </pattern>
+    <g id="carton">
+      <path fill="#da4a0f" d="m0 0 36 16v-34L0-34Z"/>
+      <path fill="#ff802f" d="m36 16 35-16v-34L36-18Z"/>
+      <path fill="#ffb479" d="m0-34 35-16 36 16-35 16Z"/>
+      <path fill="#fff8eb" stroke-width="1" d="m16-42 36 16v17l6-3v-17L22-45Z"/>
+      <path d="m6-13 10 4m-10 0 10 4"/>
+    </g>
+    <g id="leg">
+      <path fill="#78889a" d="M0 0h9v34l-9-4Z"/>
+      <path fill="#20252d" d="M9 0h5v31l-5 3Z"/>
+    </g>
+  </defs>
+  <path fill="url(#blueprint)" stroke="none" d="M0 0h350v170H0z"/>
+  <path fill="#c5ccd6" stroke="none" d="m17 114 235-66 84 36-234 85Z"/>
+  <use href="#leg" x="30" y="77"/><use href="#leg" x="105" y="111"/><use href="#leg" x="302" y="52"/>
+  <path fill="#e8edf3" d="m14 71 230-43 92 38-232 53Z"/>
+  <path stroke="#77889b" stroke-width="1.6" d="m26 69 92 47M40 66l91 47M54 64l91 46M69 61l91 46M83 58l91 46M97 56l92 44m-76-47 91 44m-77-47 92 43m-77-46 91 43m-77-46 91 43m-77-45 91 41m-77-44 91 41m-76-44 91 40m-76-43 91 40m-77-42 91 39"/>
+  <path fill="#8091a3" d="M14 71v14l90 49v-15Z"/>
+  <path fill="#20252d" d="m104 119 232-53v14l-232 54Z"/>
+  <path stroke="#e6edf2" stroke-dasharray="3 11" stroke-width="4" d="m113 125 216-51"/>
+  <use href="#carton" x="221" y="47"/>
+  <use href="#carton" x="58" y="82"/>
+  <path fill="#384154" d="M118 66V16l12-3 89 40v52l-13 3V60l-78-35v39Z"/>
+  <path fill="#99aaba" d="m118 16 89 40 12-3-89-40Z"/>
+  <path stroke="#ffd93d" stroke-width="4" stroke-dasharray="5 6" d="m210 67 0 38"/>
+</svg>

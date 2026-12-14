@@ -24,11 +24,11 @@ Interpret rows using:
 
 **PII caution:** payloads and related UI exports may mirror free-text fields, names, or operational detail from the underlying entity. Prefer least-privilege roles, secure export handling, and counsel-aligned handling of personal data.
 
-For **attachments and blob / evidence storage responsibilities** (encryption, tenancy, backups, subprocessors), see **`COMPLIANCE.md`** — *Attachment and blob storage* (application enforces RBAC and transactional audit metadata, not object-store posture).
+For **attachments and blob / evidence storage responsibilities** (encryption, tenancy, backups, subprocessors), see **`docs/regulatory/COMPLIANCE.md`** — *Attachment and blob storage* (application enforces RBAC and transactional audit metadata, not object-store posture).
 
 ## Retention lifecycle
 
-Automated expiry and **`legal_hold`** / anonymization behaviours for in-scope programme rows tie to **`data_retention_policy`** defaults and cron processing; implementation lives under **`src/server/services/dataRetention.ts`** and **`src/app/api/cron/data-retention/route.ts`**. For operator-facing summaries, see **`COMPLIANCE.md`** (*Retention / anonymization*). Prefer those sources over copying step-by-step procedures here so this runbook does not drift.
+Automated expiry and **`legal_hold`** / anonymization behaviours for in-scope programme rows tie to **`data_retention_policy`** defaults and cron processing; implementation lives under **`src/server/services/dataRetention.ts`** and **`src/app/api/cron/data-retention/route.ts`**. For operator-facing summaries, see **`docs/regulatory/COMPLIANCE.md`** (*Retention / anonymization*). Prefer those sources over copying step-by-step procedures here so this runbook does not drift.
 
 ## Integration with staging UAT
 

@@ -14,7 +14,7 @@
 services:
   postgres:
     # Drizzle migrations 0003 and 0004 require the vector extension.
-    # Existing clusters require a logical migration. See docs/postgres-upgrade.md.
+    # Existing clusters require a logical migration. See docs/runbooks/postgres-upgrade.md.
     build: ./deploy/pgvector
     environment:
       POSTGRES_USER: ehs

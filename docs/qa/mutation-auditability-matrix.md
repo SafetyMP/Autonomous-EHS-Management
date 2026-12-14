@@ -2,7 +2,7 @@
 
 Repo-grounded inventory mapping selected **high-impact** tRPC routers under [`src/server/trpc/routers/`](../../src/server/trpc/routers/) to use of the canonical helper **`writeAuditLog`** from [`src/server/services/audit`](../../src/server/services/audit.ts) (typically `import { writeAuditLog } from "@/server/services/audit"`).
 
-This is **transactional** audit (`audit_log`), not the ISO **internal audit programme** (`internal_audit`)—see [architecture-map.md — Audit trail vs ISO internal audit](../architecture-map.md#5-audit-trail-vs-iso-internal-audit).
+This is **transactional** audit (`audit_log`), not the ISO **internal audit programme** (`internal_audit`)—see [architecture-map.md — Audit trail vs ISO internal audit](../engineering/architecture-map.md#5-audit-trail-vs-iso-internal-audit).
 
 **Related:** automated risk × coverage traceability lives in [`risk-based-coverage-matrix.md`](./risk-based-coverage-matrix.md). **Read path:** `compliance.auditTrail.*` / `/dashboard/audit-trail` via [`auditTrailRouter.ts`](../../src/server/trpc/routers/auditTrailRouter.ts). Staging UAT: [`staging-uat-desk-to-field.md`](./staging-uat-desk-to-field.md). Site ADR: [`ADR-S-003-core-spine-audit-smoke.md`](../adr/ADR-S-003-core-spine-audit-smoke.md).
 

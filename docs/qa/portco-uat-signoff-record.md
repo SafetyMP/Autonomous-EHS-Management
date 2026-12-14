@@ -46,7 +46,7 @@ Complete with staging roles mirroring production. **Pass / Fail / N/A** per row.
 
 ## Documented `audit_log` gaps (PortCo diligence)
 
-Per [COMPLIANCE.md](../../COMPLIANCE.md) residual risks and [mutation-auditability-matrix.md](./mutation-auditability-matrix.md): coverage is **high-signal where instrumented**, not universal.
+Per [docs/regulatory/COMPLIANCE.md](../regulatory/COMPLIANCE.md) residual risks and [mutation-auditability-matrix.md](./mutation-auditability-matrix.md): coverage is **high-signal where instrumented**, not universal.
 
 ### Tier 1 core — audited (spot-check in staging)
 
@@ -103,7 +103,7 @@ Aligned with residual gaps **RG-1…RG-6** in [mutation-auditability-matrix.md](
 - [ ] Integration JML checklist complete ([portco-staging-pilot.md](./portco-staging-pilot.md))
 - [ ] Audit spot-check: no **Missing** on incident, CAPA, approval, observation core paths
 - [ ] Known gaps table reviewed with counsel / IT (SCIM mapping audit gap acknowledged)
-- [ ] [regulatory-posture-boundary.md](../regulatory-posture-boundary.md) reviewed—program-of-record scope agreed
+- [ ] [regulatory-posture-boundary.md](../regulatory/regulatory-posture-boundary.md) reviewed—program-of-record scope agreed
 - [ ] Parallel reporting plan documented if legacy tools remain authoritative for OSHA agency records
 
 **HOLD** when any Tier 1 workflow fails, integration JML fails, or critical audit path is missing without documented compensating control.

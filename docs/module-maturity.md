@@ -9,16 +9,16 @@ every routed module in
 have exactly one row below.
 
 Governing ADR: [ADR-S-001](./adr/ADR-S-001-honesty-promotion.md).
-Cross-references: [architecture-map.md](./architecture-map.md),
-[procurement-readiness.md](./procurement-readiness.md) §12,
-[regulatory-posture-boundary.md](./regulatory-posture-boundary.md),
-[`ROADMAP.md`](../ROADMAP.md) "Shipped recently" (July 2026 regulatory pack),
+Cross-references: [architecture-map.md](engineering/architecture-map.md),
+[procurement-readiness.md](evaluation/procurement-readiness.md) §12,
+[regulatory-posture-boundary.md](regulatory/regulatory-posture-boundary.md),
+[`docs/roadmap/ROADMAP.md`](roadmap/ROADMAP.md) "Shipped recently" (July 2026 regulatory pack),
 [regulatory/](./regulatory/), and PortCo tier mapping in
 [portco-module-value-assessment.md](evaluation/portco-module-value-assessment.md) /
 [qa/portco-tier1-pilot-scope.md](./qa/portco-tier1-pilot-scope.md).
 
 **Not legal advice.** Regulatory-posture columns follow
-[`COMPLIANCE.md`](../COMPLIANCE.md).
+[`docs/regulatory/COMPLIANCE.md`](regulatory/COMPLIANCE.md).
 
 ---
 
@@ -44,11 +44,11 @@ Core needs a counsel exception ID.
 | `/dashboard` | Command center | Core | S3 | No | Personal work queue over Core spine (incident/CAPA/approvals). Stage S4 (production-hardened ops) deferred while D-008 monitoring owner / scrape digests remain open (R-004 / R-011). |
 | `/dashboard/tasks` | Tasks & reviews | Core | S3 | No | `audit_log` on task lifecycle; smoke via command-center suite. |
 | `/dashboard/approvals` | Approvals | Core | S3 | No | Approval-decision smoke required for Core positioning (R-007). |
-| `/dashboard/incidents` | Incidents | Core | S3 | No | Encoded transitions + `writeAuditLog`; sensitive-read gate via `incident:read_sensitive`. Not an OSHA 300/301/300A SoR ([COMPLIANCE.md](../COMPLIANCE.md)). |
-| `/dashboard/observations` | Observations | Core | S3 | No | Program record; not OSHA injury log. PII in `details` — see COMPLIANCE.md. |
+| `/dashboard/incidents` | Incidents | Core | S3 | No | Encoded transitions + `writeAuditLog`; sensitive-read gate via `incident:read_sensitive`. Not an OSHA 300/301/300A SoR ([docs/regulatory/COMPLIANCE.md](regulatory/COMPLIANCE.md)). |
+| `/dashboard/observations` | Observations | Core | S3 | No | Program record; not OSHA injury log. PII in `details` — see docs/regulatory/COMPLIANCE.md. |
 | `/dashboard/inspections` | Inspections | Core | S3 | No | Encoded transitions + audit trail. |
 | `/dashboard/permits` | Work permits (PTW) | Connected | S2 | No | Field authorization only. Smoke coverage pending — remains Connected until Core-spine smoke exists (R-007). Not an environmental regulatory permit. |
-| `/dashboard/environmental-permits` | Regulatory env permits | Connected | S2 | Optional (register scope) | **Program register only** (metadata, conditions, renewals); **not** agency filing (R-005, [regulatory-posture-boundary.md](./regulatory-posture-boundary.md)). |
+| `/dashboard/environmental-permits` | Regulatory env permits | Connected | S2 | Optional (register scope) | **Program register only** (metadata, conditions, renewals); **not** agency filing (R-005, [regulatory-posture-boundary.md](regulatory/regulatory-posture-boundary.md)). |
 | `/dashboard/capa` | CAPA register | Core | S3 | No | Register + detail + source traceability + approval chain. |
 | `/dashboard/planning` | Planning hub | Connected | S2 | No | Cross-links into planning/programme registers. |
 | `/dashboard/heat-program` | Heat NEP program aid | Connected | S2 | Yes | Appendix I program aid — **not** a heat-standard compliance determination (R-005). |
@@ -61,7 +61,7 @@ Core needs a counsel exception ID.
 | `/dashboard/documents` | Documents | Core | S3 | No | Documented information register; audit trail on lifecycle. |
 | `/dashboard/rag` | Knowledge corpus | Connected | S2 | No | Governed retrieval with `RAG_READ` / `rag:ingest` gates; ingest redaction on by default (R-012). |
 | `/dashboard/audit-trail` | Audit trail | Core | S3 | No | Transactional `audit_log` list (partial coverage acknowledged — see [mutation-auditability-matrix.md](./qa/mutation-auditability-matrix.md)). |
-| `/dashboard/retention` | Retention | Connected | S2 | No | Policy surfaces; `data_retention_policy` cron classes documented in [COMPLIANCE.md](../COMPLIANCE.md). |
+| `/dashboard/retention` | Retention | Connected | S2 | No | Policy surfaces; `data_retention_policy` cron classes documented in [docs/regulatory/COMPLIANCE.md](regulatory/COMPLIANCE.md). |
 | `/dashboard/analytics` | Metrics | Connected | S2 | No | Roll-ups; TRIR-style analytics live under Incidence rates. |
 | `/dashboard/analytics/incidence-rates` | Incidence rates | Connected | S2 | No | TRIR-style analytics from IMS recordables/hours — **not** an OSHA filing (R-005). |
 | `/dashboard/training` | Training | Connected | S2 | No | LMS ingest → completion records; not a full LMS. |
@@ -71,7 +71,7 @@ Core needs a counsel exception ID.
 | `/dashboard/moc` | Management of change | Connected | S2 | No | Register with ISO 14001:2026 Clause 6.3 planning fields (transition aid; not certification). |
 | `/dashboard/import` | Import | Plumbing | S1 | Yes | Bulk import scaffolds; not a Core intake path. |
 | `/dashboard/integrations` | Integrations | Connected | S2 | No | Inbound envelopes + webhooks + integration event log. Native Workday OAuth remains Plumbing (see below). |
-| `/dashboard/privacy-requests` | Privacy | Plumbing | S1 | **Yes** | DSAR **intake + policy surfaces only** — **not** automated erasure/export (R-005, [DSAR_PROCESS.md](./DSAR_PROCESS.md)). |
+| `/dashboard/privacy-requests` | Privacy | Plumbing | S1 | **Yes** | DSAR **intake + policy surfaces only** — **not** automated erasure/export (R-005, [DSAR_PROCESS.md](regulatory/DSAR_PROCESS.md)). |
 | `/dashboard/context` | Organization context (ISO 4) | Connected | S2 | No | tRPC `context.*` ISO context-of-organization; distinct from REST Context Sync. |
 | `/dashboard/workflow-catalog` | Workflow catalog | Connected | S2 | No | Encoded workflow inventory. |
 
@@ -99,7 +99,7 @@ material and must retain honest positioning.
 1. Author the six lifecycle artifacts documented in
    [`lifecycle/promotion-packet.md`](./lifecycle/promotion-packet.md).
 2. Update the tier row above **and** the matching row in
-   [`procurement-readiness.md`](./procurement-readiness.md) §12. The
+   [`procurement-readiness.md`](evaluation/procurement-readiness.md) §12. The
    module-maturity lint fails otherwise.
 3. Plumbing → Core additionally requires a counsel exception ID
    (see promotion packet §5).

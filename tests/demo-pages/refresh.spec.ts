@@ -5,6 +5,7 @@ for (const width of [320, 1280]) {
   test(`the verifier checks for changes after review at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("./");
+    await page.locator(".desk-more summary").press("Enter");
     await page.getByRole("link", { name: "Check for changes before verification" }).press("Enter");
     const select = page.locator("#shift-update");
     const button = page.getByRole("button", { name: "Check for changes" });

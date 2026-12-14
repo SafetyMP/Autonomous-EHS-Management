@@ -183,7 +183,7 @@ export const integrationRouter = router({
       return persistTrainingCompletionEvent(ctx.db, input, ctx.user.id);
     }),
 
-  /** Tenant LMS/HRIS field-mapping hints (consult `docs/integration-connector-mapping.md`). */
+  /** Tenant LMS/HRIS field-mapping hints (consult `docs/integrations/integration-connector-mapping.md`). */
   listConnectorMappings: protectedProcedure.input(orgScope).query(async ({ ctx, input }) => {
     await assertPermission(ctx.db, ctx.user.id, input.organizationId, PERMISSIONS.INTEGRATION_READ);
 
