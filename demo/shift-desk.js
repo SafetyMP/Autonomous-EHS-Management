@@ -8,17 +8,17 @@ import { matchesShiftVersion, verificationBrief } from "./revision-review.mjs";
 const reviewed = reviewedExample();
 const updates = [
   {
-    at: "18:00", title: "Who needs a call before handoff?",
+    at: "18:00", label: "Shift handoff", title: "Who needs a call before handoff?",
     brief: "After a near miss, both crews saw a guard on a stopped conveyor. Now you need both reports with cartons moving. Avoid repeat work without missing a follow-up.",
     file: verificationBrief(action.id, reviewed.slice(0, 6)),
   },
   {
-    at: "20:40", title: "The night report is in.",
+    at: "20:40", label: "Night report", title: "The night report is in.",
     brief: "Jo sends a second report. Alex has time to review the file before shift change. Can you pass it along, or is someone still missing?",
     file: verificationBrief(action.id, reviewed.slice(0, 7)),
   },
   {
-    at: "21:42", title: "A challenge after review.",
+    at: "21:42", label: "Late message", title: "A challenge after review.",
     brief: "Alex reviewed the file at 21:30 and drafted a verification note. A message just arrived. Decide who needs to act before Alex uses that draft.",
     file: refresh(reviewed, "late").brief,
   },
@@ -28,7 +28,7 @@ const routes = {
   both: ["Ask both crews for reports", ["Day", "Night"]],
   night: ["Ask only the night crew", ["Night"]],
   review: ["Send the file to Alex for review", []],
-  log: ["Ask Val to reconcile the log", ["Supervisor"]],
+  log: ["Ask Val to check the shift log", ["Supervisor"]],
 };
 
 function compare({ file }, choice) {
@@ -46,71 +46,153 @@ function compare({ file }, choice) {
   };
 }
 
+// A bookmark selects entries from the local route catalog. Discard the entire
+// selection on an unknown choice, extra step or ambiguous duplicate parameter.
+function readPlan(params) {
+  const values = params.getAll("plan");
+  if (values.length !== 1) return [];
+  const parts = values[0].split(".");
+  if (parts.length > updates.length) return [];
+  const choices = Object.keys(routes);
+  const plan = [];
+  for (const part of parts) {
+    const choice = choices.find(key => key === part);
+    if (!choice) return [];
+    plan.push(choice);
+  }
+  return plan;
+}
+
 function locationFor(plan, showResult = false) {
   if (!plan.length) return "#/dispatch";
-  return "#/dispatch?plan=" + plan.join(".") + (showResult ? "&amp;receipt=yes" : "");
+  const query = new URLSearchParams({plan: plan.join(".")});
+  if (showResult) query.set("receipt", "yes");
+  return "#/dispatch?" + query;
 }
+
+// Only local UI code supplies tag and class names. Browser append treats strings
+// as literal text. No HTML parser handles a choice, a note or a link.
+function element(tag, className, ...contents) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.append(...contents);
+  return node;
+}
+
+function link(href, className, label, arrow = false) {
+  const anchor = element("a", className, label);
+  anchor.href = href;
+  if (arrow) {
+    const icon = element("span", "", "→");
+    icon.setAttribute("aria-hidden", "true");
+    anchor.append(icon);
+  }
+  return anchor;
+}
+
+const heading = text => element("h2", "", text);
+const paragraph = (...parts) => element("p", "", ...parts);
+const label = text => element("p", "desk-label", text);
+const bold = text => element("strong", "", text);
+const stamp = entry => entry.at.slice(8, 10) + " Nov · " + entry.at.slice(11, 16);
 
 function evidence(file) {
-  const issue = file.concerns[0];
-  const rows = ["Day", "Night"].map(shift => {
+  const log = element("section", "desk-log",
+    element("div", "desk-log-top", heading("Line 3 · Shift log"), element("span", "", action.id)));
+  log.setAttribute("aria-label", "Shift evidence");
+  for (const shift of ["Day", "Night"]) {
     const entry = [...file.current, ...file.historical].find(row => row.shift === shift && row.result === "supports");
-    return `<div class="desk-entry">
-      <div><strong>${shift} · ${entry.actor}</strong><small>${entry.reference} &nbsp; ${entry.at.slice(8, 10)} Nov · ${entry.at.slice(11, 16)}</small></div>
-      <p>“${entry.note}”</p>
-    </div>`;
-  });
-  return `<section class="desk-log" aria-label="Shift evidence">
-    <div class="desk-log-top"><h2>Latest crew reports</h2><span>${action.id}</span></div>
-    ${rows.join("")}
-    ${issue ? `<div class="desk-dispute"><strong>${issue.reference} · ${issue.actor} · ${issue.at.slice(11, 16)}</strong><p>“${issue.note}”</p></div>` :
-      `<p class="desk-target"><strong>17 Nov · 06:00 &nbsp; / &nbsp; New request</strong><br>${action.owner} needs each crew’s account of a loaded run.</p>`}
-    <details><summary>Read all ${file.sequence} entries</summary><ol>${[...reviewed, ...file.concerns].slice(0, file.sequence).map(row =>
-      `<li><b>${row.at.slice(8, 10)} Nov · ${row.at.slice(11, 16)} · ${row.actor}</b><br>${row.condition ?? row.note}</li>`).join("")}</ol></details>
-  </section>`;
+    log.append(element("div", "desk-entry",
+      element("div", "", bold(shift + " · " + entry.actor),
+        element("small", "", entry.reference + " / " + stamp(entry))),
+      paragraph("“", entry.note, "”")));
+  }
+  const issue = file.concerns[0];
+  if (issue) {
+    log.append(element("div", "desk-dispute",
+      bold(issue.reference + " · " + issue.actor + " · " + stamp(issue)),
+      paragraph("“", issue.note, "”")));
+  } else {
+    log.append(element("p", "desk-target",
+      bold("17 Nov · 06:00 / Request from " + action.owner), element("br"),
+      "Please send each crew’s report from a loaded run."));
+  }
+  const entries = element("ol");
+  const kinds = {scope: "Request", observe: "Observation", review: "Review"};
+  for (const row of [...reviewed, ...file.concerns].slice(0, file.sequence)) {
+    entries.append(element("li", "",
+      bold(stamp(row) + " · " + row.actor),
+      element("small", "", row.reference ?? kinds[row.kind]),
+      paragraph(row.condition ?? row.note)));
+  }
+  log.append(element("details", "", element("summary", "", "Read all " + file.sequence + " entries"), entries));
+  return log;
 }
 
-function response(step, plan) {
+function response(panel, step, plan) {
   const { file } = updates[step];
   const choice = plan[step];
   const { expected, repeats, gaps } = compare(updates[step], choice);
   const changed = file.lastReview && !matchesShiftVersion(file.lastReview, file.sequence);
   const why = file.concerns.length
-    ? `Val Ortiz can check B-03 against the signed log. ${changed ? "Alex saw entry " + file.lastReview + ". The file now ends at " + file.sequence + ". The app would stop the stale save and keep the draft." : ""}`
+    ? "Val Ortiz can check B-03 against the signed log. " + (changed ? "Alex saw entry " + file.lastReview + ". The file now ends at " + file.sequence + ". EHS would keep the draft open until Alex checks the new entry." : "")
     : file.missing.length
       ? "Lee’s loaded-run report counts. Jo’s earlier report only covers the idle line. Asking both repeats Lee’s work. Sending the file now leaves Alex short a report."
       : "Both accounts cover the loaded run. Alex can review the evidence without asking the crews again. Only an authorized person can verify the action.";
-  return `<p class="desk-label">Your handoff</p><h2>${routes[choice][0]}</h2>
-    <p class="desk-impact">${gaps} missed · ${repeats} unnecessary</p>
-    ${choice !== expected ? `<p><strong>Better route · ${routes[expected][0]}</strong></p>` : ""}
-    <p>${why}</p>
-    <a class="desk-next" href="${locationFor(plan)}">${step === 2 ? "Compare the three handoffs" : "Continue to " + updates[step+1].at} <span aria-hidden="true">→</span></a>
-    <a class="desk-retry" href="${locationFor(plan.slice(0, step))}">Try a different route</a>`;
+  panel.append(label("Your handoff"), heading(routes[choice][0]),
+    element("p", "desk-impact", gaps + " missed · " + repeats + " unnecessary"));
+  if (choice !== expected) panel.append(paragraph(bold("Better route · " + routes[expected][0])));
+  panel.append(paragraph(why),
+    link(locationFor(plan), "desk-next", step === 2 ? "Compare the three handoffs" : "Continue to " + updates[step+1].at, true),
+    link(locationFor(plan.slice(0, step)), "desk-retry", "Try a different route"));
 }
 
-function dispatch(step, plan, answered) {
+function dispatch(article, step, plan, answered) {
   const { at, title, brief, file } = updates[step];
-  return `<header class="desk-story" data-case-opening="ehs">
-    <div><p class="desk-label">North plant · Shift coordinator · 17 Nov</p>
-    <h1>${title}</h1><p>${brief}</p>
-    ${step === 0 && !answered ? `<div class="desk-jump"><button type="button">Choose the next call ↓</button>
-    <a href="#/dispatch?benchmark=yes">For managers · Compare workloads →</a></div>` : ""}</div>
-    <img src="assets/line-three.svg" width="350" height="170" alt=""></header>
-    <ol class="desk-timeline" aria-label="Shift timeline">${updates.map((item, i) =>
-      `<li ${i === step ? 'aria-current="step"' : ""}>${item.at}<span>${["Handoff","Report","Message"][i]}</span></li>`).join("")}</ol>
-    <div class="desk-grid">${evidence(file)}
-      <section class="desk-choice" id="dispatch-choice" aria-label="Dispatch decision">
-        ${answered ? response(step, plan) :
-          `<p class="desk-label">${at} · Decision ${step+1} of 3</p>
-          <h2>What would you do?</h2>
-          ${Object.entries(routes).map(([key, [label]]) =>
-            `<a class="desk-route" data-call="${key}" href="${locationFor([...plan, key], true)}">${label}<span aria-hidden="true">→</span></a>`
-          ).join("")}`}
-      </section>
-    </div>`;
+  const intro = element("div", "", label("North plant · Shift coordinator · 17 Nov"),
+    element("h1", "", title), paragraph(brief));
+  const image = element("img");
+  image.src = "assets/line-three.svg";
+  image.width = 350;
+  image.height = 170;
+  image.alt = "";
+  const story = element("header", "desk-story", intro, image);
+  story.dataset.caseOpening = "ehs";
+
+  const timeline = element("ol", "desk-timeline");
+  timeline.setAttribute("aria-label", "Shift timeline");
+  updates.forEach((item, index) => {
+    const marker = element("li", "", item.at, element("span", "", item.label));
+    if (index === step) marker.setAttribute("aria-current", "step");
+    timeline.append(marker);
+  });
+
+  const panel = element("section", "desk-choice");
+  panel.id = "dispatch-choice";
+  panel.setAttribute("aria-label", "Dispatch decision");
+  if (answered) response(panel, step, plan);
+  else {
+    panel.append(label(at + " · Decision " + (step + 1) + " of 3"), heading("What would you do?"));
+    for (const [key, [name]] of Object.entries(routes)) {
+      const call = link(locationFor([...plan, key], true), "desk-route", name, true);
+      call.dataset.call = key;
+      panel.append(call);
+    }
+    if (step === 0) {
+      const jump = element("button", "", "Choose the next call ↓");
+      jump.type = "button";
+      jump.addEventListener("click", () => {
+        panel.querySelector(".desk-route").focus();
+        panel.scrollIntoView({block:"start"});
+      });
+      intro.append(element("div", "desk-jump", jump,
+        link("#/dispatch?benchmark=yes", "", "For managers · Is a pilot worth it? →")));
+    }
+  }
+  article.append(story, timeline, element("div", "desk-grid", evidence(file), panel));
 }
 
-function debrief(plan = null) {
+function debrief(article, plan = null) {
   const checklist = updates.map(({ file }) => {
     const reports = [...file.current, ...file.historical].filter(row => row.result === "supports");
     return new Set(reports.map(row => row.shift)).size === 2 ? "review" : "both";
@@ -118,55 +200,69 @@ function debrief(plan = null) {
   const targeted = updates.map(step => compare(step, "review").expected);
   const approaches = [["Two names on file", checklist], ["Ask both crews every time", ["both", "both", "both"]], ["Follow the EHS evidence", targeted]];
   if (plan) approaches.unshift(["Your choices", plan]);
-  return `<header class="desk-story"><div>
-      <p class="desk-label">North plant · End of shift · ${action.id}</p>
-      <h1>Can we cut repeat work without missing a report?</h1>
-      <p>One repair. Three handoffs. A checklist counts both shifts, even when the conveyor was idle or a report is in dispute. EHS separates old reports from current ones and tracks unresolved questions.</p>
-    </div></header>
-    <div class="desk-grid">
-      <section class="desk-log">
-        <h2>Follow-ups across three decisions</h2>
-        <table id="desk-score"><thead><tr><th>Routing method</th><th>Missed</th><th>Extra</th></tr></thead>
-        <tbody>${approaches.map(([name, choices]) => {
-          const results = updates.map((item, i) => compare(item, choices[i]));
-          return `<tr><th scope="row">${name}</th><td>${results.reduce((n, r) => n + r.gaps, 0)}</td><td>${results.reduce((n, r) => n + r.repeats, 0)}</td></tr>`;
-        }).join("")}</tbody></table>
-        <p>A two-name checklist forwards any file with both crews represented. It misses the change of conditions and the disputed log. A well-kept tracker with revision and concern fields could catch both.</p>
-        <p>Each unnecessary request counts once. A missing report or unresolved concern without a follow-up counts as one miss. For a pilot, replay the same files with both systems and measure staff time. These examples cannot predict savings or safety outcomes.</p>
-      </section>
-      <section class="desk-choice"><p class="desk-label">The EHS evidence</p><h2>Who needs to act?</h2>
-      ${updates.map((item,i) => `<p><strong>${item.at} · ${routes[targeted[i]][0]}</strong><br>${plan ? "You chose “" + routes[plan[i]][0] + "”." : ["Only the day crew has reported on a loaded run.", "Both crews now have reports for the same condition.", "A new note disputes which line was observed."][i]}</p>`).join("")}
-      <a class="desk-next" href="#/case?section=pilot">Test your pilot costs <span aria-hidden="true">→</span></a>
-      <a class="desk-retry" href="#/dispatch">${plan ? "Replay from 18:00" : "Try the shift yourself"}</a></section>
-    </div>`;
+  const intro = element("div", "", label("North plant · End of shift · " + action.id),
+    element("h1", "", "Should we pilot EHS for shift handoffs?"),
+    paragraph("In this exercise a checklist missed two follow-ups. Asking both crews every time added five unnecessary requests. EHS shows which crew still owes a report and flags a disputed entry for the supervisor."));
+  const rows = element("tbody");
+  for (const [name, choices] of approaches) {
+    const results = updates.map((item, i) => compare(item, choices[i]));
+    const method = element("th", "", name);
+    method.scope = "row";
+    rows.append(element("tr", "", method,
+      element("td", "", results.reduce((n, r) => n + r.gaps, 0)),
+      element("td", "", results.reduce((n, r) => n + r.repeats, 0))));
+  }
+  const table = element("table", "", element("thead", "", element("tr", "",
+    ...["Approach", "Missed", "Extra"].map(name => element("th", "", name)))), rows);
+  table.id = "desk-score";
+  const log = element("section", "desk-log", heading("Follow-ups across three decisions"), table,
+    paragraph("The checklist looks for both names. It misses the change in conditions and the disputed log. A tracker that already records both might be enough."),
+    paragraph("Count each unassigned follow-up as one miss and each unnecessary request as one extra. Before investing, time the same cases in both systems. These examples cannot predict savings or safety outcomes."));
+  const panel = element("section", "desk-choice", label("The EHS evidence"), heading("Who needs to act?"));
+  const reasons = [
+    "Only the day crew has reported on a loaded run.",
+    "Both crews now have reports for the same condition.",
+    "A new note disputes which line was observed.",
+  ];
+  updates.forEach((item,i) => panel.append(paragraph(bold(item.at + " · " + routes[targeted[i]][0]),
+    element("br"), plan ? "You chose “" + routes[plan[i]][0] + "”." : reasons[i])));
+  panel.append(link("#/case?section=pilot", "desk-next", "Test your pilot costs", true),
+    link("#/dispatch", "desk-retry", plan ? "Replay from 18:00" : "Try the shift yourself"));
+  article.append(element("header", "desk-story", intro), element("div", "desk-grid", log, panel));
+}
+
+function exercises() {
+  const nav = element("nav");
+  nav.setAttribute("aria-label", "Detailed exercises");
+  for (const [section, name] of [
+    ["revision", "Compare review conditions"],
+    ["refresh", "Check for changes before verification"],
+    ["packet", "Start the shift handoff"],
+    ["round", "Walk the dock"],
+    ["pilot", "Compare the pilot costs"],
+  ]) {
+    const anchor = link("#/case?section=" + section, "", name);
+    if (section === "packet") anchor.dataset.startPacket = "";
+    else anchor.dataset.section = section;
+    nav.append(anchor);
+  }
+  return element("details", "desk-more", element("summary", "", "Explore the full case and technical evidence"), nav);
 }
 
 export function renderDesk(main, params) {
-  const raw = params.get("plan")?.split(".") ?? [];
-  const plan = raw.length <= updates.length && raw.every(key => Object.hasOwn(routes, key)) ? raw : [];
+  const plan = readPlan(params);
   const answered = plan.length > 0 && params.get("receipt") === "yes";
   const step = plan.length - Number(answered);
-  main.innerHTML = `<article class="desk">
-    ${params.get("benchmark") === "yes" ? debrief() : step === updates.length ? debrief(plan) : dispatch(step, plan, answered)}
-    <p class="desk-caption">Synthetic exercise · Each decision uses the same incoming records for everyone. No requests are sent. No action is verified.</p>
-    <details class="desk-more"><summary>Explore the full case and technical evidence</summary>
-      <nav aria-label="Detailed exercises">
-        <a data-section="revision" href="#/case?section=revision">Compare review conditions</a>
-        <a data-section="refresh" href="#/case?section=refresh">Check for changes before verification</a>
-        <a data-start-packet href="#/case?section=packet&amp;packet=evening">Start the shift handoff</a>
-        <a data-section="round" href="#/case?section=round">Walk the dock</a>
-        <a data-section="pilot" href="#/case?section=pilot">Compare the pilot costs</a>
-      </nav>
-    </details>
-  </article>`;
-  main.querySelector(".desk-jump button")?.addEventListener("click", () => {
-    main.querySelector(".desk-route").focus();
-    main.querySelector(".desk-choice").scrollIntoView({block:"start"});
-  });
-  if (answered && params.get("benchmark") !== "yes") {
-    const panel = main.querySelector("#dispatch-choice");
+  const article = element("article", "desk");
+  if (params.get("benchmark") === "yes") debrief(article);
+  else if (step === updates.length) debrief(article, plan);
+  else dispatch(article, step, plan, answered);
+  article.append(element("p", "desk-caption", "Synthetic exercise · Everyone receives the same shift reports. No requests are sent. No action is verified."), exercises());
+  main.replaceChildren(article);
+  const panel = article.querySelector("#dispatch-choice");
+  if (answered && panel) {
     panel.tabIndex = -1;
-    panel.focus({ preventScroll: true });
-    if (panel.getBoundingClientRect().bottom > innerHeight) panel.scrollIntoView({ block: "start" });
+    panel.focus({preventScroll:true});
+    if (panel.getBoundingClientRect().bottom > innerHeight) panel.scrollIntoView({block:"start"});
   }
 }

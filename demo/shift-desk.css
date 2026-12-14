@@ -27,7 +27,7 @@
   font-weight:800;
   line-height:1.03;
   max-width:28ch;
-  letter-spacing:-.055em;
+  letter-spacing:-.04em;
   text-wrap:balance;
   margin-block:.55rem .8rem;
 }
@@ -125,7 +125,9 @@
 .desk-log details, .desk-log>p { margin-top:1rem; }
 .desk summary { text-decoration:underline; text-underline-offset:.2rem; font-weight:600; }
 .desk-log ol { padding-left:1.5rem; }
-.desk-log li { padding-top:.8rem; }
+.desk-log li { padding:.8rem 0; border-bottom:1px solid var(--rule); }
+.desk-log li small { display:inline-block; font: .8rem ui-monospace, Menlo, monospace; padding:.15rem .45rem; margin-left:.5rem; background:var(--sheet); }
+.desk-log li p { margin-top:.3rem; }
 .desk-choice {
   background:var(--graphite);
   color:white;
@@ -193,7 +195,7 @@
   .desk .desk-label { font-size:.75rem; letter-spacing:.03em; }
   .desk-grid { grid-template-columns:1fr; }
   .desk-timeline li { padding:.6rem .25rem; flex-wrap:wrap; gap:.1rem .35rem; font-size:.86rem; }
-  .desk-timeline span { width:100%; }
+  .desk-timeline span { width:100%; font-size:.82rem; }
   .desk-entry { gap:.25rem; padding:.65rem 0; }
   .desk-entry small { display:inline-block; margin-left:.35rem; font-size:.8rem; }
   .desk-entry p { font-size:1rem; }
