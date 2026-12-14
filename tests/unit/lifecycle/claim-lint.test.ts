@@ -95,9 +95,9 @@ describe("claim-lint banned phrase detection", () => {
     const mod = await loadModule();
     expect([...mod.DEFAULT_TARGETS]).toEqual([
       "README.md",
-      "docs/procurement-readiness.md",
-      "docs/regulatory-posture-boundary.md",
-      "COMPLIANCE.md",
+      "docs/evaluation/procurement-readiness.md",
+      "docs/regulatory/regulatory-posture-boundary.md",
+      "docs/regulatory/COMPLIANCE.md",
     ]);
   });
 

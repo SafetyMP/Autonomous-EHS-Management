@@ -1,5 +1,5 @@
 # Dual-gated promotion: Vercel (CLI, prebuilt) + AWS EKS rollout to GHCR image.
-# Configure GitHub Environment **production** with required reviewers (see REPO_SETUP.md).
+# Configure GitHub Environment **production** with required reviewers (see docs/engineering/REPO_SETUP.md).
 #
 # Zero-trust posture:
 # - EKS: IAM role via GitHub OIDC (AWS_DEPLOY_ROLE_ARN) — no kubeconfig secret.

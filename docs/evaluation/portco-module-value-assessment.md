@@ -10,9 +10,9 @@ Module-by-module evaluation of whether Autonomous EHS implementations deliver en
 | Ranked maturation + partnership contracts | [roadmap/ranked-portfolio.md](../roadmap/ranked-portfolio.md) ([ADR-S-002](../adr/ADR-S-002-ranked-portfolio-barriers.md)) |
 | UAT sign-off + audit trail gaps | [qa/portco-uat-signoff-record.md](../qa/portco-uat-signoff-record.md) |
 | iPaaS / SI budget worksheet | [procurement-portco-integration-budget.md](procurement-portco-integration-budget.md) |
-| Program vs agency boundary (counsel) | [regulatory-posture-boundary.md](../regulatory-posture-boundary.md) |
+| Program vs agency boundary (counsel) | [regulatory-posture-boundary.md](../regulatory/regulatory-posture-boundary.md) |
 
-**Related:** [module-maturity.md](../module-maturity.md), [procurement-readiness.md](../procurement-readiness.md), [workflow-depth.md](../workflow-depth.md), [architecture-map.md](../architecture-map.md), [barrier-resolution-playbook.md](../barrier-resolution-playbook.md) (D-001..D-012).
+**Related:** [module-maturity.md](../module-maturity.md), [procurement-readiness.md](procurement-readiness.md), [workflow-depth.md](../workflows/workflow-depth.md), [architecture-map.md](../engineering/architecture-map.md), [barrier-resolution-playbook.md](barrier-resolution-playbook.md) (D-001..D-012).
 
 ---
 
@@ -56,7 +56,7 @@ Pure transition tables, approval integration, `writeAuditLog`, smoke coverage. S
 
 ### Tier 2 — Solid operational
 
-Inspections, PTW, env regulatory permits, risk/JSAs, command center, environment registers, training, documents, audit trail/retention. Good value; gaps vs incumbents documented in [procurement-readiness.md](../procurement-readiness.md) §12.
+Inspections, PTW, env regulatory permits, risk/JSAs, command center, environment registers, training, documents, audit trail/retention. Good value; gaps vs incumbents documented in [procurement-readiness.md](procurement-readiness.md) §12.
 
 ### Tier 3 — Breadth registers
 
@@ -64,7 +64,7 @@ Internal audits, mgmt review, emergency, MOC, ISO context, consultation, program
 
 ### Tier 4 — Explicit gaps
 
-OSHA agency e-filing, full DSAR automation, native Workday OAuth, occupational health, first-class notifications, code-defined workflow configurability. See [regulatory-posture-boundary.md](../regulatory-posture-boundary.md) and [portco-deferred-connectors.md](../roadmap/portco-deferred-connectors.md).
+OSHA agency e-filing, full DSAR automation, native Workday OAuth, occupational health, first-class notifications, code-defined workflow configurability. See [regulatory-posture-boundary.md](../regulatory/regulatory-posture-boundary.md) and [portco-deferred-connectors.md](../roadmap/portco-deferred-connectors.md).
 
 ---
 

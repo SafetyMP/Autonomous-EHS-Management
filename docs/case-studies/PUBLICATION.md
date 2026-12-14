@@ -8,7 +8,7 @@ All files under `docs/case-studies/portco-*.md` are **synthetic / illustrative**
 2. **Evidence pack** — redacted screenshots and exports in `docs/case-studies/assets/<pilot-slug>/` (see [assets/README.md](./assets/README.md)).
 3. **Replace placeholders** — update the case study markdown: baseline/after tables, live date, modules list, and remove the synthetic disclaimer block.
 4. **Legal review** — confirm no PII, trade secrets, or unapproved competitive claims.
-5. **Procurement alignment** — ensure claims match [procurement-integrations-appendix.md](../procurement-integrations-appendix.md) and [module-maturity.md](../module-maturity.md).
+5. **Procurement alignment** — ensure claims match [procurement-integrations-appendix.md](../evaluation/procurement-integrations-appendix.md) and [module-maturity.md](../module-maturity.md).
 
 ## Asset naming convention
 

@@ -234,7 +234,7 @@ describe("checkDiffCoupling", () => {
     const mod = await loadModule();
     const errs = mod.checkDiffCoupling([
       "docs/module-maturity.md",
-      "docs/procurement-readiness.md",
+      "docs/evaluation/procurement-readiness.md",
     ]);
     expect(errs).toEqual([]);
   });

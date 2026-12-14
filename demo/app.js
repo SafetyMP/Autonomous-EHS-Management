@@ -1,3 +1,4 @@
+import { renderDesk } from "./shift-desk.js";
 import {
   assumptions,
   packetNames,
@@ -50,6 +51,7 @@ function readLocation() {
   }
   return {
     section,
+    desk: (route === "" && !params.size) || route === "/dispatch" ? params : null,
     revision: readRevision(params),
     refresh: readRefresh(params),
     round: normalizeRound(params),
@@ -115,7 +117,7 @@ function updateLinks() {
   for (const a of document.querySelectorAll("[data-round-trace]"))
     a.href = link("technical", selection, "round");
   for (const a of document.querySelectorAll("header nav a")) {
-    if ((selection.view === "technical") === a.hasAttribute("data-trace-link"))
+    if (selection.desk ? a.hasAttribute("data-desk") : !a.hasAttribute("data-desk") && (selection.view === "technical") === a.hasAttribute("data-trace-link"))
       a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
@@ -139,7 +141,9 @@ function technical() {
 }
 function show() {
   selection = readLocation();
-  if (selection.section === "refresh") {
+  document.body.classList.toggle("desk-view", Boolean(selection.desk));
+  if (selection.desk) renderDesk(main, selection.desk);
+  else if (selection.section === "refresh") {
     renderRefresh(main, selection, save);
   } else if (selection.section === "revision") {
     if (selection.view === "technical")
@@ -179,6 +183,8 @@ document.querySelector(".skip-link").addEventListener("click", (event) => {
 show();
 addEventListener("hashchange", () => {
   show();
-  main.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  if (document.activeElement !== main.querySelector('#dispatch-choice')) {
+    main.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
 });

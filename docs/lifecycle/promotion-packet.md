@@ -4,7 +4,7 @@ Fail-closed checklist for advancing a dashboard module through the lifecycle
 stages defined in R-004 of the corporate master spec. Governing decision:
 [ADR-S-001](../adr/ADR-S-001-honesty-promotion.md). Not legal advice —
 regulatory-claim expansion still requires counsel (`compliance` skill and
-[`docs/regulatory-posture-boundary.md`](../regulatory-posture-boundary.md)).
+[`docs/regulatory/regulatory-posture-boundary.md`](../regulatory/regulatory-posture-boundary.md)).
 
 ## 1. Stages (canonical)
 
@@ -29,7 +29,7 @@ artifact is a **hard block** (fail-closed):
 | 3 | **`audit_log` matrix row** | Engineering + Compliance | `docs/qa/mutation-auditability-matrix.md` row listing router file + `writeAuditLog` call (or documented one-hop callee). Grep-check via `npm run audit:matrix-greps`. |
 | 4 | **UAT sign-off record** | Product + Customer / QA | Pass / N/A entry in [`qa/portco-uat-signoff-record.md`](../qa/portco-uat-signoff-record.md) or [`qa/staging-uat-desk-to-field.md`](../qa/staging-uat-desk-to-field.md). |
 | 5 | **CI smoke ID** | Quality | Named Playwright `@smoke` test (spec path + `test()` title) verified locally via `./scripts/integration-e2e.sh`. |
-| 6 | **Updated `module-maturity.md` row** | Product | The single-row edit that reclassifies the module tier + stage + banner. **Coupled** with a matching update to [`procurement-readiness.md`](../procurement-readiness.md) §12 in the same commit — enforced by `scripts/module-maturity-check.mjs`. |
+| 6 | **Updated `module-maturity.md` row** | Product | The single-row edit that reclassifies the module tier + stage + banner. **Coupled** with a matching update to [`procurement-readiness.md`](../evaluation/procurement-readiness.md) §12 in the same commit — enforced by `scripts/module-maturity-check.mjs`. |
 
 If any of the six artifacts is missing at PR-review time, the PR must not
 merge and the requester must either supply the missing artifact or withdraw
@@ -61,9 +61,9 @@ Plumbing → Core is **banned by default** (R-005). To elevate:
    reviewer. Format: `CX-YYYY-<sequence>`. The counsel review must reference
    the specific R-005 phrase(s) being relaxed and the customer contract /
    DPA amendment that covers them.
-3. Update [`docs/regulatory-posture-boundary.md`](../regulatory-posture-boundary.md)
+3. Update [`docs/regulatory/regulatory-posture-boundary.md`](../regulatory/regulatory-posture-boundary.md)
    with the amended posture row.
-4. Update [`procurement-readiness.md`](../procurement-readiness.md) §12 to
+4. Update [`procurement-readiness.md`](../evaluation/procurement-readiness.md) §12 to
    reflect that the residual gap is resolved (or remains partially open with
    the counsel exception scoping the safe claim surface).
 
@@ -74,14 +74,14 @@ Gated tier with an S4 lifecycle stage.
 ## 6. Filing / claim guardrails
 
 Regardless of stage, the following R-005 phrases remain banned in
-`README.md`, `docs/procurement-readiness.md`,
-`docs/regulatory-posture-boundary.md`, and `COMPLIANCE.md` — enforced by
+`README.md`, `docs/evaluation/procurement-readiness.md`,
+`docs/regulatory/regulatory-posture-boundary.md`, and `docs/regulatory/COMPLIANCE.md` — enforced by
 [`scripts/claim-lint.mjs`](../../scripts/claim-lint.mjs). Banned phrases can
 appear in prohibited-column / negation-context tables when wrapped in a
 `<!-- claim-lint:ignore-start -->` fence.
 
 The list is authoritative in
-[`docs/regulatory-posture-boundary.md`](../regulatory-posture-boundary.md)
+[`docs/regulatory/regulatory-posture-boundary.md`](../regulatory/regulatory-posture-boundary.md)
 "Acceptable vs prohibited contract phrases" and mirrored in the script
 header. Adding new phrases means editing the doc, the script, and the unit
 tests together.

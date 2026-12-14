@@ -24,7 +24,7 @@ Read [AGENTS.md](../AGENTS.md) first (community contract, Always / Ask first / N
 
 Shared corporate navigation is defined in `src/lib/dashboard-nav-links.ts`. Authentication, protected procedures, organization scoping, RBAC, and workflow transitions are enforced in the server and `src/lib/`; navigation visibility does not grant authority. Preserve the incident-to-corrective-action journey and existing permissions.
 
-The [factory overlay](../docs/factory-overlay.md) and dated QA/ADR records retain historical contracts and evidence. They are not current deployment proof or instructions to reactivate archived harness tooling.
+The [factory overlay](../docs/history/factory-overlay.md) and dated QA/ADR records retain historical contracts and evidence. They are not current deployment proof or instructions to reactivate archived harness tooling.
 
 ## Coding standards
 

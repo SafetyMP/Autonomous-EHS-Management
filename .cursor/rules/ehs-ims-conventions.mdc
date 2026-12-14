@@ -20,7 +20,7 @@ alwaysApply: true
 - Routers live under `src/server/trpc/routers/`. Register in `src/server/trpc/root.ts`.
 - Prefer **clear procedure names**: `list`, `get`, `create`, `update`, `updateStatus` — match existing routers (e.g. `incident`, `capa`, `document`).
 - Mutations that change regulated data should **write `audit_log`** via `writeAuditLog` where the codebase already does for other entities.
-- **Compliance- or retention-affecting work** (incident lifecycle, `data_retention_policy`, RAG PII, `COMPLIANCE.md`, `compliance.*` routers): follow [`.cursor/skills/corporate-compliance-data-governance/SKILL.md`](../skills/corporate-compliance-data-governance/SKILL.md) and the requestable rule **compliance-data-governance**.
+- **Compliance- or retention-affecting work** (incident lifecycle, `data_retention_policy`, RAG PII, `docs/regulatory/COMPLIANCE.md`, `compliance.*` routers): follow [`.cursor/skills/corporate-compliance-data-governance/SKILL.md`](../skills/corporate-compliance-data-governance/SKILL.md) and the requestable rule **compliance-data-governance**.
 
 ## Drizzle
 

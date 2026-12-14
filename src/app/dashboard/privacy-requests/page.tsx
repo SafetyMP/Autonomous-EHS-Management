@@ -15,7 +15,7 @@ import { trpc } from "@/trpc/react";
 
 /**
  * DSAR / privacy **intake** only — not legal advice, not an automated subject export.
- * See docs/DSAR_PROCESS.md and discuss workflow with counsel / DPO.
+ * See docs/regulatory/DSAR_PROCESS.md and discuss workflow with counsel / DPO.
  */
 export default function PrivacyRequestsPage() {
   const { organizationId } = useOrg();
@@ -51,7 +51,7 @@ export default function PrivacyRequestsPage() {
           <h1 className="text-xl font-semibold">Privacy / data subject requests</h1>
           <p className={dfMuted}>
             Record intakes for your privacy register. This does not replace legal review, identity
-            verification, or secure delivery. See <code className="rounded bg-zinc-100 px-1">docs/DSAR_PROCESS.md</code>.
+            verification, or secure delivery. See <code className="rounded bg-zinc-100 px-1">docs/regulatory/DSAR_PROCESS.md</code>.
           </p>
         </div>
         <OrgSwitcher />
@@ -59,7 +59,7 @@ export default function PrivacyRequestsPage() {
 
       <ModuleMaturityBanner tier="intake">
         <strong>Intake-only module.</strong> DSAR export and erasure automation are not production-ready.
-        Counsel must define identity verification and delivery. See docs/DSAR_PROCESS.md and
+        Counsel must define identity verification and delivery. See docs/regulatory/DSAR_PROCESS.md and
         docs/module-maturity.md.
       </ModuleMaturityBanner>
 

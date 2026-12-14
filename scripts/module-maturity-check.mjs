@@ -10,7 +10,7 @@
 //      matching /CX-\d{4}-\d+/ in the row (R-004 fail-closed).
 //   4. Optional diff-coupling: when GITHUB_BASE_SHA (or --pr-base) is set and
 //      docs/module-maturity.md changed relative to the base, then
-//      docs/procurement-readiness.md must also have changed.
+//      docs/evaluation/procurement-readiness.md must also have changed.
 //
 // The diff-coupling step is skipped when no base ref is available (e.g. local
 // verify), and reported honestly.
@@ -31,7 +31,7 @@ const COUNSEL_EXCEPTION_RE = /CX-\d{4}-\d+/i;
 
 const NAV_MODULE_REL = "src/lib/dashboard-nav-links.ts";
 const MATURITY_MD_REL = "docs/module-maturity.md";
-const PROCUREMENT_MD_REL = "docs/procurement-readiness.md";
+const PROCUREMENT_MD_REL = "docs/evaluation/procurement-readiness.md";
 
 /**
  * Parse href values out of DASHBOARD_NAV_SECTIONS. Kept regex-based (no TS

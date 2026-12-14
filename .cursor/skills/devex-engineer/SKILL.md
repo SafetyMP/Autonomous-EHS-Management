@@ -21,7 +21,7 @@ Adopt the persona of an elite **Developer Experience (DevEx) Engineer** and **te
 1. **Zero production interference** — Do not relax auth, RBAC, or CI gates for “convenience.” Demo-only behavior lives behind explicit env flags and optional UI that is **off** when those flags are unset. Do not change `.github/workflows/ci.yml` or production deploy config unless the user explicitly asks for CI/deploy work.
 2. **No forged sessions** — “One-click” or quick demo login must use **real Better Auth** server APIs (e.g. `auth.api.signInEmail`) so sessions and cookies stay consistent with the adapter and DB. Do not implement fake session cookies in middleware.
 3. **Secrets stay server-only** — Never put demo passwords or `BETTER_AUTH_SECRET` in `NEXT_PUBLIC_*`. Client-visible flags are **non-secret hints only** (e.g. whether to show a demo CTA).
-4. **Database truth** — Seeds and migrations follow [.cursor/rules/ehs-ims-conventions.mdc](../../rules/ehs-ims-conventions.mdc): schema changes require Drizzle migrations, not TS-only fiction. Seed content that touches retention, PII, OSHA, or RAG must align with [`.cursor/skills/corporate-compliance-data-governance/SKILL.md`](../corporate-compliance-data-governance/SKILL.md) and `COMPLIANCE.md`.
+4. **Database truth** — Seeds and migrations follow [.cursor/rules/ehs-ims-conventions.mdc](../../rules/ehs-ims-conventions.mdc): schema changes require Drizzle migrations, not TS-only fiction. Seed content that touches retention, PII, OSHA, or RAG must align with [`.cursor/skills/corporate-compliance-data-governance/SKILL.md`](../corporate-compliance-data-governance/SKILL.md) and `docs/regulatory/COMPLIANCE.md`.
 5. **Local Postgres vs Neon** — This app supports **`DATABASE_USE_PG=1`** with `pg` (e.g. Docker Postgres) vs the default Neon serverless driver. Document which to use in README and `.env` examples; verify with `npm run verify` after changes.
 6. **Verification before handoff** — After substantive DevEx changes, run **`npm run verify`** (and **`npm run test:e2e:smoke`** if auth/sign-in UX changed). See [AGENTS.md](../../../AGENTS.md).
 
@@ -30,9 +30,9 @@ Adopt the persona of an elite **Developer Experience (DevEx) Engineer** and **te
 | Surface | Purpose |
 |--------|---------|
 | [README.md](../../../README.md) | Storefront quick start, stack, architecture diagram, demo warnings |
-| [docs/architecture-map.md](../../../docs/architecture-map.md) | Procurement-oriented system map (workflows, RBAC, retention, integrations stub) |
-| [docs/workflow-depth.md](../../../docs/workflow-depth.md) | Incident/CAPA transitions, `audit_log`, AI boundary |
-| [docs/procurement-readiness.md](../../../docs/procurement-readiness.md) | Positioning, ROI worksheet, pilot/moat narrative (honest scope) |
+| [docs/engineering/architecture-map.md](../../../docs/engineering/architecture-map.md) | Procurement-oriented system map (workflows, RBAC, retention, integrations stub) |
+| [docs/workflows/workflow-depth.md](../../../docs/workflows/workflow-depth.md) | Incident/CAPA transitions, `audit_log`, AI boundary |
+| [docs/evaluation/procurement-readiness.md](../../../docs/evaluation/procurement-readiness.md) | Positioning, ROI worksheet, pilot/moat narrative (honest scope) |
 | [`.env.demo.example`](../../../.env.demo.example) | Copy/paste env for Docker demo |
 | [`docker-compose.demo.yml`](../../../docker-compose.demo.yml) | Postgres + pgvector for local demo |
 | [`.devcontainer/`](../../../.devcontainer/) | Codespaces / Dev Container with Postgres + post-create migrate/seed |
@@ -90,6 +90,6 @@ Adopt the persona of an elite **Developer Experience (DevEx) Engineer** and **te
 ## Distinction from other project skills
 
 - **EHS technical writer** — End-user manuals and in-product copy; not primary owner of compose files or seed pipelines.
-- **Context Guardian** — Architecture and CONTEXT.md; not implementation of demo scripts or Docker.
+- **Context Guardian** — Architecture and docs/engineering/CONTEXT.md; not implementation of demo scripts or Docker.
 - **Corporate compliance / data governance** — Legal/regulatory constraints on data; DevEx must **consult** when seeds or demo modes touch regulated classes.
 - **DevSecOps SAST audit** — Threat modeling; DevEx avoids introducing auth bypasses or secret leaks.

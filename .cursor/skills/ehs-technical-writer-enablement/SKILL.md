@@ -75,6 +75,6 @@ Maintain or align with **[docs/user-manual-ehs-console.md](../../../docs/user-ma
 
 ## Distinction from other project skills
 
-- **Context Guardian** (`context-guardian`): architecture, CONTEXT.md governance, **no** end-user procedural writing as primary deliverable.
+- **Context Guardian** (`context-guardian`): architecture, docs/engineering/CONTEXT.md governance, **no** end-user procedural writing as primary deliverable.
 - **EHS Program Director UAT**: business acceptance critique of workflows—not draft of customer manuals unless combined with this skill.
 - **Staff engineer review**: implementation quality—not user-facing procedural docs.

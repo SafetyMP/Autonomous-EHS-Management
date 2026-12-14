@@ -2,7 +2,7 @@
 
 **Status:** Phase 1 identity **shipped**. Phase 2 iPaaS playbooks + fixtures **shipped** (`docs/runbooks/`, `tests/fixtures/integration/`). Phase 3 reconciliation, LMS→`training_record`, HRIS contractor sync **shipped**; native Workday OAuth remains optional roadmap.  
 **Addresses:** CTO feedback on Workday/HRIS integrations for private-equity portfolio company (PortCo) adoption.  
-**Related:** [procurement-integrations-appendix.md](../procurement-integrations-appendix.md), [integration-connector-mapping.md](../integration-connector-mapping.md), [OIDC_JIT_PROVISIONING.md](../OIDC_JIT_PROVISIONING.md), [JOB_QUEUE.md](../JOB_QUEUE.md).
+**Related:** [procurement-integrations-appendix.md](../evaluation/procurement-integrations-appendix.md), [integration-connector-mapping.md](../integrations/integration-connector-mapping.md), [OIDC_JIT_PROVISIONING.md](../runbooks/OIDC_JIT_PROVISIONING.md), [JOB_QUEUE.md](../runbooks/JOB_QUEUE.md).
 
 ---
 
@@ -10,7 +10,7 @@
 
 Autonomous EHS ships **PortCo integration plumbing** today: inbound webhook with v2 HRIS envelopes, SCIM Users/Groups (MVP), multi-org OIDC JIT claim rules, LMS→`training_record`, roster reconciliation, HRIS contractor sync, and the `/dashboard/integrations` operator UI.
 
-It does **not** ship productized Workday, ADP, or BambooHR OAuth connectors — vendor transforms remain in customer iPaaS or SI middleware per [procurement-integrations-appendix.md](../procurement-integrations-appendix.md).
+It does **not** ship productized Workday, ADP, or BambooHR OAuth connectors — vendor transforms remain in customer iPaaS or SI middleware per [procurement-integrations-appendix.md](../evaluation/procurement-integrations-appendix.md).
 
 **Phases 1–3 are shipped.** This playbook documents architecture, runbooks, and pilot operations:
 
@@ -29,7 +29,7 @@ It does **not** ship productized Workday, ADP, or BambooHR OAuth connectors — 
 | HRIS apply | [`src/server/services/hrisMembershipSyncIngest.ts`](../../src/server/services/hrisMembershipSyncIngest.ts) | Provisions joiners (user + membership); updates site/profile; `terminated` → `deprovisioned` + session revoke |
 | SCIM 2.0 | [`src/app/api/scim/v2/`](../../src/app/api/scim/v2/) | Users CRUD; Groups GET/PATCH (members); group→role mapping in admin UI |
 | OIDC JIT | [`src/server/services/oidcJitProvisioning.ts`](../../src/server/services/oidcJitProvisioning.ts) | DB claim rules per org + role; env fallback; fail-closed when no rule matches |
-| Async processing | [`docs/JOB_QUEUE.md`](../JOB_QUEUE.md) | HRIS membership: `202` + pg-boss when `PG_BOSS_ENABLED=true`; other kinds inline |
+| Async processing | [`docs/runbooks/JOB_QUEUE.md`](../runbooks/JOB_QUEUE.md) | HRIS membership: `202` + pg-boss when `PG_BOSS_ENABLED=true`; other kinds inline |
 | Roster reconcile | [`src/server/services/rosterReconciliation.ts`](../../src/server/services/rosterReconciliation.ts) | Snapshot ingest + drift detection; optional nightly cron (`/api/cron/integration-roster-reconcile`) |
 | Operator UI | [`/dashboard/integrations`](../../src/app/dashboard/integrations/page.tsx) | Events, connector presets, SCIM/OIDC panel, roster drift, webhooks, export |
 
@@ -121,7 +121,7 @@ Extend [`oidcJitProvisioning.ts`](../../src/server/services/oidcJitProvisioning.
 - `oidc_jit_claim_mapping` JSON or DB table: `{ "claim": "groups", "rules": [{ "match": "EHS-Plant-A", "organizationId": "...", "roleSlug": "supervisor" }] }`
 - Fallback: deny JIT if no rule matches (fail closed for enterprise)
 
-**Operational checklist:** Extend [OIDC_JIT_PROVISIONING.md](../OIDC_JIT_PROVISIONING.md) with multi-org section when implemented.
+**Operational checklist:** Extend [OIDC_JIT_PROVISIONING.md](../runbooks/OIDC_JIT_PROVISIONING.md) with multi-org section when implemented.
 
 ### 4.3 Extended `hris_membership_sync` envelope (design)
 
@@ -248,14 +248,14 @@ Mid-market PortCos often use BambooHR + Okta; SCIM from Okta handles **user crea
 
 ### 6.3 Contractor lifecycle
 
-`hris_contractor_sync` inbound upserts [`external_party`](../../src/server/trpc/routers/externalParty.ts) by `externalWorkerId` per [procurement-readiness.md](../procurement-readiness.md) §9 wedge.
+`hris_contractor_sync` inbound upserts [`external_party`](../../src/server/trpc/routers/externalParty.ts) by `externalWorkerId` per [procurement-readiness.md](../evaluation/procurement-readiness.md) §9 wedge.
 
 ---
 
 ## 7. Security & compliance
 
 - **Secrets:** `INTEGRATION_INBOUND_SECRET` and future SCIM tokens — rotate per org; never log bearer tokens.
-- **PII:** HRIS payloads contain work email — align retention with [COMPLIANCE.md](../../COMPLIANCE.md); redact in warehouse exports where applicable.
+- **PII:** HRIS payloads contain work email — align retention with [docs/regulatory/COMPLIANCE.md](../regulatory/COMPLIANCE.md); redact in warehouse exports where applicable.
 - **Least privilege:** iPaaS service account scoped to single org UUID.
 - **Audit:** All applied HRIS syncs already write `audit_log`; SCIM must match.
 - **Counsel review:** Termination handling, contractor vs employee classification, cross-border data transfer for global PortCos.
@@ -318,5 +318,5 @@ Mid-market PortCos often use BambooHR + Okta; SCIM from Okta handles **user crea
 
 - Inbound route: [`src/app/api/integration/inbound/route.ts`](../../src/app/api/integration/inbound/route.ts)
 - Integration router: [`src/server/trpc/routers/integration.ts`](../../src/server/trpc/routers/integration.ts)
-- Architecture map §9: [architecture-map.md](../architecture-map.md)
-- Competitive gap analysis: [competitive-intelligence-market-viability.md](../competitive-intelligence-market-viability.md)
+- Architecture map §9: [architecture-map.md](../engineering/architecture-map.md)
+- Competitive gap analysis: [competitive-intelligence-market-viability.md](../history/competitive-intelligence-market-viability.md)

@@ -37,8 +37,8 @@ Do **not** imply that configuring a policy-only class enables automated purge.
 Before destroying a tenant database or org:
 
 1. Export counsel-approved archives for records that must outlive the tenant.
-2. Confirm legal holds and open DSARs ([`docs/DSAR_PROCESS.md`](../DSAR_PROCESS.md)).
-3. Treat object-store / attachment blobs as an **operator** responsibility ([`COMPLIANCE.md`](../../COMPLIANCE.md)); app metadata delete is not a full media wipe guarantee.
+2. Confirm legal holds and open DSARs ([`docs/regulatory/DSAR_PROCESS.md`](../regulatory/DSAR_PROCESS.md)).
+3. Treat object-store / attachment blobs as an **operator** responsibility ([`docs/regulatory/COMPLIANCE.md`](../regulatory/COMPLIANCE.md)); app metadata delete is not a full media wipe guarantee.
 
 ## Related
 

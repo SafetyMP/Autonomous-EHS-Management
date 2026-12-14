@@ -4,7 +4,7 @@
 **Date:** 2026-07-19
 **Program:** `ehs` (corporate revision 1)
 **Requirements:** R-003 (ranked refactor portfolio), R-013 (partnership backlog contracts), R-014 (unresolved decisions register)
-**Related:** [ADR-S-001 Honesty & promotion](ADR-S-001-honesty-promotion.md), [ranked-portfolio.md](../roadmap/ranked-portfolio.md), [barrier-resolution-playbook.md](../barrier-resolution-playbook.md)
+**Related:** [ADR-S-001 Honesty & promotion](ADR-S-001-honesty-promotion.md), [ranked-portfolio.md](../roadmap/ranked-portfolio.md), [barrier-resolution-playbook.md](../evaluation/barrier-resolution-playbook.md)
 
 **Not legal advice.** Decision IDs block **claim expansion** only; they do not block DESIGN packaging of the honest maturity map.
 
@@ -48,7 +48,7 @@ AI drafting and RAG paths stay **propose → human-ack → persist**. Assistants
 
 ### 3. Decision register D-001..D-012 (R-014)
 
-[`docs/barrier-resolution-playbook.md`](../barrier-resolution-playbook.md) gains a structured register whose IDs match corporate master-spec R-014:
+[`docs/evaluation/barrier-resolution-playbook.md`](../evaluation/barrier-resolution-playbook.md) gains a structured register whose IDs match corporate master-spec R-014:
 
 | ID | Decision (summary) |
 |----|---------------------|
@@ -90,14 +90,14 @@ Pilot scope stays **Core + selected Connected** per [`docs/qa/portco-tier1-pilot
 ## Out of scope (respect corporate boundary)
 
 - No product code changes (`src/**`, `drizzle/migrations/**` excluded).
-- No edits to `docs/module-maturity.md`, `docs/procurement-readiness.md`, `docs/regulatory-posture-boundary.md`, `docs/lifecycle/**`, `docs/qa/mutation-auditability-matrix.md`, `specs/threat-model.yaml`, `docs/JOB_QUEUE.md`, `docs/runbooks/**`, `docs/DSAR_PROCESS.md`, `docs/ai-governed-intake.md`, or `.corp-harness/**`.
+- No edits to `docs/module-maturity.md`, `docs/evaluation/procurement-readiness.md`, `docs/regulatory/regulatory-posture-boundary.md`, `docs/lifecycle/**`, `docs/qa/mutation-auditability-matrix.md`, `specs/threat-model.yaml`, `docs/runbooks/JOB_QUEUE.md`, `docs/runbooks/**`, `docs/regulatory/DSAR_PROCESS.md`, `docs/workflows/ai-governed-intake.md`, or `.corp-harness/**`.
 - No self-marking of `site_verify` or `operations` gates.
 
 ## References
 
 - Corporate master spec (revision 1) requirements R-003, R-013, R-014
 - [`docs/roadmap/ranked-portfolio.md`](../roadmap/ranked-portfolio.md)
-- [`docs/barrier-resolution-playbook.md`](../barrier-resolution-playbook.md)
+- [`docs/evaluation/barrier-resolution-playbook.md`](../evaluation/barrier-resolution-playbook.md)
 - [`docs/qa/portco-tier1-pilot-scope.md`](../qa/portco-tier1-pilot-scope.md)
 - [`docs/evaluation/portco-module-value-assessment.md`](../evaluation/portco-module-value-assessment.md)
 - [`docs/evaluation/procurement-portco-integration-budget.md`](../evaluation/procurement-portco-integration-budget.md)

@@ -870,7 +870,7 @@ export const dataRetentionPolicy = pgTable(
   (t) => [unique("data_retention_policy_uniq").on(t.organizationId, t.jurisdiction, t.recordClass)],
 );
 
-/** Intake status for data-subject / privacy requests (scaffold; see docs/DSAR_PROCESS.md). */
+/** Intake status for data-subject / privacy requests (scaffold; see docs/regulatory/DSAR_PROCESS.md). */
 export const dataSubjectRequestStatusEnum = pgEnum("data_subject_request_status", [
   "received",
   "in_review",
@@ -3194,7 +3194,7 @@ export const integrationInboundIdempotency = pgTable(
 
 /**
  * Tenant-configured HTTPS webhooks for operational signals (cron / inbound integration outcomes).
- * Mutations restricted to org admins; payloads are documented in docs/operational-webhooks.md.
+ * Mutations restricted to org admins; payloads are documented in docs/integrations/operational-webhooks.md.
  */
 export const operationalWebhookEndpoint = pgTable(
   "operational_webhook_endpoint",

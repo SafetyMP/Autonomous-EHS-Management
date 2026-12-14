@@ -1,6 +1,6 @@
 services:
   postgres:
-    # Existing clusters require a logical migration. See docs/postgres-upgrade.md.
+    # Existing clusters require a logical migration. See docs/runbooks/postgres-upgrade.md.
     build: ../deploy/pgvector
     environment:
       POSTGRES_USER: ehs

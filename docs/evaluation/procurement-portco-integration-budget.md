@@ -4,7 +4,7 @@ Planning worksheet for **iPaaS and systems integrator (SI) cost** when rolling A
 
 **Pilot wedge:** Tier-1 scope is **Core + selected Connected** only ([qa/portco-tier1-pilot-scope.md](../qa/portco-tier1-pilot-scope.md)); Tier-4 agency / native-connector gaps stay out of pilot KPIs ([ADR-S-002](../adr/ADR-S-002-ranked-portfolio-barriers.md)).
 
-**Related:** [procurement-integrations-appendix.md](../procurement-integrations-appendix.md), [roadmap/portco-deferred-connectors.md](../roadmap/portco-deferred-connectors.md), [roadmap/hris-portco-integration-playbook.md](../roadmap/hris-portco-integration-playbook.md), [roadmap/ranked-portfolio.md](../roadmap/ranked-portfolio.md), runbooks under [`docs/runbooks/`](../runbooks/).
+**Related:** [procurement-integrations-appendix.md](procurement-integrations-appendix.md), [roadmap/portco-deferred-connectors.md](../roadmap/portco-deferred-connectors.md), [roadmap/hris-portco-integration-playbook.md](../roadmap/hris-portco-integration-playbook.md), [roadmap/ranked-portfolio.md](../roadmap/ranked-portfolio.md), runbooks under [`docs/runbooks/`](../runbooks/).
 
 ---
 
@@ -40,7 +40,7 @@ Adjust hours and vendor list for your PortCo. Ranges are **order-of-magnitude** 
 | LMS completion feed | iPaaS | 8–24 h | `training_completion` envelope |
 | Contractor vendor feed | iPaaS | 8–24 h | `hris_contractor_sync` |
 | Staging JML test + production cutover | SI + EHS + IT | 16–32 h | [portco-staging-pilot.md](../qa/portco-staging-pilot.md) |
-| Operational webhook → Teams/SIEM | SI | 4–16 h | [operational-webhooks.md](../operational-webhooks.md) |
+| Operational webhook → Teams/SIEM | SI | 4–16 h | [operational-webhooks.md](../integrations/operational-webhooks.md) |
 
 ### Recurring (annual)
 
@@ -92,4 +92,4 @@ Until then, **iPaaS + SCIM** is the supported path and should appear explicitly 
 - [ ] IdP + SCIM path agreed (vs HRIS-only webhook)
 - [ ] Failed-event review cadence assigned
 - [ ] Lines added to PortCo IT budget (one-time + annual rows above)
-- [ ] ROI worksheet includes integration effort ([procurement-readiness.md](../procurement-readiness.md) §6)
+- [ ] ROI worksheet includes integration effort ([procurement-readiness.md](procurement-readiness.md) §6)

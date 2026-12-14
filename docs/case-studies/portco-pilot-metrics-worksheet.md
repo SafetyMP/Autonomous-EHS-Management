@@ -19,7 +19,7 @@ Fill after a **90-day Tier 1 pilot** ([portco-tier1-pilot-scope.md](../qa/portco
 
 ---
 
-## ROI metrics (from [procurement-readiness.md](../procurement-readiness.md) §6)
+## ROI metrics (from [procurement-readiness.md](../evaluation/procurement-readiness.md) §6)
 
 | Metric | Baseline | After pilot | Delta | Notes |
 |--------|----------|-------------|-------|-------|

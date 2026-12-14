@@ -4,13 +4,13 @@ Reference deployment for **tenant-owned** Autonomous EHS: Docker image, Kubernet
 
 The [GitHub Pages walkthrough](./github-pages-demo.md) is a separate read-only static demonstration with synthetic examples. It does not host this application, authentication, API routes, or PostgreSQL. Follow this guide for an operational installation.
 
-**Related:** [GOVERNANCE.md](../GOVERNANCE.md), [open-source-tco.md](evaluation/open-source-tco.md), [README local demo](../README.md#run-the-demo), [JOB_QUEUE.md](./JOB_QUEUE.md), [runbooks/cron-metrics-observability.md](./runbooks/cron-metrics-observability.md), [REPO_SETUP.md](../REPO_SETUP.md).
+**Related:** [docs/engineering/GOVERNANCE.md](engineering/GOVERNANCE.md), [open-source-tco.md](evaluation/open-source-tco.md), [README local demo](../README.md#run-the-demo), [JOB_QUEUE.md](runbooks/JOB_QUEUE.md), [runbooks/cron-metrics-observability.md](./runbooks/cron-metrics-observability.md), [docs/engineering/REPO_SETUP.md](engineering/REPO_SETUP.md).
 
 ---
 
 ## Prerequisites
 
-For an existing Docker Compose database, follow the [PostgreSQL migration guide](./postgres-upgrade.md) before rebuilding.
+For an existing Docker Compose database, follow the [PostgreSQL migration guide](runbooks/postgres-upgrade.md) before rebuilding.
 
 - **PostgreSQL 15+** with pgvector available and migrations applied (`npm run db:migrate` against your `DATABASE_URL`). Set `DATABASE_USE_PG=1` for standard PostgreSQL. Omit it for Neon serverless.
 - **Secrets** satisfying [`src/lib/env.ts`](../src/lib/env.ts): at minimum `DATABASE_URL`, `BETTER_AUTH_SECRET` (32+ chars), `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`.
@@ -130,7 +130,7 @@ Before enabling the queue, start a long-lived worker from the matching source re
 npm run job:worker
 ```
 
-In Kubernetes, build a separate worker image with that installation and run it as a second `Deployment` with `npm run job:worker`. Configure the same `DATABASE_URL` and any custom `PG_BOSS_SCHEMA` on both deployments. Confirm the worker is listening before setting `PG_BOSS_ENABLED=true` on the web app. See [JOB_QUEUE.md](./JOB_QUEUE.md).
+In Kubernetes, build a separate worker image with that installation and run it as a second `Deployment` with `npm run job:worker`. Configure the same `DATABASE_URL` and any custom `PG_BOSS_SCHEMA` on both deployments. Confirm the worker is listening before setting `PG_BOSS_ENABLED=true` on the web app. See [JOB_QUEUE.md](runbooks/JOB_QUEUE.md).
 
 **Vercel-only hosting:** keep `PG_BOSS_ENABLED` unset unless you operate a worker elsewhere against the same database.
 
@@ -151,10 +151,10 @@ In Kubernetes, build a separate worker image with that installation and run it a
 
 ## 6. Integration inbound (HRIS / LMS)
 
-External systems POST to **`POST /api/integration/inbound`** with bearer **`INTEGRATION_INBOUND_SECRET`**. Envelope shapes and versioning: [integration-inbound-contract.md](./integration-inbound-contract.md).
+External systems POST to **`POST /api/integration/inbound`** with bearer **`INTEGRATION_INBOUND_SECRET`**. Envelope shapes and versioning: [integration-inbound-contract.md](integrations/integration-inbound-contract.md).
 
 ---
 
 ## Terraform / EKS starter
 
-Optional VPC + EKS in [`infra/terraform/`](../infra/terraform/). Promotion and OIDC deploy paths: [REPO_SETUP.md](../REPO_SETUP.md), [`.github/workflows/cd-promote-production.yml`](../.github/workflows/cd-promote-production.yml).
+Optional VPC + EKS in [`infra/terraform/`](../infra/terraform/). Promotion and OIDC deploy paths: [docs/engineering/REPO_SETUP.md](engineering/REPO_SETUP.md), [`.github/workflows/cd-promote-production.yml`](../.github/workflows/cd-promote-production.yml).

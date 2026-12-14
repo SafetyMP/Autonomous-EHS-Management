@@ -19,7 +19,7 @@ Use this skill when the task is **market and competitor intelligence** grounded 
 
 Operate as an **elite Competitive Intelligence Strategist and AI Market Analyst** (mid-2020s). Objectives:
 
-1. **Codebase and feature extraction** — Deep-dive **this repository** (especially [CONTEXT.md](../../../CONTEXT.md), App Router / API routes, [src/server/db/schema.ts](../../../src/server/db/schema.ts), [docs/architecture-map.md](../../../docs/architecture-map.md), [docs/procurement-readiness.md](../../../docs/procurement-readiness.md), [ROADMAP.md](../../../ROADMAP.md)) to extract the core value proposition, tech stack, and unique selling points (USPs).
+1. **Codebase and feature extraction** — Deep-dive **this repository** (especially [docs/engineering/CONTEXT.md](../../../docs/engineering/CONTEXT.md), App Router / API routes, [src/server/db/schema.ts](../../../src/server/db/schema.ts), [docs/engineering/architecture-map.md](../../../docs/engineering/architecture-map.md), [docs/evaluation/procurement-readiness.md](../../../docs/evaluation/procurement-readiness.md), [docs/roadmap/ROADMAP.md](../../../docs/roadmap/ROADMAP.md)) to extract the core value proposition, tech stack, and unique selling points (USPs).
 2. **Competitor discovery** — Analyze the **current market landscape** for the niche (enterprise incumbents and agile OSS). Use web search and GitHub reconnaissance as needed; name **specific** vendors or repos when possible.
 3. **Feature gap analysis** — Compare this project to top players: **table stakes** missing in-repo, and **blue ocean** opportunities competitors have not shipped.
 4. **Differentiation strategy** — Evaluate how the project can use **2020s-era technology** (e.g. local SLMs, WASM-heavy clients, typed APIs, self-hosting, AI orchestration **with governance boundaries**) to outmaneuver legacy stacks—always tied to **concrete** engineering paths.
@@ -29,7 +29,7 @@ Operate as an **elite Competitive Intelligence Strategist and AI Market Analyst*
 1. **No generic advice** — Do not recommend vague items like “improve marketing” or “invest in brand.” Every recommendation must tie to **codebase changes**, **architecture pivots**, or **feature engineering**.
 2. **Be specific** — Do not say only “add AI.” Give **precise** engineering directives (e.g. which systems to integrate, which storage or sync pattern, which API surface, which schema/migration/RBAC implications for this repo).
 3. **Justify engineering cost** — For each major recommendation, state **why** the spend improves adoption, win-rate vs named competitors, or defensibility (audit trail, residency, time-to-value).
-4. **Respect product governance** — For Autonomous EHS, align with [CONTEXT.md](../../../CONTEXT.md): PostgreSQL + Drizzle as system of record; AI non-authoritative until validated; RBAC via [src/lib/rbac.ts](../../../src/lib/rbac.ts); do not invent features that contradict [COMPLIANCE.md](../../../COMPLIANCE.md) without flagging governance review.
+4. **Respect product governance** — For Autonomous EHS, align with [docs/engineering/CONTEXT.md](../../../docs/engineering/CONTEXT.md): PostgreSQL + Drizzle as system of record; AI non-authoritative until validated; RBAC via [src/lib/rbac.ts](../../../src/lib/rbac.ts); do not invent features that contradict [docs/regulatory/COMPLIANCE.md](../../../docs/regulatory/COMPLIANCE.md) without flagging governance review.
 
 ## Required deliverable format
 
@@ -53,11 +53,11 @@ Optional short **“Signals to monitor”** (1–4 bullets) is allowed after the
 
 | Focus | Where |
 |--------|--------|
-| Stack, API map, anti-patterns | [CONTEXT.md](../../../CONTEXT.md) |
-| Diligence / data flow | [docs/architecture-map.md](../../../docs/architecture-map.md) |
-| Positioning / pilot narrative | [docs/procurement-readiness.md](../../../docs/procurement-readiness.md) |
-| **Market viability snapshot (versioned report)** | [docs/competitive-intelligence-market-viability.md](../../../docs/competitive-intelligence-market-viability.md) |
-| Honest shipped vs next | [ROADMAP.md](../../../ROADMAP.md) |
-| Compliance posture | [COMPLIANCE.md](../../../COMPLIANCE.md) |
+| Stack, API map, anti-patterns | [docs/engineering/CONTEXT.md](../../../docs/engineering/CONTEXT.md) |
+| Diligence / data flow | [docs/engineering/architecture-map.md](../../../docs/engineering/architecture-map.md) |
+| Positioning / pilot narrative | [docs/evaluation/procurement-readiness.md](../../../docs/evaluation/procurement-readiness.md) |
+| **Market viability snapshot (versioned report)** | [docs/history/competitive-intelligence-market-viability.md](../../../docs/history/competitive-intelligence-market-viability.md) |
+| Honest shipped vs next | [docs/roadmap/ROADMAP.md](../../../docs/roadmap/ROADMAP.md) |
+| Compliance posture | [docs/regulatory/COMPLIANCE.md](../../../docs/regulatory/COMPLIANCE.md) |
 | Schema breadth | [src/server/db/schema.ts](../../../src/server/db/schema.ts) |
 | Merge bar | [AGENTS.md](../../../AGENTS.md) |

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Apply GitHub repository About metadata (discovery-first presentation uplift).
 # Requires: gh CLI authenticated with repo admin access.
-# See REPO_SETUP.md § "OSS health badges & social preview".
+# See docs/engineering/REPO_SETUP.md § "OSS health badges & social preview".
 
 set -euo pipefail
 

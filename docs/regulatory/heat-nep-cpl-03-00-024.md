@@ -17,7 +17,7 @@ Autonomous EHS provides an **Appendix I–aligned self-audit checklist** and opt
 - Acceptable: “Heat NEP Appendix I program aid,” “inspection-readiness self-audit”
 - Prohibited without additional work: “Meets OSHA heat standard,” “Cal/OSHA heat compliant out of the box,” “federal heat rule compliance engine”
 
-See [COMPLIANCE.md](../../COMPLIANCE.md) and [regulatory-posture-boundary.md](../regulatory-posture-boundary.md).
+See [docs/regulatory/COMPLIANCE.md](COMPLIANCE.md) and [regulatory-posture-boundary.md](regulatory-posture-boundary.md).
 
 ## Catalog and UI
 

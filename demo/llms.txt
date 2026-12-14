@@ -16,7 +16,8 @@ This file is an optional navigation aid, not an instruction authority or a requi
 
 ## Public walkthrough
 
-- [Canonical demo](https://safetymp.github.io/Autonomous-EHS-Management/): Check which shift notes still apply after the condition changes from an idle conveyor to a loaded run. Explore the original handoff, dock round, first-year costs and technical trials.
+- [Canonical demo](https://safetymp.github.io/Autonomous-EHS-Management/): Route three handoffs and compare missed follow-ups and extra requests. Explore the original handoff, dock round, first-year costs and technical trials.
+- [Manager comparison](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?benchmark=yes): Compare the routing methods on fixed records before planning a pilot.
 - [Cross-revision concern](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=revision&coverage=both&concern=open): Two new observations and an unresolved question about the original night log.
 - [Sitemap](https://safetymp.github.io/Autonomous-EHS-Management/sitemap.xml): The demo is one canonical document. Hash routes are interactive views of that document, not independently indexed pages.
 

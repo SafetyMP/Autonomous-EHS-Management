@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 for (const width of [320, 1280]) {
   test(`shift observations follow the selected revision at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto("./");
+    await page.goto("./#/case?section=revision");
     const brief = page.locator('[data-case-opening="ehs"]');
     await expect(brief).toContainText(/Shift coordinator/i);
     await expect(brief).toContainText(/near miss.*idle.*cartons pass/);

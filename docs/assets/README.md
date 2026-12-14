@@ -15,7 +15,7 @@
 | [`audit-trail.png`](audit-trail.png) | Wider console gallery. Not the README claim. |
 | [`observations.png`](observations.png) | Wider console gallery. Not the README claim. |
 | [`permits.png`](permits.png) | Wider console gallery. Not the README claim. |
-| [`github-social-preview.png`](github-social-preview.png) | GitHub **Social preview** (1280×640). Upload via **Settings → General → Social preview** on the repo. See [REPO_SETUP.md § OSS health badges](../../REPO_SETUP.md#10-oss-health-badges--social-preview). |
+| [`github-social-preview.png`](github-social-preview.png) | GitHub **Social preview** (1280×640). Upload via **Settings → General → Social preview** on the repo. See [docs/engineering/REPO_SETUP.md § OSS health badges](../engineering/REPO_SETUP.md#10-oss-health-badges--social-preview). |
 
 The older gallery PNGs (command-center, approvals, tasks, inspections, analytics, audit-trail, observations, permits) document the wider console and are not the README claim. Regenerate with `npm run screenshots:gallery`.
 
