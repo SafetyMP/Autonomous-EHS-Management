@@ -1,3 +1,4 @@
+import { workspace } from "./workspace.mjs";
 import { areas, modules, menuFor, exampleRate } from "./application-scope.mjs";
 import { followUp } from "./dispute.mjs";
 import { action, assumptions, renderDeskCosts } from "./case.js";
@@ -380,7 +381,7 @@ function exampleCalculator() {
   return element("div", "scope-calculator", element("label", "", "Browser example · Hours worked", hours), output);
 }
 
-function applicationExplorer(back, close) {
+function applicationExplorer(back, close, route) {
   const area = element("select");
   area.id = "scope-area";
   const feature = element("select");
@@ -427,13 +428,18 @@ function applicationExplorer(back, close) {
   area.addEventListener("change", populate);
   feature.addEventListener("change", show);
   mode.addEventListener("change", preview);
+  if (route) area.selectedIndex = areas.findIndex(group => group.items.some(item => item.route === route));
   populate();
+  if (route) {
+    feature.selectedIndex = byArea().findIndex(item => item.route === route);
+    show();
+  }
   const title = heading("Technical · Application map");
   title.tabIndex = -1;
   const controls = element("div", "desk-replay", title,
     paragraph("Browse the dashboard and services. Examples run here with fictional data. No server connections."),
     element("label", "", "Work area or service", area), element("label", "", "Feature", feature), navigation,
-    element("div", "follow-buttons", button("Back to draft check", "back-draft", back),
+    element("div", "follow-buttons", button(route ? "Back to workspace" : "Back to draft check", "back-draft", back),
       button("Return to my decision", "close-map", close)));
   return [controls, info];
 }
@@ -489,15 +495,27 @@ function technicalPanel(article, navigation, currentFile) {
     paragraph("Browser simulation · No API calls or writes."),
     field, result);
   const trace = developerTrace();
+  function display(nodes) {
+    section.replaceChildren(...nodes);
+    section.querySelector("h2").focus({preventScroll:true});
+    section.scrollIntoView({block:"start"});
+  }
+  const work = button("Try the field workspace →", "open-workspace", () => {
+    const back = () => {
+      display([replay,trace]);
+      work.focus({preventScroll:true});
+    };
+    const inspect = (route, resume) => display(applicationExplorer(() => display(resume()), close, route));
+    display(workspace({element, heading, button, paragraph, bold, source}, back, close, inspect));
+  });
+  field.before(work);
   const browse = button("Explore 33 modules and services →", "open-map", () => {
     const back = () => {
       section.replaceChildren(replay, trace);
       browse.focus({preventScroll:true});
       section.scrollIntoView({block:"start"});
     };
-    section.replaceChildren(...applicationExplorer(back, close));
-    section.querySelector("h2").focus({preventScroll:true});
-    section.scrollIntoView({block:"start"});
+    display(applicationExplorer(back, close));
   });
   replay.append(element("div", "follow-buttons", browse, button("Return to my decision", "close-technical", close)));
   section.append(replay, trace);
