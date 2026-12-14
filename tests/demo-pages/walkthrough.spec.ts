@@ -197,7 +197,7 @@ test("old routes, malformed selectors, and keyboard skip are safe on reload", as
   for (const hash of ["#/field", "#/overview", "#main"]) {
     await page.goto("./" + hash);
     await expect(
-      page.getByRole("link", { name: "EHS case", exact: true }),
+      page.getByRole("link", { name: "Original exercises", exact: true }),
     ).toHaveAttribute("aria-current", "page");
     await expect(
       page.getByRole("main").getByRole("heading", { level: 1 }),

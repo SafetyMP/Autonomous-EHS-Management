@@ -8,7 +8,7 @@ The public demo lets you rehearse decisions on fixed records. Use a local instal
 
 | Task | Start with | Then check |
 | --- | --- | --- |
-| Decide whether to fund a pilot | [Compare the handoff workload](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?benchmark=yes) | [Estimate pilot costs](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=pilot) |
+| Decide whether to fund a pilot | [Compare the handoff workload](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?benchmark=yes) | [Estimate pilot costs](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?pilot=yes) |
 | Run a shift review | [Shift desk](https://safetymp.github.io/Autonomous-EHS-Management/) | [Save observations in the full application](shift-evidence.md) |
 | Investigate an incident and assign a corrective action | [Console manual](user-manual-ehs-console.md) | [Approval workflow](workflows/approval-workflow.md) |
 | Evaluate the software | [Demo scope](github-pages-demo.md) | [Module maturity](module-maturity.md) and [pilot planning](#plan-a-pilot) |

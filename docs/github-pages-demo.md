@@ -2,7 +2,7 @@
 
 ## Run the shift desk
 
-[Work through three decisions](https://safetymp.github.io/Autonomous-EHS-Management/) or [open the manager comparison](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?benchmark=yes). The business question is whether asking for less paperwork leaves a gap. At North plant every shift needs a report for the current operating condition. A separate supervisor reconciles disputed log entries.
+[Work through three decisions](https://safetymp.github.io/Autonomous-EHS-Management/) or [open the manager comparison](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?benchmark=yes). A completed work order says what maintenance installed. To judge whether the change worked, a reviewer needs the operators’ accounts. Give one coordinator responsibility across shifts and assign each unresolved question to a person. Test whether that process reduces repeat work while preserving evidence. At North plant every shift needs a report for the current operating condition. A separate supervisor reconciles disputed log entries.
 
 | Time | Evidence available | What a targeted request would do |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ The [shift desk](../demo/shift-desk.js) compares your calls against the [same ev
 
 On these examples, a checklist that forwards a file once it has both names misses two follow-ups. Asking both crews every time creates five extra requests and still leaves the disputed log unassigned. A tracker that records changing conditions and open concerns can match the targeted route. This comparison tests specific rules on one fictional case. It says nothing about the error rate of another product or the financial return of a deployment.
 
-For a pilot, replay the same recently completed cases with your current system and the console. Count repeated requests, unresolved questions and staff minutes separately. Enter measured handling time and operating costs in the [cost worksheet](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=pilot). The worksheet uses separate assumptions and cannot infer savings from the shift exercise.
+For a pilot, replay the same recently completed cases with your current system and the console. Count repeated requests, unresolved questions and staff minutes separately. Enter measured handling time and operating costs in the [cost worksheet](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?pilot=yes). The worksheet uses separate assumptions and cannot infer savings from the shift exercise.
 
 ## Compare the workflow with alternatives
 
@@ -23,6 +23,12 @@ For a pilot, replay the same recently completed cases with your current system a
 - For changing shift conditions, [Autonomous EHS](shift-evidence.md) checks which reports apply and whether the file changed before saving. An organization that already handles both checks reliably may gain little by migrating.
 
 These comparisons cover specific source paths. Neither of the simplified routing rules in the walkthrough represents a named competitor.
+
+## Navigation and earlier bookmarks
+
+**Shift desk**, **Workload** and **Pilot costs** stay on the Line 3 exercise. Open the workload or worksheet during a decision, then return to the desk to continue. On a completed shift, choose **Return to your handoffs** to see your comparison again. The address keeps your selected answers and worksheet assumptions. The **Technical details and source** disclosure links to the implementation.
+
+The earlier exercises below are separate teaching examples. Their existing bookmarks retain the selected records and controls. Use **Back to shift desk** in their header to start the current exercise.
 
 ## Which notes still apply?
 

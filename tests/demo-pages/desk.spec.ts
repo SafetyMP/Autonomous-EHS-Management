@@ -80,3 +80,59 @@ test("bookmark selections produce only local links to known shift choices", asyn
   await expect(page.locator(".desk-next")).toHaveAttribute("href", "#/dispatch?plan=night.review");
   await expect(page.locator(".desk-retry")).toHaveAttribute("href", "#/dispatch?plan=night");
 });
+
+for (const width of [320, 1280]) {
+  test(`cost decisions stay on the same shift at ${width}px`, async ({page}) => {
+    await page.setViewportSize({width, height: 844});
+    const nav = page.getByRole("navigation", {name: "Demo navigation"});
+    const tab = (name: string) => nav.getByRole("link", {name, exact: true});
+    const verifyJourney = async () => {
+      expect(await page.locator('a[href^="#/"]').evaluateAll(links =>
+        links.every(a => a.getAttribute("href")?.startsWith("#/dispatch")))).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    };
+    await page.goto("./");
+    await verifyJourney();
+    await page.locator("[data-call=night]").click();
+    await page.locator(".desk-next").click();
+    await tab("Workload").click();
+    await expect(page.locator("#desk-score tbody tr")).toHaveCount(3);
+    await verifyJourney();
+    await page.locator(".desk-next").click();
+    await expect(tab("Pilot costs")).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("#case-totals")).toContainText("$1,400 more");
+    await page.getByRole("button", {name:"1,200 reviews"}).click();
+    await expect(page.locator("#case-totals")).toContainText("$1,600 less");
+    await page.reload();
+    await page.locator(".pilot-inputs summary").click();
+    await expect(page.locator("#case-volume")).toHaveValue("1200");
+    await verifyJourney();
+    const axe = new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]);
+    expect((await axe.analyze()).violations).toEqual([]);
+    await tab("Shift desk").click();
+    await expect(page.locator("h1")).toHaveText("The night report is in.");
+    for (const choice of ["review","log"]) {
+      await page.locator(`[data-call="${choice}"]`).click();
+      await page.locator(".desk-next").click();
+    }
+    await expect(page.locator("#desk-score tbody tr").first()).toHaveText("Your choices00");
+    await tab("Pilot costs").click();
+    await expect(page.locator("#case-totals")).toContainText("$1,600 less");
+    await page.getByRole("link", {name:"Return to your handoffs"}).click();
+    await expect(page.locator("#desk-score tbody tr").first()).toHaveText("Your choices00");
+    await page.locator("#package-details summary").click();
+    await expect(page.getByRole("link", {name:"shift review rules"})).toBeVisible();
+    await verifyJourney();
+  });
+}
+
+test("earlier exercises always offer a direct return to the current desk", async ({page}) => {
+  for (const hash of ["#/case", "#/technical", "#/field", "#/case?section=pilot",
+    "#/case?section=refresh", "#/case?section=packet", "#/case?section=brief"]) {
+    await page.goto("./" + hash);
+    const back = page.getByRole("link", {name:"Back to shift desk"});
+    await expect(back).toBeInViewport();
+    await back.click();
+    await expect(page.getByRole("heading", {level:1})).toHaveText("Who needs a call before handoff?");
+  }
+});
