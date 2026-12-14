@@ -127,7 +127,8 @@ footer a {
   outline: 3px solid #202124;
   outline-offset: 3px;
 }
-.case-view .case-masthead a:focus-visible {
+/* The outline sits outside the control, against the surrounding surface. */
+.case-view :is(.case-masthead, .shift-hero, footer) :is(a, button):focus-visible {
   outline-color: var(--marking);
 }
 .case-guide {
