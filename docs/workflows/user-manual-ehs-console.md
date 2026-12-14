@@ -199,7 +199,8 @@ The sidebar on wide screens and **Menu** drawer on phones expose six named work 
 | **Reports & evidence** | **Metrics**, **Incidence rates**, **Documents**, **Audit trail**, **Knowledge library**, **Retention** |
 | **Administration** | **Import**, **Integrations**, **Privacy requests**, **Organization context (ISO 4)**, **Workflow catalog** |
 
-- **Find a workspace:** Type a destination or work-area name, such as **CAPA**, **incidents**, or **reports**, into the navigation search. Matching areas expand. Clear the search to see all available areas again. This searches menu destinations, not record contents.
+- **Find a workspace** searches destinations and tasks. Try **shift evidence** for corrective actions, **TRIR** for incidence rates, or **credential expiry** for contractors. The search covers only menu entries, leaving your records private.
+- **Workspace guide** filters the current menu by scope. **Core workflows** cover the established registers and workflows. **Connected workspaces** link supporting features. **Limited features** describe what remains manual or incomplete. Select **Start a field record** to open a report, observation, inspection or work permit form if your organization grants the relevant permission. **Clear filters** restores the current menu.
 - **Breadcrumbs:** Read **Overview → work area → destination → record details** above the page. Use the linked overview or destination to return; the work-area name supplies context. Destination breadcrumbs return to the register; record-specific **Back to incidents** and source links preserve the incident title filter when you follow that journey.
 - **Overview:** The header link returns to the signed-in overview, rather than the public marketing page.
 - **Mobile keyboard:** Open **Menu** to move focus into navigation. Tab and Shift+Tab stay in the drawer; Escape or **Close** closes it and restores focus to the opener. Choosing a destination also closes the drawer.

@@ -22,6 +22,16 @@ test.describe("corporate navigation (@smoke)", () => {
     const sidebar = page.getByRole("complementary", { name: "Workspace", exact: true });
     const search = sidebar.getByRole("searchbox", { name: "Find a workspace" });
     await expect(sidebar.getByRole("link", { name: "Overview", exact: true })).toHaveAttribute("aria-current", "page");
+    const guide = sidebar.getByRole("combobox", { name: "Workspace guide" });
+    await guide.selectOption("Plumbing");
+    await expect(sidebar.getByRole("link", { name: "Chemical inventory", exact: true })).toHaveAccessibleDescription(/Limited feature.*No agency submission/);
+    await expect(sidebar.getByRole("link", { name: "Overview", exact: true })).toHaveCount(0);
+    await sidebar.getByRole("button", { name: "Clear filters" }).click();
+    await expect(search).toBeFocused();
+    await search.fill("TRIR");
+    await expect(sidebar.getByRole("link", { name: "Incidence rates", exact: true })).toHaveAccessibleDescription(/Connected workspace/);
+    await search.fill("shift evidence");
+    await expect(sidebar.getByRole("link", { name: "Corrective actions (CAPA)", exact: true })).toHaveAccessibleDescription(/Core workflow/);
     await search.fill("CAPA");
     await sidebar.getByRole("link", { name: "Corrective actions (CAPA)", exact: true }).click();
     await expect(page).toHaveURL(/\/dashboard\/capa$/);
@@ -66,7 +76,8 @@ test.describe("corporate navigation (@smoke)", () => {
     await expect(menu).toBeFocused();
 
     await menu.click();
-    await dialog.getByRole("searchbox", { name: "Find a workspace" }).fill("CAPA");
+    await dialog.getByRole("combobox", { name: "Workspace guide" }).selectOption("Core");
+    await dialog.getByRole("searchbox", { name: "Find a workspace" }).fill("shift evidence");
     await dialog.getByRole("link", { name: "Corrective actions (CAPA)", exact: true }).click();
     await expect(page).toHaveURL(/\/dashboard\/capa$/);
     await expect(dialog).toHaveCount(0);

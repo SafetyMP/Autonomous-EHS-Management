@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { inferRouterOutputs } from "@trpc/server";
 import { DashboardActionQueueFieldStrip } from "@/components/dashboard/dashboard-action-queue-field-strip";
 import { DashboardPageHeader } from "@/components/dashboard/dashboard-page-header";
+import { intakeActions } from "@/lib/dashboard/field-intake";
 import { OrgSwitcher } from "@/components/org-switcher";
 import type { AppRouter } from "@/server/trpc/root";
 
@@ -26,22 +27,7 @@ export function DashboardFieldLauncher({
   actionQueue?: ActionQueueOut;
   actionQueueLoading?: boolean;
 }) {
-  const actions: { href: string; label: string; show: boolean }[] = [
-    { href: "/dashboard/incidents/new", label: "Report incident", show: permissions.canIncidentCreate },
-    {
-      href: "/dashboard/observations/new",
-      label: "Log observation",
-      show: permissions.canObservationCreate,
-    },
-    {
-      href: "/dashboard/inspections/new",
-      label: "Start inspection",
-      show: permissions.canInspectionCreate,
-    },
-    { href: "/dashboard/permits/new", label: "New permit", show: permissions.canPermitCreate },
-  ];
-
-  const visibleActions = actions.filter((a) => a.show);
+  const visibleActions = intakeActions(permissions);
   /** AC-004 / AC-CF-D009: ≤1 filled primary-soft in the Start-here action region. */
   const [leadAction, ...secondaryActions] = visibleActions;
 
