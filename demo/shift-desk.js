@@ -354,13 +354,37 @@ function disputePanel(state, onChange) {
   return block;
 }
 
+// These are repository paths, never values from a bookmark or the shift data.
+function developerTrace() {
+  const repo = "https://github.com/SafetyMP/Autonomous-EHS-Management";
+  const source = (path, caption) => {
+    const anchor = link(path ? repo + "/blob/main/" + path : repo, "", caption);
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    return anchor;
+  };
+  return element("section", "desk-source",
+    element("h3", "", "Trace the verification check"),
+    paragraph(source("", "EHS on GitHub"), " · New tabs"),
+    element("ol", "",
+      element("li", "", source("demo/shift-desk.js", "shift-desk.js"), " passes entry counts to ",
+        source("demo/revision-review.mjs", "revision-review.mjs"), ". Both must be equal, nonnegative safe integers."),
+      element("li", "", "Server · ", source("src/server/trpc/routers/capa.ts", "capa.ts · updateStatus"),
+        " uses ", element("code", "", "expectedShiftVersion ?? 0"), ". An omitted version matches only empty history."),
+      element("li", "", source("src/server/trpc/routers/shiftReview.ts", "shiftReview.ts"),
+        " locks the action before counting events. A mismatch raises ", element("code", "", "CONFLICT"), " before any write.")),
+    paragraph(bold("Tests"), " · ", source("tests/demo-pages/desk.spec.ts", "Browser"), " · ",
+      source("tests/integration/trpc/capa-verification.test.ts", "Router writes"), " · ",
+      source("tests/integration/trpc/capa-postgres.test.ts", "PostgreSQL")));
+}
+
 // The technical panel reads the currently displayed snapshot. A count match
 // checks freshness only, independently from the shift review or closure.
 function technicalPanel(article, navigation, currentFile) {
   const section = element("section", "desk-tech");
   section.hidden = true;
   section.id = "desk-tech";
-  const title = heading("Technical · Which draft still matches?");
+  const title = heading("Technical · Draft freshness");
   title.tabIndex = -1;
   const select = element("select");
   select.id = "draft-source";
@@ -384,24 +408,27 @@ function technicalPanel(article, navigation, currentFile) {
     navigation.scrollIntoView({block:"start"});
   }
   navigation.append(trigger);
-  section.append(title,
-    paragraph("The application compares the entry number in the draft with the latest saved entry. Change the draft below while keeping this handoff fixed."),
+  const replay = element("div", "desk-replay", title,
+    paragraph("Browser simulation · No API calls or writes."),
     field, result, button("Return to my decision", "close-technical", close));
+  section.append(replay, developerTrace());
   article.prepend(section);
   function evaluate() {
     const file = currentFile();
     const draft = select.value === "latest" ? file.sequence : reviewed.length > file.sequence ? file.lastReview : reviewed.length;
     if (select.value === "unavailable") {
       result.replaceChildren(bold("Pause · current record unavailable"),
-        paragraph("There is no current count to compare. Keep the draft and retry the read."));
+        paragraph("Read failed. Skip matchesShiftVersion and keep the draft. A failed read is different from an empty history."));
       return;
     }
     const match = matchesShiftVersion(draft, file.sequence);
     result.replaceChildren(bold(match ? "Versions match" : "Draft out of date"),
-      paragraph("Draft entry " + draft + " · Latest entry " + file.sequence + " · " + (file.sequence - draft) + " later entries"),
-      paragraph(match ? "The count check passes. It cannot verify the repair." : "The application stops the save and keeps the draft."),
+      paragraph("Draft entry " + draft + " · Latest entry " + file.sequence),
+      element("code", "desk-call", "matchesShiftVersion(" + draft + ", " + file.sequence + ") → " + match),
+      paragraph(match ? "Only the version matches. Permissions, status and verification notes are separate checks." :
+        "The server would reject this draft. Reload the history."),
       paragraph(file.concerns.length ? "Open question · B-03 still needs a matching reply." :
-        file.reviewed ? "Alex reviewed the current evidence. Verification remains a separate decision." :
+        file.reviewed ? "Alex reviewed the file. Verification is separate." :
         file.missing.length ? "Missing shift · " + file.missing.join(" and ") : "Current reports still need human review."));
   }
   function refreshTechnical() {

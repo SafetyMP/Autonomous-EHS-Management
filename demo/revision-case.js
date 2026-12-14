@@ -209,6 +209,12 @@ export function renderRevision(main, selection, save) {
   draw();
 }
 
+export const shiftSourceLinks = `<p>
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/SafetyMP/Autonomous-EHS-Management">Autonomous EHS on GitHub</a> ·
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/src/server/trpc/routers/shiftReview.ts">Shift history router</a> ·
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/tests/integration/trpc/capa-postgres.test.ts">PostgreSQL tests</a>
+  · Opens in new tabs</p>`;
+
 export function renderRevisionTrace(main, selection, caseHref) {
   const { events, report } = replay(selection.revision);
   main.innerHTML = `<article class="case-guide">
@@ -222,7 +228,8 @@ export function renderRevisionTrace(main, selection, caseHref) {
     <h2>Compare with a shift checklist</h2>
     <p>A checklist that counts any supporting note for each shift finds both crews. Matching the current condition gives ${2 - report.missing.length} of 2 shifts.
       A tracker with separate condition revisions and open concerns can make the same distinction.</p>
-    <p>The <a href="https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/demo/revision-review.mjs">shared review code</a> evaluates these fictional events in memory. This page never authenticates observers, saves records or changes the action.</p>
+    <p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/demo/revision-review.mjs">shared review code</a> evaluates these fictional events in memory. This page never authenticates observers, saves records or changes the action.</p>
+    ${shiftSourceLinks}
   </article>`;
   main.querySelector("#revision-return").href = caseHref;
 }

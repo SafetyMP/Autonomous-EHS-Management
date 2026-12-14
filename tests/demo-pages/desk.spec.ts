@@ -185,11 +185,29 @@ for (const width of [390,1280]) {
     await click("#open-technical");
     const result = page.locator("#draft-result");
     await expect(result).toContainText("Draft entry 8 · Latest entry 11");
+    await expect(result.locator("code")).toHaveText("matchesShiftVersion(8, 11) → false");
+    const source = page.locator("#desk-tech .desk-source");
+    const repo = "https://github.com/SafetyMP/Autonomous-EHS-Management";
+    const paths = [
+      "demo/shift-desk.js", "demo/revision-review.mjs",
+      "src/server/trpc/routers/capa.ts", "src/server/trpc/routers/shiftReview.ts",
+      "tests/demo-pages/desk.spec.ts", "tests/integration/trpc/capa-verification.test.ts",
+      "tests/integration/trpc/capa-postgres.test.ts",
+    ];
+    for (const href of [repo, ...paths.map(path => repo + "/blob/main/" + path)]) {
+      const link = source.locator(`a[href="${href}"]`);
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    await expect(source).toContainText("CONFLICT");
     await page.locator("#draft-source").selectOption("latest");
     await expect(result).toContainText("Versions match");
+    await expect(result.locator("code")).toHaveText("matchesShiftVersion(11, 11) → true");
     await check();
     await page.locator("#draft-source").selectOption("unavailable");
     await expect(result).toContainText("Pause");
+    await expect(result.locator("code")).toHaveCount(0);
     await click("#close-technical");
     await click(".desk-next");
     await expect(status).toContainText("Fresh review recorded");
@@ -229,3 +247,18 @@ for (const width of [390,1280]) {
     expect(files).toEqual([]);
   });
 }
+
+test("bookmarked technical guides preserve the trial when inspecting GitHub", async ({page}) => {
+  const repo = "https://github.com/SafetyMP/Autonomous-EHS-Management";
+  for (const selector of ["packet", "round", "revision", "refresh"]) {
+    await page.goto("./#/technical?section=" + selector);
+    const trace = page.locator(".case-guide");
+    await expect(trace.locator(`a[href="${repo}"]`)).toBeVisible();
+    await expect(trace.locator('a[href*="/blob/main/tests/integration/"]')).toBeVisible();
+    const links = trace.locator('a[href^="https://github.com/"]');
+    expect(await links.evaluateAll((anchors, root) => anchors.every(anchor =>
+      (anchor.getAttribute("href") === root || anchor.getAttribute("href")?.startsWith(root + "/blob/main/")) &&
+      anchor.getAttribute("target") === "_blank" && anchor.getAttribute("rel") === "noopener noreferrer"
+    ), repo)).toBe(true);
+  }
+});

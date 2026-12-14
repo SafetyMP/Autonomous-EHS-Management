@@ -2,7 +2,7 @@ import { packetNames, packetRecord } from "./case.js";
 import { roundEvidence } from "./field-round.js";
 
 const source =
-  "https://github.com/SafetyMP/Autonomous-EHS-Management/blob/57ec2fb451fd1cceb27874f9de520e0238c33905/";
+  "https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/";
 export const phases = {
   source: "Field evidence",
   check: "Review gate",
@@ -123,15 +123,15 @@ const componentNotes = {
   source:
     'The action record can link back to the originating incident and identify its owner. The dated observations in this demo are fictional field evidence. <a href="' +
     source +
-    'src/server/db/schema.ts#L1034-L1053">Action record fields</a>',
+    'src/server/db/schema.ts">Action record fields</a>',
   check:
     'People judge whether a control worked in the field. If a reviewer requests verification, the server checks their permission in the organization, the allowed change of status, the shift file version and the verification notes. <a href="' +
     source +
-    'src/server/trpc/routers/capa.ts#L541-L620">Verification checks</a>',
+    'src/server/trpc/routers/capa.ts">Verification checks</a>',
   record:
     'PostgreSQL keeps the action update, the change of status and its audit event together. A later reviewer can identify who verified the action and read their notes. <a href="' +
     source +
-    'src/server/trpc/routers/capa.ts#L622-L665">Transaction and audit event</a>',
+    'src/server/trpc/routers/capa.ts">Transaction and audit event</a>',
 };
 
 export function renderGuide(main, selection, save, caseHref, technicalHref) {
@@ -176,10 +176,15 @@ export function renderGuide(main, selection, save, caseHref, technicalHref) {
         <div>${result[phase]}</div>
         ${phase === "record" ? `<p class="model-effect"><strong>${alternate ? "Trial result" : "Case record"}</strong> <code>completed → ${result.after}</code> · ${writes} new transition ${writes === 1 ? "entry" : "entries"}. ${alternate ? "Your case action still awaits verification." : "This exercise makes no database writes."}</p>` : ""}
       </div><p>${componentNotes[phase]}</p>
+      <p><a href="https://github.com/SafetyMP/Autonomous-EHS-Management">Autonomous EHS on GitHub</a> · <a href="${source}demo/technical-guide.js">Browser simulation</a> · <a href="${source}tests/integration/trpc/capa-verification.test.ts">Router write checks</a> · Opens in new tabs</p>
     </section>
     <p><a id="trace-return">${dock ? "Return to this dock round" : "Return to this case and worksheet"}</a> · <a id="trial-permalink">Permalink to this trial and stop</a></p>
     <details><summary>Check the implementation and tests</summary><p>The <a href="${source}src/lib/workflow/capaTransitions.ts">transition table</a> separates completed work from verified effectiveness. The <a href="${source}tests/unit/workflow/capaTransitions.test.ts">workflow tests</a> exercise allowed and rejected status changes.</p></details>
   </article>`;
+  for (const anchor of main.querySelectorAll('a[href^="https://github.com/SafetyMP/"]')) {
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+  }
   main.querySelector("#trace-return").href = caseHref;
   main.querySelector("#trial-permalink").href = technicalHref;
 
