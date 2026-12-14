@@ -1,14 +1,24 @@
+/* Shift desk and the supporting exercises share the same work order palette. */
+:root {
+  --graphite: #20252d;
+  --steel: #465162;
+  --sheet: #edf0f4;
+  --rule: #bac3cd;
+  --signal: #ff772b;
+  --signal-ink: #9a3000;
+  --marking: #ffdc38;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: #f2f1ed;
+  background: var(--sheet);
   font:
     16px/1.5 "Barlow",
     Arial,
     sans-serif;
-  color: #242629;
+  color: var(--graphite);
 }
 button,
 select,
@@ -29,7 +39,7 @@ header nav {
   gap: 1.1rem;
 }
 header [aria-current] {
-  text-decoration-color: #ffc050;
+  text-decoration-color: var(--signal);
   text-decoration-thickness: 3px;
 }
 [hidden] {
@@ -62,7 +72,7 @@ footer {
   margin: 0.35rem 0;
 }
 footer {
-  background: #292b2e;
+  background: var(--graphite);
   color: white;
   display: flex;
   justify-content: space-between;
@@ -92,7 +102,7 @@ footer a {
   justify-content: space-between;
   gap: 0.65rem;
   padding: 0.65rem max(1rem, calc((100vw - 72rem) / 2));
-  background: #292b2e;
+  background: var(--graphite);
   color: white;
 }
 .case-masthead > div {
@@ -105,7 +115,7 @@ footer a {
   font-size: 1.125rem;
 }
 .case-masthead .case-notice {
-  color: #dededb;
+  color: #dae1e8;
   font-size: 0.875rem;
 }
 .case-masthead a {
@@ -118,15 +128,15 @@ footer a {
   outline-offset: 3px;
 }
 .case-view .case-masthead a:focus-visible {
-  outline-color: #ffd78a;
+  outline-color: var(--marking);
 }
 .case-guide {
   max-width: 50rem;
   margin: 0 auto;
   padding: clamp(1rem, 3vw, 2.5rem);
   background: #fff;
-  color: #242629;
-  border-top: 0.35rem solid #ffc050;
+  color: var(--graphite);
+  border-top: 0.35rem solid var(--signal);
   font-size: 1rem;
 }
 .case-guide h1 {
@@ -138,7 +148,7 @@ footer a {
   letter-spacing: 0.08em;
 }
 .case-guide details {
-  border-top: 1px solid #b8b8b5;
+  border-top: 1px solid var(--rule);
 }
 .case-guide summary {
   padding: 0.85rem 0;
@@ -152,7 +162,7 @@ footer a {
 }
 .case-study {
   max-width: 72rem;
-  color: #242629;
+  color: var(--graphite);
   font-size: 1rem;
   line-height: 1.6;
 }
@@ -188,19 +198,19 @@ footer a {
 }
 .case-lead {
   background: #fff;
-  border: 1px solid #b8b8b5;
+  border: 1px solid var(--rule);
 }
 .handoff-bar {
   display: flex;
   gap: 0.8rem;
   align-items: center;
-  background: #292b2e;
+  background: var(--graphite);
   color: #fff;
   font-size: 0.875rem;
 }
 .handoff-bar > :first-child {
-  background: #ffc050;
-  color: #242629;
+  background: var(--signal);
+  color: var(--graphite);
   text-transform: uppercase;
   font-weight: 750;
   letter-spacing: 0.06em;
@@ -210,22 +220,22 @@ footer a {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
-  border-top: 1px solid #d1d0cc;
+  border-top: 1px solid var(--rule);
 }
 .handoff-register > div {
   padding: 0.45rem 1.25rem 0.65rem;
-  border-right: 1px solid #d1d0cc;
+  border-right: 1px solid var(--rule);
 }
 .handoff-register > div:last-child {
   border-right: 0;
 }
 .handoff-register dt {
-  color: #525257;
+  color: var(--steel);
   font-size: 0.8125rem;
 }
 .handoff-register dd {
   margin: 0;
-  color: #242629;
+  color: var(--graphite);
   font-size: 1rem;
   font-weight: 650;
 }
@@ -251,7 +261,7 @@ footer a {
 .case-pilot {
   padding: clamp(1.15rem, 2.3vw, 2.25rem);
   background: #fff;
-  border: 1px solid #c9c8c4;
+  border: 1px solid var(--rule);
   border-radius: 0.45rem;
 }
 .case-evidence > div {
@@ -268,12 +278,12 @@ footer a {
 }
 #case-excerpt > div {
   padding: 0.4rem 0;
-  border-top: 1px solid #c9c8c4;
+  border-top: 1px solid var(--rule);
 }
 #case-excerpt dt {
   font-size: 0.8125rem;
   font-weight: 700;
-  color: #515357;
+  color: var(--steel);
 }
 #case-excerpt dd {
   margin: 0.12rem 0 0;
@@ -281,8 +291,8 @@ footer a {
   line-height: 1.35;
 }
 .case-evidence .case-response {
-  background: #e7e7e4;
-  border-color: #b8b8b5;
+  background: var(--sheet);
+  border-color: var(--rule);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -297,7 +307,7 @@ footer a {
 #case-replay {
   padding: 0.55rem 0.8rem;
   background: #fff;
-  color: #242629;
+  color: var(--graphite);
   border: 1px solid #646669;
   border-radius: 0.2rem;
   font-weight: 650;
@@ -334,7 +344,7 @@ footer a {
   border-radius: 0.25rem;
   font: inherit;
   background-color: white;
-  color: #242629;
+  color: var(--graphite);
 }
 .case-evidence > div > :last-child,
 .case-model > :last-child,
@@ -367,7 +377,7 @@ footer a {
   padding-top: 0.7rem;
 }
 .case-totals {
-  background: #f3f2ef;
+  background: var(--sheet);
   border-left: 0.3rem solid #424348;
   padding: 1.2rem;
   margin: 1rem 0;
@@ -397,7 +407,7 @@ footer a {
 .review-trace {
   padding: 1rem 1.25rem;
   background: #fff;
-  border: 1px solid #c9c8c4;
+  border: 1px solid var(--rule);
 }
 .conveyor-context {
   background: #2d3033;
@@ -406,7 +416,7 @@ footer a {
 .case-study .conveyor-context p {
   font-size: 0.875rem;
   margin: 0.6rem 0 0;
-  color: #dddeda;
+  color: #dae1e8;
 }
 .conveyor-drawing {
   position: relative;
@@ -439,7 +449,7 @@ footer a {
   left: 16%;
   height: 1.3rem;
   width: 2rem;
-  border: 2px solid #dddeda;
+  border: 2px solid #dae1e8;
 }
 .transfer-guard {
   position: absolute;
@@ -470,7 +480,7 @@ footer a {
   height: 1.65rem;
   width: 1px;
   margin: 0 auto;
-  background: #ffc050;
+  background: var(--signal);
 }
 .review-trace ol {
   padding: 0;
@@ -529,7 +539,7 @@ footer a {
 .cost-track {
   flex: 1;
   height: 0.8rem;
-  background: #d9d8d3;
+  background: #dae1e8;
 }
 .cost-track i {
   display: block;
@@ -561,7 +571,7 @@ footer a {
     border-right: 0;
   }
   .handoff-register > div:nth-child(n + 3) {
-    border-top: 1px solid #d1d0cc;
+    border-top: 1px solid var(--rule);
   }
 }
 @media (max-width: 480px) {
@@ -646,8 +656,8 @@ footer a {
 }
 .selected-stages li {
   padding: 0.6rem 0.7rem;
-  background: #f1f0eb;
-  border-top: 3px solid #705a32;
+  background: var(--sheet);
+  border-top: 3px solid var(--signal-ink);
 }
 .selected-stages strong,
 .selected-stages span {
@@ -657,7 +667,7 @@ footer a {
   font-size: 0.88rem;
 }
 .case-guide .trial {
-  border-block: 1px solid #bbb9b3;
+  border-block: 1px solid var(--rule);
   margin: 0.8rem 0;
 }
 .trial select {
@@ -679,12 +689,12 @@ footer a {
 .trial-stops [aria-pressed="true"] {
   background: #333439;
   color: white;
-  border-bottom: 3px solid #ffd072;
+  border-bottom: 3px solid var(--signal);
 }
 .trial-card {
   padding: 0.8rem 1rem;
-  background: #f5f1e6;
-  border-left: 3px solid #af7615;
+  background: var(--sheet);
+  border-left: 3px solid var(--signal-ink);
   margin: 0.5rem 0;
 }
 .trial-card p {
@@ -748,13 +758,13 @@ footer a {
   grid-template-columns: 1.3fr 1fr;
   align-items: center;
   gap: clamp(1rem, 4vw, 3rem);
-  background: #173b35;
-  color: #f7fbf7;
+  background: var(--graphite);
+  color: #fff;
   padding: clamp(1.4rem, 4vw, 3.5rem);
-  border-bottom: 5px solid #dfad47;
+  border-bottom: 5px solid var(--signal);
 }
 .shift-hero .case-kicker {
-  color: #f2cf81;
+  color: var(--signal);
 }
 .shift-hero h1 {
   font-size: clamp(2.25rem, 4.1vw, 3.85rem);
@@ -772,11 +782,11 @@ footer a {
   margin: 0.4rem 0;
 }
 .brief-figure {
-  background: #293c38;
-  color: #eef3e8;
+  background: var(--graphite);
+  color: #fff;
   margin: 0;
   padding: 1.1rem;
-  border: 1px solid #b9cbbf;
+  border: 1px solid var(--rule);
 }
 .brief-figure figcaption {
   font-weight: 700;
@@ -808,7 +818,7 @@ footer a {
   padding: 0;
 }
 .method-strip li {
-  border-top: 3px solid #587768;
+  border-top: 3px solid var(--steel);
   padding: 0.6rem 0;
 }
 .method-strip strong,
@@ -816,7 +826,7 @@ footer a {
   display: block;
 }
 .method-strip strong {
-  color: #203f36;
+  color: var(--graphite);
   margin-bottom: 0.35rem;
 }
 .field-invite,
@@ -825,7 +835,7 @@ footer a {
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  background: #e9eddf;
+  background: var(--sheet);
   padding: clamp(1.1rem, 3vw, 2.1rem);
 }
 .field-invite > div:last-child {
@@ -839,7 +849,7 @@ footer a {
   justify-content: center;
   text-align: center;
   color: white;
-  background: #244a3d;
+  background: var(--graphite);
   padding: 0.7rem 1rem;
   font-weight: 700;
   text-decoration: none;
@@ -847,7 +857,7 @@ footer a {
 }
 .round-intro {
   background: #fff;
-  border-top: 4px solid #d7a83e;
+  border-top: 4px solid var(--signal);
   padding: 1rem clamp(1rem, 3vw, 2rem);
 }
 .round-intro h1 {
@@ -866,7 +876,7 @@ footer a {
   justify-content: space-between;
   margin: 1rem 0;
   padding: 1rem;
-  background: #e9eddf;
+  background: var(--sheet);
 }
 .pilot-volumes button,
 .pilot-inputs summary {
@@ -903,5 +913,5 @@ footer a {
 .field-handoff { margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid currentColor; }
 .field-handoff pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 
-.shift-hero .shift-start { background: #e7eee7; color: #233c36; }
+.shift-hero .shift-start { background: var(--sheet); color: var(--graphite); }
 #case-download:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; margin-right: .8rem; text-decoration: underline; }

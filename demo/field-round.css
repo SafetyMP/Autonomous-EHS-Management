@@ -1,8 +1,8 @@
 .dock-round {
-  --dock-green: #254c3e;
-  --dock-line: #a2b1a6;
-  color: #233b31;
-  background: #fbfcf8;
+  --dock-ink: var(--graphite);
+  --dock-line: var(--rule);
+  color: var(--graphite);
+  background: #fff;
   border: 1px solid var(--dock-line);
   padding: clamp(0.85rem, 2.8vw, 1.7rem);
   border-radius: 0.35rem;
@@ -27,7 +27,7 @@
   max-width: 76ch;
 }
 .dock-round .case-kicker {
-  color: #3a5946;
+  color: var(--steel);
   margin: 0 0 0.3rem;
 }
 .dock-layout {
@@ -60,16 +60,16 @@
 .dock-walk button,
 .dock-links button {
   padding: 0.38rem 0.7rem;
-  border: 1px solid #5c7667;
+  border: 1px solid #657286;
   border-radius: 0.25rem;
-  color: #233b31;
+  color: var(--graphite);
   background: white;
   cursor: pointer;
 }
 .dock-shifts button[aria-pressed="true"],
 .dock-owner button,
 .dock-walk button {
-  background: var(--dock-green);
+  background: var(--dock-ink);
   color: white;
   font-weight: 650;
 }
@@ -77,8 +77,8 @@
   cursor: default;
 }
 .dock-walk button:disabled {
-  background: #e5eae3;
-  color: #536057;
+  background: var(--sheet);
+  color: var(--steel);
 }
 .dock-field #dock-route-hint {
   margin: 0.65rem 0 0.4rem;
@@ -88,11 +88,11 @@
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  border: 2px solid #63786b;
-  background-color: #e3eade;
+  border: 2px solid #657286;
+  background-color: var(--sheet);
   background-image:
-    linear-gradient(#acbcaa70 1px, transparent 1px),
-    linear-gradient(90deg, #acbcaa70 1px, transparent 1px);
+    linear-gradient(#a6b1bd70 1px, transparent 1px),
+    linear-gradient(90deg, #a6b1bd70 1px, transparent 1px);
   background-size: 14px 14px;
   border-radius: 0.25rem;
 }
@@ -101,8 +101,8 @@
   top: 0;
   left: 5%;
   width: 42%;
-  border-top: 6px dashed #546e5d;
-  color: #304f3a;
+  border-top: 6px dashed #657286;
+  color: var(--graphite);
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -132,10 +132,10 @@
   height: 18%;
   background: repeating-linear-gradient(
     90deg,
-    #a8b89f 0 13px,
-    #d9e1ce 13px 17px
+    #a6b1bd 0 13px,
+    #dae1e8 13px 17px
   );
-  border: 2px solid #909f85;
+  border: 2px solid #8d99ab;
 }
 .dock-round .dock-pin {
   position: absolute;
@@ -145,16 +145,16 @@
   text-align: left;
   line-height: 1.1;
   font-size: 0.91rem;
-  border: 2px solid var(--dock-green);
+  border: 2px solid var(--dock-ink);
   border-radius: 0.25rem;
-  background: #fffcf2;
-  color: #213c2e;
+  background: #fff;
+  color: var(--graphite);
   padding: 0.45rem 0.55rem;
   cursor: pointer;
-  box-shadow: 2px 2px 0 #95a891;
+  box-shadow: 2px 2px 0 #8d99ab;
 }
 .dock-pin b {
-  background: var(--dock-green);
+  background: var(--dock-ink);
   color: white;
   border-radius: 50%;
   width: 1.5rem;
@@ -168,12 +168,12 @@
   margin-top: 0.18rem;
 }
 .dock-round .dock-pin[aria-pressed="true"] {
-  background: #ffda78;
+  background: var(--marking);
 }
 .dock-round .dock-pin:disabled {
   border-style: dashed;
-  color: #475348;
-  background: #eaece4;
+  color: var(--steel);
+  background: var(--sheet);
   box-shadow: none;
 }
 .dock-pin-crossing {
@@ -206,8 +206,8 @@
 }
 .dock-notebook {
   padding: 1rem;
-  background: #f1f4e9;
-  border-left: 3px solid #749075;
+  background: var(--sheet);
+  border-left: 3px solid var(--signal);
 }
 .dock-entries {
   padding: 0;
@@ -220,7 +220,7 @@
 .dock-entries small,
 .dock-receipt small {
   display: block;
-  color: #3d5745;
+  color: var(--steel);
 }
 .dock-entries p {
   margin: 0.3rem 0 0;
@@ -237,15 +237,15 @@
 }
 .dock-owner select {
   max-width: 100%;
-  color: #243c30;
+  color: var(--graphite);
   padding: 0.3rem;
-  border: 1px solid #66806d;
+  border: 1px solid #657286;
   background: white;
 }
 .dock-receipt {
   margin: 0.8rem 0;
-  border-left: 3px solid #32624b;
-  background: #eaf1e4;
+  border-left: 3px solid var(--signal);
+  background: var(--sheet);
   padding: 0.75rem 1rem;
 }
 .dock-round summary {
