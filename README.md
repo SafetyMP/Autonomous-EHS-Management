@@ -1,26 +1,23 @@
 # Autonomous EHS Management
 
-A self-hosted environmental, health and safety console for teams that investigate incidents and follow corrective actions across shifts.
+A self-hosted Next.js and TypeScript application for recording incidents, assigning corrective actions and reviewing evidence across shifts. Better Auth identifies the user. Organization-scoped tRPC procedures enforce permissions and store records in PostgreSQL through Drizzle. People decide whether to verify a repair. Optional AI can draft wording.
 
-Give one person responsibility for following a repair across shift changes. The work order records what maintenance installed. Operators report what they saw. A human reviewer needs both accounts and a named person to resolve disagreements before judging whether the fix worked.
+**[Try the shift handoff business demo](https://safetymp.github.io/Autonomous-EHS-Management/)** · The separate [Pages simulation](demo/) uses fictional records in browser memory. Compare missed calls, repeat requests and pilot costs without signing in or changing application data.
 
-[SafetyMP · Why two signatures can leave a repair in doubt](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/ehs.md) follows a conveyor repair from an idle line to a loaded run. Compare the same cases in EHS and your tracker. Count missing accounts, repeat requests and unresolved questions alongside staff time.
+## Trace a corrective action
 
-[Run the shift desk](https://safetymp.github.io/Autonomous-EHS-Management/) · [Compare workloads as a manager](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?benchmark=yes) · [Documentation](docs/README.md)
+| Layer | Start here |
+| --- | --- |
+| Interface | [Dashboard](src/app/dashboard/) and [corrective action register](src/app/dashboard/capa/page.tsx) |
+| API | [Router registry](src/server/trpc/root.ts), [incident intake](src/server/trpc/routers/incident.ts) and [corrective actions](src/server/trpc/routers/capa.ts) |
+| State | [Transition rules](src/lib/workflow/capaTransitions.ts), [shift history](src/server/trpc/routers/shiftReview.ts) and [database schema](src/server/db/schema.ts) |
+| Tests | [Verification and audit writes](tests/integration/trpc/capa-verification.test.ts) and [PostgreSQL integration](tests/integration/trpc/capa-postgres.test.ts) |
 
-[![Synthetic exercise showing the shift coordinator comparing the two crews’ accounts before making the first handoff](demo/assets/ehs-workspace-preview.jpg)](https://safetymp.github.io/Autonomous-EHS-Management/)
+During verification, the server locks the action before reading its shift history. The app and the simulation share the [entry count check](demo/revision-review.mjs). A stale count stops the write. A matching count establishes freshness only. [Shift records are optional](docs/workflows/shift-evidence.md).
 
-## Decide whether it fits
+## Run the application locally
 
-- **Shift leads** can compare three handoffs with a simple checklist. Each choice shows who would get an extra request and what would go unassigned. Check whether Val answered the disputed entry, then see if Alex can review again. Use **Technical** to test a stale draft against the latest shift record. The [browser exercise](docs/github-pages-demo.md) uses fixed, fictional records. It sends nothing.
-- **Operations leaders** can [test pilot costs](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?pilot=yes) using their own assumptions. If a shared tracker already separates revisions and unresolved concerns, compare handling time and operating cost before switching.
-- **Reviewers** can [work with saved records](docs/shift-evidence.md) in the full application. PostgreSQL retains the condition behind each observation. A change during verification stops a stale save. People decide what to close. Optional AI can suggest wording.
-
-Check [module maturity](docs/module-maturity.md) and [reporting limits](docs/regulatory/COMPLIANCE.md) before a pilot. The application makes no certification or agency filing determination.
-
-## Run the demo
-
-For the full local application, use Node.js 22, npm 10.9.2 and Docker with Compose.
+Use Node.js 22, npm 10.9.2 and Docker with Compose.
 
 ```sh
 git clone https://github.com/SafetyMP/Autonomous-EHS-Management.git
@@ -29,19 +26,21 @@ npm ci
 cp .env.demo.example .env.local
 ```
 
-In `.env.local`, set a unique `BETTER_AUTH_SECRET` of at least 32 characters and change `DEMO_ADMIN_PASSWORD`. Keep `DATABASE_USE_PG=1` and the database at `127.0.0.1:5433`. Read the [upgrade guide](docs/runbooks/postgres-upgrade.md) before reusing an existing database.
+In `.env.local`, set a unique `BETTER_AUTH_SECRET` of at least 32 characters and change `DEMO_ADMIN_PASSWORD`. Keep `DATABASE_USE_PG=1` and the local database at `127.0.0.1:5433`. Read the [upgrade guide](docs/runbooks/postgres-upgrade.md) before reusing a database.
 
 ```sh
 npm run demo:up
 npm run dev
 ```
 
-[Sign in locally](http://localhost:3000/sign-in) with **Try demo admin**. To stop, press Ctrl+C and run `docker compose -f docker-compose.demo.yml stop`. Keep demo mode off in production.
+`demo:up` starts PostgreSQL, migrates it and seeds local accounts. Choose **Try demo admin** at [local sign-in](http://localhost:3000/sign-in). Stop the server with Ctrl+C, then run `docker compose -f docker-compose.demo.yml stop`. Disable demo mode in production.
 
-[Self-hosting](docs/self-host-quickstart.md) · [Releases](https://github.com/SafetyMP/Autonomous-EHS-Management/releases) · [Container](https://github.com/SafetyMP/Autonomous-EHS-Management/pkgs/container/autonomous-ehs-management%2Fehs-web)
+## Test and contribute
 
-## Contribute
+- Run `npm run verify` for ESLint, TypeScript and Vitest. [Database and browser tests](docs/qa/README.md) need additional setup.
+- For [Pages](docs/engineering/github-pages-demo.md), install Chromium with `npx playwright install chromium` and run `npx playwright test --config playwright.demo.config.ts`.
+- Read the [architecture](docs/engineering/architecture-map.md), [contributor guide](.github/CONTRIBUTING.md) and [repository rules](AGENTS.md).
 
-Read the [contributor guide](.github/CONTRIBUTING.md) and [repository rules](AGENTS.md). Run `npm run verify` for lint, types and tests. For the separate static demo, install Chromium with `npx playwright install chromium` and run `npx playwright test --config playwright.demo.config.ts`.
+Check [module maturity](docs/module-maturity.md) and [reporting limits](docs/regulatory/COMPLIANCE.md) before deployment. The application makes no certification or agency filing determination.
 
-[Support](.github/SUPPORT.md) · [Report a vulnerability](SECURITY.md) · [Apache 2.0](LICENSE) · [SafetyMP portfolio](https://github.com/SafetyMP/SafetyMP)
+[Documentation](docs/README.md) · [Self-hosting](docs/runbooks/self-host-quickstart.md) · [Releases](https://github.com/SafetyMP/Autonomous-EHS-Management/releases) · [Container](https://github.com/SafetyMP/Autonomous-EHS-Management/pkgs/container/autonomous-ehs-management%2Fehs-web) · [Support](.github/SUPPORT.md) · [Security](SECURITY.md) · [Apache 2.0](LICENSE)

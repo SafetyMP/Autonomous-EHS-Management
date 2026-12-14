@@ -1,20 +1,16 @@
 # Autonomous EHS documentation
 
-[Project overview](../README.md) · [Public walkthrough](https://safetymp.github.io/Autonomous-EHS-Management/) · [Local installation](../README.md#run-the-demo) · [Support](../.github/SUPPORT.md)
+[Local setup](../README.md#run-the-application-locally) · [Engineering](engineering/README.md) · [Console workflows](workflows/README.md) · [Operations](runbooks/README.md) · [Testing](qa/README.md) · [Support](../.github/SUPPORT.md)
 
-## Choose a starting point
-
-The public demo lets you rehearse decisions on fixed records. Use a local installation to create records or test permissions.
+## Start with the application
 
 | Task | Start with | Then check |
 | --- | --- | --- |
-| Decide whether to fund a pilot | [Compare the handoff workload](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?benchmark=yes) | [Estimate pilot costs](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?pilot=yes) |
-| Run a shift review | [Shift desk](https://safetymp.github.io/Autonomous-EHS-Management/) | [Save observations in the full application](shift-evidence.md) |
-| Investigate an incident and assign a corrective action | [Console manual](user-manual-ehs-console.md) | [Approval workflow](workflows/approval-workflow.md) |
-| Evaluate the software | [Demo scope](github-pages-demo.md) | [Module maturity](module-maturity.md) and [pilot planning](#plan-a-pilot) |
-| Install the application | [Self-hosting guide](self-host-quickstart.md) | [Database upgrades](runbooks/postgres-upgrade.md) and [runbooks](runbooks/README.md) |
+| Contribute a change | [Contributor guide](../.github/CONTRIBUTING.md) | [Codebase layout](engineering/codebase-layout.md) and [architecture](engineering/architecture-map.md) |
+| Install the application | [Self-hosting guide](runbooks/self-host-quickstart.md) | [Database upgrades](runbooks/postgres-upgrade.md) |
+| Investigate an incident and assign a corrective action | [Console manual](workflows/user-manual-ehs-console.md) | [Approval workflow](workflows/approval-workflow.md) and [shift evidence](workflows/shift-evidence.md) |
 | Review data handling | [Compliance](regulatory/COMPLIANCE.md) | [Data subject requests](regulatory/DSAR_PROCESS.md) and [retention inventory](qa/retention-class-inventory.md) |
-| Contribute a change | [Contributor guide](../.github/CONTRIBUTING.md) | [Codebase layout](engineering/codebase-layout.md) and [tests](qa/README.md) |
+| Assess a deployment | [Module maturity](module-maturity.md) | [Reporting limits](regulatory/regulatory-posture-boundary.md) and [pilot planning](#plan-a-pilot) |
 
 ## Understand the application
 
@@ -34,6 +30,8 @@ The public demo lets you rehearse decisions on fixed records. Use a local instal
 | Security | [Private reporting](../SECURITY.md) · [Threat model](../specs/threat-model.yaml) · [Audit logs](runbooks/audit-log-governance.md) |
 
 ## Plan a pilot
+
+The [public shift exercise](https://safetymp.github.io/Autonomous-EHS-Management/) runs on fictional records. Read [SafetyMP’s case for following a repair beyond two signatures](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/ehs.md) and the [simulation guide](engineering/github-pages-demo.md). The [workload comparison](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?benchmark=yes) and [cost worksheet](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?pilot=yes) illustrate the assumptions to measure locally.
 
 1. Choose a workflow from the [pilot workbook](evaluation/procurement-readiness.md). Compare the [module assessment](evaluation/portco-module-value-assessment.md) with the [pilot scope](qa/portco-tier1-pilot-scope.md) and [synthetic cases](case-studies/).
 2. Check [integration coverage](evaluation/procurement-integrations-appendix.md), [deferred connectors](roadmap/portco-deferred-connectors.md) and [adoption blockers](evaluation/barrier-resolution-playbook.md).

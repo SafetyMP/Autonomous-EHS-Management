@@ -30,7 +30,7 @@ The live public read-only walkthrough is [safetymp.github.io/Autonomous-EHS-Mana
 
 ## Public walkthrough hosting
 
-The static public demo lives in `demo/` and deploys through [`.github/workflows/pages-demo.yml`](../../.github/workflows/pages-demo.yml). In repository **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**. The live URL is [safetymp.github.io/Autonomous-EHS-Management/](https://safetymp.github.io/Autonomous-EHS-Management/). For updates, verify both the successful deployment and rendered navigation, filters, and incident-to-action links. See [GitHub Pages demo setup](../github-pages-demo.md).
+The static public demo lives in `demo/` and deploys through [`.github/workflows/pages-demo.yml`](../../.github/workflows/pages-demo.yml). In repository **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**. The live URL is [safetymp.github.io/Autonomous-EHS-Management/](https://safetymp.github.io/Autonomous-EHS-Management/). For updates, verify both the successful deployment and rendered navigation, filters, and incident-to-action links. See [GitHub Pages demo setup](github-pages-demo.md).
 
 Pages does not replace the full application package or its CI gates. The authenticated Next.js/PostgreSQL app retains the Docker/GHCR and controlled-promotion paths below. Vercel instructions describe an optional full-app deployment only. Git auto-deployment is disabled and manual promotion defaults to skipping Vercel. Remote retirement has not been established; further Vercel work is outside the current scope.
 

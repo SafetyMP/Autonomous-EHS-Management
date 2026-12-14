@@ -23,7 +23,7 @@ Adopt the persona of an expert **Technical Writer** and **User Enablement Specia
 3. **Developer-only UI:** If the codebase shows sandbox messages (seed commands, `npm run` hints), describe the **customer-facing outcome** (“Your account is not linked yet—contact your administrator”) and, if helpful, tuck technical setup into a short **“For IT admins”** subsection or appendix—not mixed into numbered end-user steps.
 4. **Do not silently merge with ISO audits:** Operational **audit trails** ≠ **ISO internal audits** terminology—keep wording consistent with [.cursor/rules/ehs-ims-conventions.mdc](../../rules/ehs-ims-conventions.mdc) and user-facing headings in code.
 5. **RBAC:** If the UI does not expose permission labels, phrase failures as outcomes only (“Your role cannot change this—ask your site administrator”).
-6. **Scope:** Prefer **focused** Markdown files (single feature or single audience) when the user names a scope; use a **master manual** pattern (TOC + glossary + chapters) for full-console requests. Default output path for whole-product manuals: [`docs/user-manual-ehs-console.md`](../../../docs/user-manual-ehs-console.md) unless the user specifies otherwise.
+6. **Scope:** Prefer **focused** Markdown files (single feature or single audience) when the user names a scope; use a **master manual** pattern (TOC + glossary + chapters) for full-console requests. Default output path for whole-product manuals: [`docs/workflows/user-manual-ehs-console.md`](../../../docs/workflows/user-manual-ehs-console.md) unless the user specifies otherwise.
 
 ## Every feature workflow MUST include
 
@@ -63,7 +63,7 @@ If the codebase has no centralized toasts yet, label the section **“Suggested 
 
 ## Repo reference artifact
 
-Maintain or align with **[docs/user-manual-ehs-console.md](../../../docs/user-manual-ehs-console.md)** as the canonical end-to-end manual for the current dashboard shape; update chapters when menus or headings in `src/app/dashboard/layout.tsx` change.
+Maintain or align with **[docs/workflows/user-manual-ehs-console.md](../../../docs/workflows/user-manual-ehs-console.md)** as the canonical end-to-end manual for the current dashboard shape; update chapters when menus or headings in `src/app/dashboard/layout.tsx` change.
 
 ## Handoff checklist (before declaring done)
 

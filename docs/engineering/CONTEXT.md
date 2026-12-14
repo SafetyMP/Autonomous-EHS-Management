@@ -7,7 +7,7 @@
 There are two distinct deliverables:
 
 - **Full application:** Next.js in `src/`, Better Auth, server-side RBAC, PostgreSQL, migrations, and optional integrations. Distributed as source releases and a GHCR container for operator-managed deployment.
-- **Public walkthrough:** static `demo/` files deployed to [GitHub Pages](https://safetymp.github.io/Autonomous-EHS-Management/), with synthetic read-only examples. It has no application backend, authentication, or operational persistence. See [demo scope](../github-pages-demo.md).
+- **Public walkthrough:** static `demo/` files deployed to [GitHub Pages](https://safetymp.github.io/Autonomous-EHS-Management/), with synthetic read-only examples. It has no application backend, authentication, or operational persistence. See [demo scope](github-pages-demo.md).
 
 **Naming / “autonomous”:** deterministic program automation (scheduled escalation paths, integrations, outbox replay) plus human-validated assistive AI. People retain approval and closure authority. No certification, automatic regulatory judgment, or agency filing capability is implied. The former Vercel public demo is deprecated; it is not the supported public walkthrough.
 
@@ -15,7 +15,7 @@ There are two distinct deliverables:
 
 1. [README.md](../../README.md) for product scope and setup; [AGENTS.md](../../AGENTS.md) for contributor and agent verification requirements.
 2. This file for boundaries and source entry points; [docs/engineering/codebase-layout.md](codebase-layout.md) for the directory map.
-3. Retrieve the relevant material from [docs/README.md](../README.md) for the task. Start with [workflow depth](../workflows/workflow-depth.md) and [approval workflow](../workflows/approval-workflow.md) for incident/CAPA changes, or [architecture](architecture-map.md) and [self-hosting](../self-host-quickstart.md) for deployment work.
+3. Retrieve the relevant material from [docs/README.md](../README.md) for the task. Start with [workflow depth](../workflows/workflow-depth.md) and [approval workflow](../workflows/approval-workflow.md) for incident/CAPA changes, or [architecture](architecture-map.md) and [self-hosting](../runbooks/self-host-quickstart.md) for deployment work.
 4. For compliance or retention changes, read [docs/regulatory/COMPLIANCE.md](../regulatory/COMPLIANCE.md) and [contribution requirements](../../.github/CONTRIBUTING.md). For integration changes, read [the integrations appendix](../evaluation/procurement-integrations-appendix.md).
 
 The repository also carries [Cursor conventions](../../.cursor/rules/ehs-ims-conventions.mdc) and [editor skills](../../.cursor/skills/README.md). They are supporting resources; contributors do not need a specific editor or hosted agent service.
@@ -35,7 +35,7 @@ The repository also carries [Cursor conventions](../../.cursor/rules/ehs-ims-con
 | Authentication | Better Auth | Preserve session shape, cookie policy, and server authorization checks. |
 | Validation | Zod and typed environment configuration | Validate at trust boundaries in existing server patterns. |
 | Client cache | TanStack Query | Invalidate affected queries after successful mutations. |
-| Rate limiting | Upstash Redis and rate limit helpers | Preserve protected tRPC and Context Sync budgets; use [deployment requirements](../self-host-quickstart.md). |
+| Rate limiting | Upstash Redis and rate limit helpers | Preserve protected tRPC and Context Sync budgets; use [deployment requirements](../runbooks/self-host-quickstart.md). |
 | Verification | ESLint, TypeScript, Vitest, Playwright | Full application and static demo have separate browser configurations. |
 | Public walkthrough | Static HTML, CSS, JavaScript | Publish only `demo/`; no database, secrets, or API connections. |
 
@@ -162,7 +162,7 @@ Do not weaken smoke tests in `tests/e2e/smoke/` to green CI.
 ## Modular work guidance for coding agents
 
 - Touch **one router file** plus **matching UI route** unless cross-cutting infra.
-- **Corporate dashboard:** Shared navigation groups Overview, Actions & approvals, Incidents & observations, Audits & inspections, Programs & risks, and Reports & evidence, with Administration separate. Preserve existing routes, permission filters, and incident-to-CAPA continuity. Reuse [`dashboard/` primitives](../../src/components/dashboard/) and [theme tokens](../../src/app/globals.css); navigation lives in [`dashboard-nav-links.ts`](../../src/lib/dashboard-nav-links.ts) and [`dashboard-nav-filter.ts`](../../src/lib/dashboard-nav-filter.ts). Update the [user manual](../user-manual-ehs-console.md) when routes or labels change. Earlier Calm Focus / Today / Capture / Decide / Prove reports describe a historical navigation design, not the current information architecture.
+- **Corporate dashboard:** Shared navigation groups Overview, Actions & approvals, Incidents & observations, Audits & inspections, Programs & risks, and Reports & evidence, with Administration separate. Preserve existing routes, permission filters, and incident-to-CAPA continuity. Reuse [`dashboard/` primitives](../../src/components/dashboard/) and [theme tokens](../../src/app/globals.css); navigation lives in [`dashboard-nav-links.ts`](../../src/lib/dashboard-nav-links.ts) and [`dashboard-nav-filter.ts`](../../src/lib/dashboard-nav-filter.ts). Update the [user manual](../workflows/user-manual-ehs-console.md) when routes or labels change. Earlier Calm Focus / Today / Capture / Decide / Prove reports describe a historical navigation design, not the current information architecture.
 - **Static walkthrough:** Keep `demo/` synthetic and read-only. Validate navigation, responsive behavior, and accessibility with [`playwright.demo.config.ts`](../../playwright.demo.config.ts); never weaken application auth or permissions to support the walkthrough.
 - **Planning IMS**: Extend [`src/server/trpc/routers/planning/`](../../src/server/trpc/routers/planning/) (sub-router file + [`index.ts`](../../src/server/trpc/routers/planning/index.ts) registration) rather than stuffing unrelated domains into `planning`.
 - Prefer **pure helpers** (`src/lib/workflow/*.ts`) for transition tables — keep procedures thin delegates.

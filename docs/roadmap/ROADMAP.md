@@ -7,8 +7,8 @@ The full application remains a self-hosted package. The [GitHub Pages walkthroug
 ## Shipped recently
 
 - **Corporate navigation and overview:** work grouped by EHS domain, with attention and site context visible from the overview. Existing routes, permissions, and workflow authority remain in the full application.
-- **Incident-to-corrective-action journey:** clearer context and navigation between an incident, its linked CAPAs, and human review steps. See the [user manual](../user-manual-ehs-console.md) and [workflow depth](../workflows/workflow-depth.md).
-- **Separate public walkthrough and deployable package:** static GitHub Pages examples alongside source releases and the authenticated PostgreSQL application distributed through GHCR. See [demo scope](../github-pages-demo.md) and [self-hosting](../self-host-quickstart.md).
+- **Incident-to-corrective-action journey:** clearer context and navigation between an incident, its linked CAPAs, and human review steps. See the [user manual](../workflows/user-manual-ehs-console.md) and [workflow depth](../workflows/workflow-depth.md).
+- **Separate public walkthrough and deployable package:** static GitHub Pages examples alongside source releases and the authenticated PostgreSQL application distributed through GHCR. See [demo scope](../engineering/github-pages-demo.md) and [self-hosting](../runbooks/self-host-quickstart.md).
 
 ### Earlier package capabilities
 

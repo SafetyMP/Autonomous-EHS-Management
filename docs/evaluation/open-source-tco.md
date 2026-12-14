@@ -17,13 +17,13 @@ Autonomous EHS is positioned as a **long-lived OSS product**, not a throwaway de
 
 Autonomous EHS optimizes for **tenant-owned infrastructure** and **predictable ops cost**:
 
-- **Application:** self-host the [full Docker/GHCR application](../self-host-quickstart.md), or choose an optional managed infrastructure provider with your Postgres bill separated from per-user SaaS markup.
+- **Application:** self-host the [full Docker/GHCR application](../runbooks/self-host-quickstart.md), or choose an optional managed infrastructure provider with your Postgres bill separated from per-user SaaS markup.
 - **Data:** PostgreSQL is the **system of record** — warehouse and BI tools read your database or exports; you are not locked into a vendor’s reporting SKU for basic program metrics.
 - **AI (optional):** proposals go through **permission-gated** procedures and **Zod** validation; smaller models and optional **local / VPC** intake paths reduce inference spend vs “always GPT-4” defaults (see [`docs/workflows/ai-governed-intake.md`](../workflows/ai-governed-intake.md)).
 
 This is **not** “free forever with zero ops”: you still fund compute, backups, monitoring, IAM, and support for the people using the system.
 
-The [public read-only walkthrough](../github-pages-demo.md) is a separate static artifact with synthetic data. Its hosting does not provide or price the operational application.
+The [public read-only walkthrough](../engineering/github-pages-demo.md) is a separate static artifact with synthetic data. Its hosting does not provide or price the operational application.
 
 ## Illustrative seat-cost comparison (inspection-first SaaS)
 
@@ -42,4 +42,4 @@ Numbers are **order-of-magnitude** only: real invoices include tax, bundles, ent
 - Prefer **Autonomous EHS** when you need **one auditable chain** from event → investigation/CAPA → evidence, **RBAC** aligned to roles, **retention / legal hold** hooks, and **data residency** under your cloud account.
 - Prefer **template-first inspection apps** when the primary win is **checklist digitization** and **guaranteed mobile polish** on day one with minimal internal IT.
 
-For pilot framing and ROI language, use [`docs/evaluation/procurement-readiness.md`](procurement-readiness.md). **Self-host path:** [`docs/self-host-quickstart.md`](../self-host-quickstart.md). **Project governance:** [`docs/engineering/GOVERNANCE.md`](../engineering/GOVERNANCE.md).
+For pilot framing and ROI language, use [`docs/evaluation/procurement-readiness.md`](procurement-readiness.md). **Self-host path:** [`docs/runbooks/self-host-quickstart.md`](../runbooks/self-host-quickstart.md). **Project governance:** [`docs/engineering/GOVERNANCE.md`](../engineering/GOVERNANCE.md).

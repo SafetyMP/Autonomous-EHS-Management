@@ -2,7 +2,7 @@
 
 Autonomous EHS is self-hosted environmental, health and safety software for corporate teams. Its core journey connects an incident to assigned corrective and preventive actions (CAPA), evidence, and human verification. Authentication, organization boundaries, role-based permissions, and workflow approvals belong to the deployable application.
 
-The [GitHub Pages walkthrough](https://safetymp.github.io/Autonomous-EHS-Management/) is a separate static artifact with synthetic, read-only records. It does not run the application backend, sign users in, or store operational records. See the [publication guide](../github-pages-demo.md) and [self-host quickstart](../self-host-quickstart.md).
+The [GitHub Pages walkthrough](https://safetymp.github.io/Autonomous-EHS-Management/) is a separate static artifact with synthetic, read-only records. It does not run the application backend, sign users in, or store operational records. See the [publication guide](github-pages-demo.md) and [self-host quickstart](../runbooks/self-host-quickstart.md).
 
 ## Sources of truth
 

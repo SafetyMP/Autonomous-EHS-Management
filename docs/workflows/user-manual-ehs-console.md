@@ -2,11 +2,11 @@
 
 Welcome to **EHS Console**—the signed-in experience for **Autonomous EHS**, an integrated management system (IMS) for health, safety, and environment programs. This guide helps corporate EHS users, safety managers, and field workers find and complete their work.
 
-This manual describes the **full authenticated application**. The [public read-only walkthrough](https://safetymp.github.io/Autonomous-EHS-Management/) uses synthetic examples and has no sign-in, record editing, approvals, or uploads. Deploy the application with the [self-host guide](./self-host-quickstart.md) to use operational workflows.
+This manual describes the **full authenticated application**. The [public read-only walkthrough](https://safetymp.github.io/Autonomous-EHS-Management/) uses synthetic examples and has no sign-in, record editing, approvals, or uploads. Deploy the application with the [self-host guide](../runbooks/self-host-quickstart.md) to use operational workflows.
 
 **Naming:** **Autonomous EHS** is the product and repo name; **EHS Console** is what you see after sign-in. **Autonomous** means scheduled reminders, escalations, and optional field outbox replay—not automatic approval of incidents or CAPAs.
 
-**Navigation revision (2026-11-14):** This guide describes the corporate redesign in [ADR-UX-008](./adr/ADR-UX-008-corporate-navigation.md). Its work-area names supersede **Today / Capture / Decide / Prove** and the older secondary groups. Existing route URLs, permissions, and record workflows remain unchanged; this documentation does not claim customer usability validation.
+**Navigation revision (2026-11-14):** This guide describes the corporate redesign in [ADR-UX-008](../adr/ADR-UX-008-corporate-navigation.md). Its work-area names supersede **Today / Capture / Decide / Prove** and the older secondary groups. Existing route URLs, permissions, and record workflows remain unchanged; this documentation does not claim customer usability validation.
 
 ---
 
@@ -187,7 +187,7 @@ The header identifies one organization at a time. It does not combine records ac
 
 ## Moving around the app
 
-The sidebar on wide screens and **Menu** drawer on phones expose six named work areas, with **Administration** separate. Open a work area to see its destinations. The area containing the current page opens automatically, and the current destination is highlighted. Labels below match [`src/lib/dashboard-nav-links.ts`](../src/lib/dashboard-nav-links.ts).
+The sidebar on wide screens and **Menu** drawer on phones expose six named work areas, with **Administration** separate. Open a work area to see its destinations. The area containing the current page opens automatically, and the current destination is highlighted. Labels below match [`src/lib/dashboard-nav-links.ts`](../../src/lib/dashboard-nav-links.ts).
 
 | Work area | Destinations (in menu order) |
 |-----------|------------------------------|
@@ -650,19 +650,19 @@ Empty registry: **No corrective actions yet.**
 
 Page: **`/dashboard/heat-program`** under **Programs & risks**.
 
-Appendix I–aligned self-audit checklist and optional heat-condition logs for OSHA Heat NEP inspection readiness (CPL 03-00-024 effective **2026-04-10**). **Programme aid only** — not a federal heat standard or Cal/OSHA compliance engine. See [regulatory/heat-nep-cpl-03-00-024.md](./regulatory/heat-nep-cpl-03-00-024.md).
+Appendix I–aligned self-audit checklist and optional heat-condition logs for OSHA Heat NEP inspection readiness (CPL 03-00-024 effective **2026-04-10**). **Programme aid only** — not a federal heat standard or Cal/OSHA compliance engine. See [regulatory/heat-nep-cpl-03-00-024.md](../regulatory/heat-nep-cpl-03-00-024.md).
 
 ## Chemical inventory
 
 Page: **`/dashboard/chemicals`** under **Programs & risks**.
 
-Plumbing-maturity programme register for chemicals, SDS references, HCS 2024 / EPCRA 2027 hazard class+category rows, and inventory snapshots. **Not** Tier2 Submit or EPA e-filing. See [regulatory/epcra-hazard-categories-2027.md](./regulatory/epcra-hazard-categories-2027.md).
+Plumbing-maturity programme register for chemicals, SDS references, HCS 2024 / EPCRA 2027 hazard class+category rows, and inventory snapshots. **Not** Tier2 Submit or EPA e-filing. See [regulatory/epcra-hazard-categories-2027.md](../regulatory/epcra-hazard-categories-2027.md).
 
 ## Environment
 
 Page heading: Environment (ISO 14001:2026-style).
 
-This page mixes four ideas: registers (aspects, obligations), searchable ingested excerpts, AI draft assist, edits. Surfaces include climate/biodiversity relevance and lifecycle perspective fields as **ISO 14001:2026 transition programme aids** (not CB certification). Regulatory **air / water / waste permit** registers with renewal windows stay under **[Environmental permits](#environmental-permits)**—not here. See [regulatory/iso-14001-2026-transition.md](./regulatory/iso-14001-2026-transition.md).
+This page mixes four ideas: registers (aspects, obligations), searchable ingested excerpts, AI draft assist, edits. Surfaces include climate/biodiversity relevance and lifecycle perspective fields as **ISO 14001:2026 transition programme aids** (not CB certification). Regulatory **air / water / waste permit** registers with renewal windows stay under **[Environmental permits](#environmental-permits)**—not here. See [regulatory/iso-14001-2026-transition.md](../regulatory/iso-14001-2026-transition.md).
 
 ### SOP — Add an environmental aspect
 
@@ -1048,7 +1048,7 @@ See also [Your work](#your-work) on the command center.
 
 ## Program register
 
-Program registers are grouped under **Programs & risks**, with assurance and management review under **Audits & inspections**. Source of truth for menu labels: [`src/lib/dashboard-nav-links.ts`](../src/lib/dashboard-nav-links.ts).
+Program registers are grouped under **Programs & risks**, with assurance and management review under **Audits & inspections**. Source of truth for menu labels: [`src/lib/dashboard-nav-links.ts`](../../src/lib/dashboard-nav-links.ts).
 
 ### Program overview (`/dashboard/program`)
 
@@ -1146,8 +1146,8 @@ Identity administrators, integration engineers, anyone granted **integration:rea
 ### SOP — Check status
 
 1. Open **Integrations**. Heading **Integrations**. Intro text explains events are readable with **`integration:read`** and points to NDJSON warehouse export—the following paragraphs list inbound URLs, bearer secrets, and doc paths for administrators.
-2. **PortCo identity (SCIM & OIDC JIT)** — when your role includes org admin controls, configure **SCIM 2.0** bearer tokens and **group→role mappings**, or **OIDC JIT claim rules** for multi-entity portfolios. Rotate tokens when counsel or IdP policy requires it. Engineering detail: [OIDC_JIT_PROVISIONING.md](runbooks/OIDC_JIT_PROVISIONING.md), [hris-portco-integration-playbook.md](./roadmap/hris-portco-integration-playbook.md).
-3. **HRIS platform & roster drift** — copy the **inbound URL** and **bearer secret** for iPaaS connectors; pick connector presets (Workday, ADP, BambooHR) when shown. Review **Roster drift** rows after nightly reconciliation; use **Reconcile now** when your runbook calls for manual follow-up. Connector runbooks: [docs/runbooks/](./runbooks/).
+2. **PortCo identity (SCIM & OIDC JIT)** — when your role includes org admin controls, configure **SCIM 2.0** bearer tokens and **group→role mappings**, or **OIDC JIT claim rules** for multi-entity portfolios. Rotate tokens when counsel or IdP policy requires it. Engineering detail: [OIDC_JIT_PROVISIONING.md](../runbooks/OIDC_JIT_PROVISIONING.md), [hris-portco-integration-playbook.md](../roadmap/hris-portco-integration-playbook.md).
+3. **HRIS platform & roster drift** — copy the **inbound URL** and **bearer secret** for iPaaS connectors; pick connector presets (Workday, ADP, BambooHR) when shown. Review **Roster drift** rows after nightly reconciliation; use **Reconcile now** when your runbook calls for manual follow-up. Connector runbooks: [docs/runbooks/](../runbooks/).
 4. **Download NDJSON (500 newest)** gathers a downloadable slice once data returns (shows **Preparing export…** while running).
 5. **Connector field mapping (operator notes)** stores JSON mapping drafts per connector; pick **Connector** from the drop-down list, edit the textarea JSON, tap **Save mapping** (**Saving…** while storing).
 6. **Operational webhooks (org admin)** appears when permitted—under **Subscribe to** tick the operational event codes your stack needs, submit **Add webhook** (**Creating…** while busy), then manage listed endpoints with **Disable**, **Enable**, or **Delete**.
@@ -1158,7 +1158,7 @@ Command center may spotlight **Integration backlog (*N* failed)** with shortcuts
 
 ### Context Sync (org administrators)
 
-Separate from **Organization context (ISO 4)** above. When your role includes org admin controls, the **Context Sync (org admin)** panel on this page enables **governed REST read access** for IDE and agent tooling (`/api/contextsync/*`)—tenant opt-in, rate limits, and audit expectations apply. This is **not** a customer MCP server and **not** ISO scope editing. Engineering details: [procurement-integrations-appendix.md](evaluation/procurement-integrations-appendix.md).
+Separate from **Organization context (ISO 4)** above. When your role includes org admin controls, the **Context Sync (org admin)** panel on this page enables **governed REST read access** for IDE and agent tooling (`/api/contextsync/*`)—tenant opt-in, rate limits, and audit expectations apply. This is **not** a customer MCP server and **not** ISO scope editing. Engineering details: [procurement-integrations-appendix.md](../evaluation/procurement-integrations-appendix.md).
 
 ### What if things go wrong?
 
@@ -1406,9 +1406,9 @@ Topics end users normally should **not** need:
 2. **Sign-up hint text:** The sign-up page may mention running local seed commands during lab builds. Production should route through central account lifecycle.
 3. **“No organization membership” engineering panel:** Replace or hide technical instructions in customer-facing builds; keep a support runbook entry mapping symptoms to membership provisioning.
 4. **Installable web prompt:** The `beforeinstallprompt` hook is Chromium-oriented; Safari users often see no install banner—expected. Copy must stay progressive-web / home-screen shortcut language (not native store).
-5. **Field outbox / offline queue:** When `NEXT_PUBLIC_FIELD_OUTBOX=1`, the durable **Offline sync queue** status region on the dashboard (not a toast alone) shows pending/failed items, Retry, Remove from device, IndexedDB device-loss honesty, and photos-not-queued. Flag off → no offline-queue advertising. Engineering detail: [offline-field-outbox.md](workflows/offline-field-outbox.md).
-6. **Integrations & audit exports:** Inbound secrets, SCIM bearer tokens, OIDC JIT rules, queue toggles (`PG_BOSS_ENABLED`), connector JSON, roster reconciliation cron, and webhook signatures are documented under [integration-connector-mapping.md](integrations/integration-connector-mapping.md), [operational-webhooks.md](integrations/operational-webhooks.md), [hris-portco-integration-playbook.md](./roadmap/hris-portco-integration-playbook.md), and [JOB_QUEUE.md](runbooks/JOB_QUEUE.md)—keep those aligned when the **Integrations** or **System audit trail** screens change.
-7. **Privacy intakes (DSAR):** The **Privacy** screen may literally cite `docs/regulatory/DSAR_PROCESS.md` in a code font for operators. In this repository that file is [DSAR_PROCESS.md](regulatory/DSAR_PROCESS.md)—for engineering / DPO alignment, not a substitute for your company’s counsel-approved DSAR runbook. Field procedures should point to internal policy, not this path alone.
+5. **Field outbox / offline queue:** When `NEXT_PUBLIC_FIELD_OUTBOX=1`, the durable **Offline sync queue** status region on the dashboard (not a toast alone) shows pending/failed items, Retry, Remove from device, IndexedDB device-loss honesty, and photos-not-queued. Flag off → no offline-queue advertising. Engineering detail: [offline-field-outbox.md](offline-field-outbox.md).
+6. **Integrations & audit exports:** Inbound secrets, SCIM bearer tokens, OIDC JIT rules, queue toggles (`PG_BOSS_ENABLED`), connector JSON, roster reconciliation cron, and webhook signatures are documented under [integration-connector-mapping.md](../integrations/integration-connector-mapping.md), [operational-webhooks.md](../integrations/operational-webhooks.md), [hris-portco-integration-playbook.md](../roadmap/hris-portco-integration-playbook.md), and [JOB_QUEUE.md](../runbooks/JOB_QUEUE.md)—keep those aligned when the **Integrations** or **System audit trail** screens change.
+7. **Privacy intakes (DSAR):** The **Privacy** screen may literally cite `docs/regulatory/DSAR_PROCESS.md` in a code font for operators. In this repository that file is [DSAR_PROCESS.md](../regulatory/DSAR_PROCESS.md)—for engineering / DPO alignment, not a substitute for your company’s counsel-approved DSAR runbook. Field procedures should point to internal policy, not this path alone.
 
 When you modernize UI copy, keep end-user phrasing aligned with Appendix A.
 

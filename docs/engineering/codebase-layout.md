@@ -2,7 +2,7 @@
 
 Where application code lives under [`src/`](../../src/). Pair with [architecture-map.md](architecture-map.md) (behavior) and [docs/engineering/CONTEXT.md](CONTEXT.md) (API map and conventions).
 
-The full application is built from `src/` and packaged by the root `Dockerfile`. The separate [`demo/`](../../demo/) directory contains the public read-only GitHub Pages walkthrough: static HTML/CSS/JavaScript and synthetic fixtures, with no application API or database. See [demo scope](../github-pages-demo.md).
+The full application is built from `src/` and packaged by the root `Dockerfile`. The separate [`demo/`](../../demo/) directory contains the public read-only GitHub Pages walkthrough: static HTML/CSS/JavaScript and synthetic fixtures, with no application API or database. See [demo scope](github-pages-demo.md).
 
 ## Top-level `src/`
 

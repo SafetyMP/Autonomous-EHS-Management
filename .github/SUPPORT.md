@@ -5,8 +5,8 @@ Autonomous EHS Management is self-hosted Apache-2.0 software. The repository pro
 ## Choose the experience
 
 - **Explore the product:** the [GitHub Pages demo](https://safetymp.github.io/Autonomous-EHS-Management/) contains synthetic, read-only examples. It has no login, database, or operational record storage.
-- **Run the full application:** use the [local setup](../README.md#run-the-demo) or [self-hosting guide](../docs/self-host-quickstart.md). Source [releases](https://github.com/SafetyMP/Autonomous-EHS-Management/releases) and the [container package](https://github.com/SafetyMP/Autonomous-EHS-Management/pkgs/container/autonomous-ehs-management%2Fehs-web) are available on GitHub.
-- **Understand a workflow:** start with the [user manual](../docs/user-manual-ehs-console.md), [module maturity](../docs/module-maturity.md), and [documentation index](../docs/README.md).
+- **Run the full application:** use the [local setup](../README.md#run-the-application-locally) or [self-hosting guide](../docs/runbooks/self-host-quickstart.md). Source [releases](https://github.com/SafetyMP/Autonomous-EHS-Management/releases) and the [container package](https://github.com/SafetyMP/Autonomous-EHS-Management/pkgs/container/autonomous-ehs-management%2Fehs-web) are available on GitHub.
+- **Understand a workflow:** start with the [user manual](../docs/workflows/user-manual-ehs-console.md), [module maturity](../docs/module-maturity.md), and [documentation index](../docs/README.md).
 
 The old Vercel public demo is deprecated. Use GitHub Pages for the public walkthrough; use the application package for an authenticated deployment.
 

@@ -1,6 +1,6 @@
 # Review observations after a condition changes
 
-[Try the fictional shift packet](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=revision) · [Set up the application](self-host-quickstart.md) · [Public walkthrough](github-pages-demo.md)
+[Try the fictional shift packet](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=revision) · [Set up the application](../runbooks/self-host-quickstart.md) · [Public walkthrough](../engineering/github-pages-demo.md)
 
 ## Save a shift packet
 
@@ -34,12 +34,12 @@ Shift entry and verification transactions acquire the same action row lock. Unde
 
 Reading requires the existing CAPA read permission. Issuing a condition or adding an observation also requires CAPA update. Resolving a concern and recording a review instead require CAPA approve in addition to read. A demonstration administrator alone cannot both issue a condition and supply its supporting evidence. Use a separate authorized observer account to complete a packet.
 
-The [server](../src/server/trpc/routers/shiftReview.ts) locks the action in its organization, checks the submitted history version and appends a numbered event to the existing PostgreSQL workflow transition table under `capa_shift_review`. It records the audit event in the same transaction. The sequence, authenticated recorder and server time identify the exact prefix reviewed. Reload a stale packet and check its new condition before entering evidence again. A missing recorder or broken sequence prevents replay. There is no new schema or change to CAPA status rules.
+The [server](../../src/server/trpc/routers/shiftReview.ts) locks the action in its organization, checks the submitted history version and appends a numbered event to the existing PostgreSQL workflow transition table under `capa_shift_review`. It records the audit event in the same transaction. The sequence, authenticated recorder and server time identify the exact prefix reviewed. Reload a stale packet and check its new condition before entering evidence again. A missing recorder or broken sequence prevents replay. There is no new schema or change to CAPA status rules.
 
 ## Compare the workflows
 
-The [older draft helper](../demo/effectiveness.mjs) evaluates one supplied packet. Its form clears independence confirmations after edits. The helper alone cannot tell whether resubmitted observations belong to a former condition. The [new evaluator](../demo/revision-review.mjs) uses revision numbers and keeps an action-wide list of open concerns.
+The [older draft helper](../../demo/effectiveness.mjs) evaluates one supplied packet. Its form clears independence confirmations after edits. The helper alone cannot tell whether resubmitted observations belong to a former condition. The [new evaluator](../../demo/revision-review.mjs) uses revision numbers and keeps an action-wide list of open concerns.
 
 Run `npm run test:unit -- tests/unit/revision-review.test.ts` to reproduce the old helper substitution, same-text revision, return to an old condition, late concern, duplicate observation, and separate-reviewer cases. The tracker comparison counts support for each shift on the current revision and reconciles every concern against a resolution ID. It checks all four shift subsets with no concern, an open concern or a resolved concern. A well-maintained tracker can agree with all twelve results.
 
-The [database test](../tests/integration/trpc/capa-postgres.test.ts) uses a disposable seeded PostgreSQL instance in CI. The [browser test](../tests/demo-pages/revision.spec.ts) covers the synthetic workflow. See the [formal model](../formal/README.md#shift-evidence) for its assumptions. Before choosing a tool, compare time, missed concerns and stale observations on the same unseen cases with equivalent tracker fields. Neither the tests nor the model establish a field outcome or time saving.
+The [database test](../../tests/integration/trpc/capa-postgres.test.ts) uses a disposable seeded PostgreSQL instance in CI. The [browser test](../../tests/demo-pages/revision.spec.ts) covers the synthetic workflow. See the [formal model](../../formal/README.md#shift-evidence) for its assumptions. Before choosing a tool, compare time, missed concerns and stale observations on the same unseen cases with equivalent tracker fields. Neither the tests nor the model establish a field outcome or time saving.

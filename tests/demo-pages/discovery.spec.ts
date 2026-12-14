@@ -6,8 +6,8 @@ const repositoryURL = "https://github.com/SafetyMP/Autonomous-EHS-Management";
 const resourceURLs = [
   repositoryURL,
   `${repositoryURL}/releases`,
-  `${repositoryURL}/blob/main/docs/self-host-quickstart.md`,
-  `${repositoryURL}/blob/main/docs/user-manual-ehs-console.md`,
+  `${repositoryURL}/blob/main/docs/runbooks/self-host-quickstart.md`,
+  `${repositoryURL}/blob/main/docs/workflows/user-manual-ehs-console.md`,
   `${repositoryURL}/blob/main/docs/module-maturity.md`,
 ];
 

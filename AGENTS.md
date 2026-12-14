@@ -12,9 +12,9 @@ The current experience centers on a corporate overview and the incident-to-corre
 |---|---|
 | Product scope, local startup, release/package links | [README.md](README.md) |
 | Current documentation and implementation map | [docs/README.md](docs/README.md), [docs/engineering/codebase-layout.md](docs/engineering/codebase-layout.md), [docs/engineering/CONTEXT.md](docs/engineering/CONTEXT.md) |
-| Corporate navigation and user journey | [docs/user-manual-ehs-console.md](docs/user-manual-ehs-console.md), `src/lib/dashboard-nav-links.ts` |
-| Static walkthrough and its deployment | [docs/github-pages-demo.md](docs/github-pages-demo.md), `.github/workflows/pages-demo.yml` |
-| Full application operation | [docs/self-host-quickstart.md](docs/self-host-quickstart.md), [docs/engineering/architecture-map.md](docs/engineering/architecture-map.md) |
+| Corporate navigation and user journey | [docs/workflows/user-manual-ehs-console.md](docs/workflows/user-manual-ehs-console.md), `src/lib/dashboard-nav-links.ts` |
+| Static walkthrough and its deployment | [docs/engineering/github-pages-demo.md](docs/engineering/github-pages-demo.md), `.github/workflows/pages-demo.yml` |
+| Full application operation | [docs/runbooks/self-host-quickstart.md](docs/runbooks/self-host-quickstart.md), [docs/engineering/architecture-map.md](docs/engineering/architecture-map.md) |
 | Vulnerabilities and compliance boundaries | [SECURITY.md](SECURITY.md), [docs/regulatory/COMPLIANCE.md](docs/regulatory/COMPLIANCE.md), [docs/workflows/ai-governed-intake.md](docs/workflows/ai-governed-intake.md) |
 
 Historical factory/site-contract evidence remains in [docs/history/factory-overlay.md](docs/history/factory-overlay.md), `.corp-harness/`, and `_archives/`. Preserve its handoffs, digests, and evidence requirements; it does not activate a corporate harness for ordinary repository work. Dated ADRs, QA dossiers, and screenshots document their recorded revision and are not proof of the current deployment. Use current source and fresh verification for current behavior.
