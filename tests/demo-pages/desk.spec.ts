@@ -136,3 +136,74 @@ test("earlier exercises always offer a direct return to the current desk", async
     await expect(page.getByRole("heading", {level:1})).toHaveText("Who needs a call before handoff?");
   }
 });
+
+for (const width of [390,1280]) {
+  test(`resolve Sam’s dispute, inspect freshness and decide whether to fund the pilot at ${width}px`, async ({page}) => {
+    await page.setViewportSize({width, height:844});
+    const files: string[] = [];
+    page.on("download", file => files.push(file.suggestedFilename()));
+    const check = async () => {
+      await expect(page.locator('a[download], a[href^="blob:"], a[href^="data:"], a[href$=".zip"], a[href$=".pdf"]')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      const axe = new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]);
+      expect((await axe.analyze()).violations).toEqual([]);
+    };
+    const click = (selector:string) => page.locator(selector).click();
+    const status = page.locator("#follow-result");
+    await page.goto("./");
+    await click("#open-technical");
+    await expect(page.locator("#draft-result")).toContainText("Draft entry 4 · Latest entry 6");
+    await click("#close-technical");
+    for (const call of ["night","review"]) {
+      await click(`[data-call="${call}"]`);
+      await click(".desk-next");
+    }
+    await click("[data-call=log]");
+    await expect(status).toContainText("Review blocked");
+    await click("#reply-old");
+    await click("#review-fresh");
+    await expect(status).toContainText("Review blocked · B-03 open");
+    await click("#reply-current");
+    await expect(status).toContainText("new review needed");
+    await click("#review-prior");
+    await expect(status).toContainText("Earlier review out of date");
+    await click("#review-fresh");
+    await page.reload();
+    await expect(status).toContainText("Fresh review recorded · entry 11");
+    await click(".desk-dispute-panel summary");
+    await expect(page.locator(".follow-history")).toContainText("Sam Dale · B-03");
+    await expect(page.locator(".follow-history")).toContainText("Val Ortiz · B-03");
+    await expect(page.locator(".follow-history")).toContainText("Alex Morgan");
+    await check();
+    await click("#open-technical");
+    const result = page.locator("#draft-result");
+    await expect(result).toContainText("Draft entry 8 · Latest entry 11");
+    await page.locator("#draft-source").selectOption("latest");
+    await expect(result).toContainText("Versions match");
+    await check();
+    await page.locator("#draft-source").selectOption("unavailable");
+    await expect(result).toContainText("Pause");
+    await click("#close-technical");
+    await click(".desk-next");
+    await expect(status).toContainText("Fresh review recorded");
+    await click(".desk-next");
+    await expect(page.locator(".funding-choice")).toContainText("0 missed · 0 extra");
+    await click("#fund-tracker");
+    await expect(page.locator("#funding-result")).toContainText("$1,400 more");
+    await click('[data-volume="1200"]');
+    await expect(page.locator("#funding-result")).not.toContainText("$1,400 more");
+    await click("#fund-pilot");
+    await expect(page.locator("#funding-result")).toContainText("$1,600 less");
+    await expect(page.locator(".funding-choice")).toContainText("Alex reviewed the corrected file");
+    await check();
+    await click(".desk-next");
+    await click("#reply-pending");
+    await expect(status).toContainText("Review blocked");
+    await click("#review-hold");
+    await expect(status).toContainText("Next shift takes over");
+    await click(".desk-next");
+    await expect(page.locator(".funding-choice")).toContainText("Val still owes");
+    await expect(page.locator("#case-totals")).toContainText("$1,600 less");
+    expect(files).toEqual([]);
+  });
+}

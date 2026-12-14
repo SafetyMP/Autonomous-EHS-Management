@@ -12,7 +12,7 @@ Give one person responsibility for following a repair across shift changes. The 
 
 ## Decide whether it fits
 
-- **Shift leads** can compare three handoffs with a simple checklist. Each choice shows who would get an extra request and what would go unassigned. The [browser exercise](docs/github-pages-demo.md) uses fixed, fictional records. It sends nothing.
+- **Shift leads** can compare three handoffs with a simple checklist. Each choice shows who would get an extra request and what would go unassigned. Check whether Val answered the disputed entry, then see if Alex can review again. Use **Technical** to test a stale draft against the latest shift record. The [browser exercise](docs/github-pages-demo.md) uses fixed, fictional records. It sends nothing.
 - **Operations leaders** can [test pilot costs](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?pilot=yes) using their own assumptions. If a shared tracker already separates revisions and unresolved concerns, compare handling time and operating cost before switching.
 - **Reviewers** can [work with saved records](docs/shift-evidence.md) in the full application. PostgreSQL retains the condition behind each observation. A change during verification stops a stale save. People decide what to close. Optional AI can suggest wording.
 

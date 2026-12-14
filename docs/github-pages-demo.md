@@ -10,6 +10,12 @@
 | 20:40 | Jo has supplied a loaded-run account. | Hand the reports to Alex for human review. |
 | 21:42 | After Alex reviewed entry 8, Sam’s entry 9 disputes the line number. | Ask Val to check the original log. The application would stop a save against entry 8. |
 
+After the last call, check what came back. The supervisor’s response for **A-03** refers to an earlier idle-line exercise. It leaves the packing-log dispute **B-03** open. Choose **B-03 · Signed packing sheet** for Val’s matching clarification. Compare **Use the 21:30 review** with **Ask Alex to review again**. Only a fresh review reflects the correction. The expanded history keeps Sam’s question, Val’s response and Alex’s review together. Changing Val’s reply clears the later decision. Assigning work after a missed call leaves the original three-call tally intact.
+
+Open **Technical** in the header at any time. Compare the earlier draft, the current record and a failed read against the file currently displayed. A matching entry count checks freshness only. **Return to my decision** leaves the shift and worksheet untouched.
+
+On **Pilot costs**, compare **Keep the tracker** and **Pilot EHS** against your call counts, outstanding work and the modeled costs. Changing a cost assumption clears the funding choice while preserving the shift history.
+
 The [shift desk](../demo/shift-desk.js) compares your calls against the [same evaluator](../demo/revision-review.mjs) used by the authenticated application. Each missed contact counts once. Each request to someone without an assigned follow-up counts once as extra. Sending a file for review makes no new evidence request. The snapshots stay fixed across choices so everyone sees the same incoming records. Each link stores only predefined selections.
 
 On these examples, a checklist that forwards a file once it has both names misses two follow-ups. Asking both crews every time creates five extra requests and still leaves the disputed log unassigned. A tracker that records changing conditions and open concerns can match the targeted route. This comparison tests specific rules on one fictional case. It says nothing about the error rate of another product or the financial return of a deployment.
@@ -37,7 +43,7 @@ The earlier exercises below are separate teaching examples. Their existing bookm
 1. Select **A · Idle line**. Lee and Jo recorded the original observations on 16 November. Alex reviewed that packet.
 2. Select **B · Loaded run**. The 17 November revision reopens the evidence review. A-01 and A-02 stay in history. Switch between day, night and both shifts to see which new observations count.
 3. Choose **A-03 · Wrong line reported**. Both new shifts can have evidence while a question about the original log still requires follow-up. [Open this exact combination](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=revision&coverage=both&concern=open).
-4. Choose **A-03 · Supervisor resolved** to load Val Ortiz’s fictional correction. With both new notes present, replay Alex’s review. Inspect the history, download a plain-text handoff or open the technical guide. The action still needs a separate human decision.
+4. Choose **A-03 · Supervisor resolved** to load Val Ortiz’s fictional correction. With both new notes present, replay Alex’s review. Expand **Read the evidence handoff** to inspect the history and review outcome in place. The action still needs a separate human decision.
 
 Each selection loads a complete synthetic event sequence. Changing an input replaces that replay, including any optional review. The URL contains scenario selectors. The [shared evaluator](../demo/revision-review.mjs) checks the events in order. The demo authenticates nobody and saves no events to the application.
 
@@ -84,7 +90,7 @@ Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). No application secrets, d
 
 1. In repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. This is the [GitHub-documented configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow).
 2. Use [`.github/workflows/pages-demo.yml`](../.github/workflows/pages-demo.yml) to publish the `demo/` artifact. Keep full-app source, environment files, and database exports out of that artifact.
-3. Inspect the [workflow run](https://github.com/SafetyMP/Autonomous-EHS-Management/actions/workflows/pages-demo.yml) and its deployment URL. Confirm successful publication, then open the public URL and check the shift desk, management comparison, revision comparison, concern history, downloaded note, conveyor handoffs, worksheet values, selected trials, source links and refresh behavior under the repository subpath.
+3. Inspect the [workflow run](https://github.com/SafetyMP/Autonomous-EHS-Management/actions/workflows/pages-demo.yml) and its deployment URL. Confirm successful publication, then open the public URL and check the shift desk, management comparison, revision comparison, concern history, inline notes, supervisor reply, technical comparison, funding decision, conveyor handoffs, worksheet values, selected trials, source links and refresh behavior under the repository subpath.
 4. Point repository homepage metadata at the Pages URL after those checks succeed.
 
 For each update, a successful workflow alone is not evidence that all walkthrough interactions work. Full-app CI, container publication, and production promotion remain separate from Pages publication.

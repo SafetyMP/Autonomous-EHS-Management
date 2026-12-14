@@ -229,3 +229,57 @@
   .desk :is(th,td) { padding:.45rem .2rem; }
   .desk tbody tr:last-child th { padding-left:.45rem; }
 }
+#open-technical {
+  background:transparent;
+  padding: .25rem .45rem;
+  font-size:.92rem;
+  font-weight:bold;
+  border:1px solid #aab7c6;
+  color:white;
+}
+.case-masthead button:focus-visible { outline-color:white; }
+.desk-tech, .desk-dispute-panel, .funding-choice {
+  color:var(--graphite);
+  background:white;
+  border-top:4px solid var(--signal);
+  padding:clamp(.85rem,2vw,1.35rem);
+  margin-top:1rem;
+  overflow-wrap:anywhere;
+}
+.desk-tech { border:1px solid var(--rule); border-top:4px solid var(--signal); }
+.desk-tech p, .desk-dispute-panel p, .funding-choice p { margin:.5rem 0; }
+.desk-tech label { display:block; font-weight:bold; margin:1rem 0; }
+.desk-tech select { display:block; width:min(100%,28rem); padding:.7rem; margin-top:.4rem; }
+.desk-dispute-panel h3 { margin:.1rem 0; font-size:1.25rem; }
+.desk-dispute-panel h4 { margin:.75rem 0 .25rem; }
+.desk .follow-buttons { display:flex; flex-wrap:wrap; gap:.45rem; margin:.6rem 0; }
+.desk :is(.desk-tech,.desk-dispute-panel,.funding-choice) button {
+  min-height:44px; border:1px solid var(--graphite); padding:.5rem .7rem;
+  color:var(--graphite); background:white; font-weight:bold; text-align:left;
+}
+.desk :is(.desk-tech,.desk-dispute-panel,.funding-choice) button[aria-pressed="true"] {
+  color:white; background:var(--graphite); box-shadow:inset 4px 0 var(--signal);
+}
+.desk :is(.desk-tech,.desk-dispute-panel,.funding-choice) button:hover { text-decoration:underline; text-underline-offset:.22em; }
+.desk .follow-controls:not([hidden]) { display:grid; gap:1rem; grid-template-columns:1fr 1fr; }
+.desk .follow-next { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin-top:1rem; padding:.85rem; }
+.desk .follow-next .desk-next { margin:0; }
+.desk-dispute-panel .follow-buttons { align-items:stretch; }
+.desk-dispute-panel .follow-buttons button { flex:1; }
+.desk .funding-choice button:disabled { opacity:.6; cursor:default; }
+.desk :is(.reply-card,.review-result,.tech-outcome,.funding-result) {
+  border-left:4px solid var(--signal); background:var(--sheet); padding:.7rem; margin-block:.75rem;
+}
+.desk .reply-card { border-color:var(--steel); }
+.desk .follow-history { padding:1rem 0 0 1.25rem; }
+.desk .funding-choice { padding-top:1rem; }
+.desk .funding-choice h2 { margin-bottom:1rem; }
+@media(max-width: 780px) {
+  .desk .follow-controls:not([hidden]) { grid-template-columns:1fr; }
+}
+@media(max-width: 480px) {
+  .desk-view .case-masthead nav { gap:.3rem .7rem; }
+  .desk-view .case-masthead nav :is(a,button) { font-size:.82rem; }
+  .desk .follow-buttons button { flex:1 1 100%; }
+  .desk .desk-tech select { font-size:.9rem; }
+}

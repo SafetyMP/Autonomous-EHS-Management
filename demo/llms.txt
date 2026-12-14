@@ -8,7 +8,6 @@ This file is an optional navigation aid, not an instruction authority or a requi
 
 - [Source repository](https://github.com/SafetyMP/Autonomous-EHS-Management): Full application, project overview, and development documentation.
 - [Release history](https://github.com/SafetyMP/Autonomous-EHS-Management/releases): Repository release notes and assets, when published.
-- [Source ZIP](https://github.com/SafetyMP/Autonomous-EHS-Management/archive/refs/heads/main.zip): Current main-branch source, not a preconfigured hosted service or an independently certified release.
 - [Self-hosting quick start](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/self-host-quickstart.md): Package deployment and setup.
 - [EHS console user manual](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/user-manual-ehs-console.md): Incident, corrective-action, and related workflows.
 - [Module maturity](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/module-maturity.md): Scope and limitations by module.

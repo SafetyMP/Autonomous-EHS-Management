@@ -29,6 +29,7 @@ export default defineConfig({
   use: {
     // A non-root deployment catches absolute asset paths that break GitHub project Pages.
     baseURL,
+    acceptDownloads: false,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
