@@ -4,7 +4,7 @@ A self-hosted Next.js and TypeScript application for recording incidents, assign
 
 **[Try the shift handoff business demo](https://safetymp.github.io/Autonomous-EHS-Management/)** · The separate [Pages simulation](demo/) uses fictional records in browser memory. Compare missed calls, repeat requests and pilot costs without signing in or changing application data.
 
-[Quick start](#run-the-application-locally) · [Architecture](#request-path) · [Dashboard](#dashboard-workflows) · [Backend](#services-and-operations) · [Tests](#test-and-contribute)
+[Quick start](#run-the-application-locally) · [Shift review](#try-shift-evidence-review) · [Architecture](#request-path) · [Dashboard](#dashboard-workflows) · [Backend](#services-and-operations) · [Tests](#test-and-contribute)
 
 ## Trace a corrective action
 
@@ -36,6 +36,21 @@ npm run dev
 ```
 
 `demo:up` starts PostgreSQL, migrates it and seeds local accounts. Choose **Try demo admin** at [local sign-in](http://localhost:3000/sign-in). Stop the server with Ctrl+C, then run `docker compose --project-directory . -f deploy/docker-compose.demo.yml stop`. Disable demo mode in production.
+
+### Try Shift evidence review
+
+Open **Actions & approvals → Corrective actions (CAPA)** and select a **completed** action awaiting verification. A fresh [demo seed](scripts/seed-demo.ts) includes “JHA and tooling kit for high-torque valve work”. Open [Shift evidence review](src/components/dashboard/shift-review-panel.tsx) on the action details page. Verified actions show a read-only history.
+
+Use separate accounts in the same organization. The server records each signed-in user’s identity, so even a demo administrator with every [permission](src/lib/rbac.ts) cannot perform every role alone.
+
+| Step | Required permissions | Identity and evidence checks |
+| --- | --- | --- |
+| Read the packet | `capa:read` | Open the same action in each account. |
+| Issue a condition or add an observation | `capa:read` + `capa:update` | The issuer can raise a concern. Someone else must supply supporting observations. |
+| Resolve a concern | `capa:read` + `capa:approve` | A person other than the reporter records the resolution against the observation ID. |
+| Record the packet review | `capa:read` + `capa:approve` | The reviewer must be outside the current observer list. Both shifts must support the current condition and all concerns must be resolved. |
+
+**Verify effectiveness** is a separate decision. The form reads the packet with `capa:read`. The [status change](src/server/trpc/routers/capa.ts) requires `capa:update` and verification notes of at least 20 characters after trimming. A packet and its review are optional for this transition. If entries exist, acknowledge the current entry number in the form. A stale save requires [checking the new entries](docs/workflows/shift-evidence.md) before trying again.
 
 ## Request path
 
