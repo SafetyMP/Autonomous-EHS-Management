@@ -158,7 +158,7 @@ function technical() {
 function show() {
   selection = readLocation();
   document.body.classList.toggle("desk-view", Boolean(selection.desk));
-  document.querySelector("#package-details").open = !selection.desk;
+  document.querySelector("#package-details").open = selection.view === "technical";
   if (selection.desk) {
     renderDesk(main, navigation, selection.desk, selection.assumptions);
     return;

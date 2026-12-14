@@ -24,6 +24,11 @@ test.describe("discovery without application JavaScript", () => {
     await expect(page.getByRole("main")).toContainText(/no sign-in, uploads, submissions, approvals/i);
 
     const project = page.locator("#project-overview");
+    const summary = page.locator("#package-details summary");
+    await expect(project).toBeHidden();
+    await expect(summary).toBeVisible();
+    await summary.press("Enter");
+    await expect(project).toBeVisible();
     await expect(project.getByRole("heading", { level: 2 })).toContainText(/self-hosted.*EHS/i);
     await expect(project).toContainText(/PostgreSQL as the system of record/i);
     await expect(project).toContainText(/authentication, permission checks, and an audit trail/i);
@@ -39,6 +44,8 @@ test.describe("discovery without application JavaScript", () => {
     }
     await expect(resources.locator('a[download], a[href$=".zip"]')).toHaveCount(0);
     await expect(resources.locator('a[href$="/releases"]')).toHaveAccessibleName(/release history/i);
+    await summary.click();
+    await expect(project).toBeHidden();
   });
 
   test("keeps canonical, social metadata, and source-code structured data consistent", async ({ page }) => {
@@ -137,6 +144,7 @@ test("keeps the static fallback accessible when the application script is unavai
   await page.route("**/app.js", (route) => route.abort());
   await page.goto("./");
   await expect(page.getByRole("main")).toContainText(/interactive workspace runs entirely in your browser/i);
+  await expect(page.locator("#project-overview")).toBeHidden();
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
@@ -148,7 +156,14 @@ test("keeps project and package discovery available after navigating the interac
   await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toContainText(/trace the conveyor-guard packet/i);
   const project = page.locator("#project-overview");
   await expect(project).toBeVisible();
+  await expect(page.locator("#package-details")).toHaveJSProperty("open", true);
   await expect(project).toContainText(/synthetic conveyor case/i);
   for (const href of resourceURLs) await expect(project.locator(`a[href="${href}"]`)).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonicalURL);
+  for (const route of ["#/case", "#/case?section=packet", "#/field", "#/dispatch", "#/dispatch?benchmark=yes", "#/dispatch?pilot=yes"]) {
+    await page.goto("./" + route);
+    await expect(project).toBeHidden();
+    await page.locator("#package-details summary").click();
+    await expect(project).toBeVisible();
+  }
 });
