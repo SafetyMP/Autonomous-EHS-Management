@@ -308,6 +308,9 @@ function bindCosts(container, selection, onChange, onComparison) {
     maximumFractionDigits: 0,
   });
   function updateCosts() {
+    const volume = model.querySelector("#case-volume").valueAsNumber;
+    for (const button of model.querySelectorAll("[data-volume]"))
+      button.setAttribute("aria-pressed", String(volume === Number(button.dataset.volume)));
     for (const input of inputs)
       worksheetValues.set(input.id.slice(5), input.value);
     publish();

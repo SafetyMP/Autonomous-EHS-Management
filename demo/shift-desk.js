@@ -194,11 +194,15 @@ function dispatch(article, step, plan, answered) {
   article.append(story, timeline, element("div", "desk-grid", evidence(file), panel));
 }
 
-function debrief(article, pilotURL, deskURL, plan = null) {
-  const checklist = updates.map(({ file }) => {
+function checklistPlan() {
+  return updates.map(({ file }) => {
     const reports = [...file.current, ...file.historical].filter(row => row.result === "supports");
     return new Set(reports.map(row => row.shift)).size === 2 ? "review" : "both";
   });
+}
+
+function debrief(article, pilotURL, deskURL, plan = null) {
+  const checklist = checklistPlan();
   const targeted = updates.map(step => compare(step, "review").expected);
   const approaches = [["Two names on file", checklist], ["Ask both crews every time", ["both", "both", "both"]], ["Follow the EHS evidence", targeted]];
   if (plan) approaches.unshift(["Your choices", plan]);
@@ -237,13 +241,9 @@ function debrief(article, pilotURL, deskURL, plan = null) {
 function pilot(article, workloadURL, deskURL, completed) {
   const intro = element("div", "", label("North plant · Pilot decision"),
     element("h1", "", "Would the time saved pay for EHS?"),
-    paragraph("The Line 3 handoffs show which requests a team might avoid. To put a value on that time, compare a year of reviews by email, in a shared tracker and in EHS. The costs below use separate, fictional assumptions."));
+    paragraph("Compare year-one costs at two workloads. These fictional estimates include staff time, which may never translate into cash savings."));
   const model = element("section", "case-study desk-model");
-  const decision = element("section", "desk-choice", label("Before funding a pilot"),
-    heading("What should the plant measure?"),
-    paragraph("Give one coordinator responsibility across both shifts. Have an independent reviewer compare each handoff with the original operator notes."),
-    paragraph("Compare the same cases in each system. Count missing accounts, questions without owners and repeat requests. Measure staff time through final review."),
-    paragraph("Expand only if the pilot preserves both crews’ evidence and the time recovered justifies the extra cost. Keep the tracker if it does that for less. Time saved may never become cash savings."),
+  const decision = element("section", "desk-choice funding-choice", heading("What would you fund?"),
     link(workloadURL, "desk-next", completed ? "Return to your handoffs" : "Compare the handoffs", true),
     link(deskURL, "desk-retry", completed ? "Replay the shift" : "Go to shift desk"));
   article.append(element("header", "desk-story", intro), element("div", "desk-grid", model, decision));
@@ -413,8 +413,16 @@ function technicalPanel(article, navigation, currentFile) {
 }
 
 function fundingDecision(panel, plan, state) {
-  const summary = element("section", "funding-choice");
-  const counts = plan ? updates.map((item,index) => compare(item,plan[index])) : null;
+  const calls = plan ?? checklistPlan();
+  const counts = updates.map((item,index) => compare(item,calls[index]));
+  const missed = counts.reduce((n,r) => n + r.gaps,0);
+  const extra = counts.reduce((n,r) => n + r.repeats,0);
+  const summary = element("div", "funding-summary",
+    label(plan ? "Your three calls" : "Sample · Two names on file"),
+    element("div", "funding-counts",
+      element("div", "", bold(missed), " missed"), element("i", "", " · "),
+      element("div", "", bold(extra), " extra")),
+    paragraph(plan ? reviewStatus(state) : "The checklist missed the need for a new night report and a check of the disputed log."));
   const outcome = element("div", "funding-result");
   outcome.id = "funding-result";
   outcome.setAttribute("role","status");
@@ -426,27 +434,22 @@ function fundingDecision(panel, plan, state) {
     const {amount, difference} = costs;
     const comparison = Math.abs(difference) < .5 ? "Both options cost the same to the nearest dollar." :
       "EHS costs " + amount + (difference > 0 ? " more" : " less") + " than the tracker in year one.";
-    const reason = pilot
-      ? difference > 0 ? "Time savings alone do not cover the extra cost. Test whether the quality of the handoff justifies it before expanding." :
-        "Measure whether both shifts’ accounts survive a change of condition and whether staff recover the time assumed here."
-      : difference < 0 ? "Check that keeping the tracker is worth the extra handling time. Name an owner for every disputed entry." :
-        "Keep a separate column for the operating condition and assign every unresolved question to a supervisor.";
-    outcome.replaceChildren(bold(pilot ? "Run a limited pilot" : "Keep the tracker"), paragraph(comparison), paragraph(reason));
+    const next = pilot
+      ? "Have one coordinator time the same cases in EHS and the tracker through final review."
+      : "Give every open question a named owner in the tracker. Time each handoff through final review.";
+    outcome.replaceChildren(bold(pilot ? "Limited EHS pilot" : "Shared tracker"), paragraph(comparison),
+      element("h3", "", "What to measure next"), paragraph(next),
+      paragraph("Compare both crews’ notes with the final record. Count lost reports, unassigned questions and repeat requests."));
   }
   const keep = button("Keep the tracker", "fund-tracker", () => choose(false));
   const pilotButton = button("Pilot EHS", "fund-pilot", () => choose(true));
-  summary.append(heading("What would you fund?"));
-  if (counts) {
-    summary.append(bold("Your three calls · " + counts.reduce((n,r) => n + r.gaps,0) + " missed · " + counts.reduce((n,r) => n + r.repeats,0) + " extra"),
-      paragraph(reviewStatus(state)), paragraph("The follow-up is separate from the three original call counts."));
-  } else summary.append(paragraph("The sample checklist missed two follow-ups. The shift desk lets you compare your own calls."));
   summary.append(element("div", "follow-buttons", keep, pilotButton), outcome);
-  panel.insertBefore(summary, panel.querySelector("p:not(.desk-label)"));
+  panel.insertBefore(summary, panel.querySelector(".desk-next"));
   return (comparison) => {
     costs = comparison;
     keep.disabled = pilotButton.disabled = !costs;
     for (const option of [keep, pilotButton]) option.setAttribute("aria-pressed", "false");
-    outcome.textContent = costs ? "Compare the options using your current assumptions." : "Complete the worksheet first.";
+    outcome.textContent = costs ? "" : "Complete the worksheet first.";
   };
 }
 
