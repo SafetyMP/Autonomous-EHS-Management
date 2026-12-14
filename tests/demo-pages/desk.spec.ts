@@ -97,6 +97,10 @@ for (const width of [320, 1280]) {
     await page.locator(".desk-next").click();
     await tab("Workload").click();
     await expect(page.locator("#desk-score tbody tr")).toHaveCount(3);
+    const story = page.getByRole("link", {name:/SafetyMP · Why two signatures/});
+    await expect(story).toHaveAttribute("href", "https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/ehs.md");
+    await expect(story).toHaveAttribute("target", "_blank");
+    await expect(story).toHaveAttribute("rel", "noopener noreferrer");
     await verifyJourney();
     await page.locator(".desk-next").click();
     await expect(tab("Pilot costs")).toHaveAttribute("aria-current", "page");
@@ -196,6 +200,8 @@ for (const width of [390,1280]) {
     await click("#fund-tracker");
     await expect(measurement).toBeVisible();
     await expect(page.locator("#funding-result")).toContainText("named owner");
+    await expect(page.locator("#funding-result")).toContainText("Keep the tracker · Lower modeled cost");
+    await expect(page.locator("#funding-result")).toContainText("Maya got Sam’s question back to Alex");
     await expect(page.locator("#funding-result")).toContainText("$1,400 more");
     await click('[data-volume="1200"]');
     await expect(page.locator('[data-volume="1200"]')).toHaveAttribute("aria-pressed", "true");
@@ -205,6 +211,7 @@ for (const width of [390,1280]) {
     await click("#fund-pilot");
     await expect(measurement).toBeVisible();
     await expect(page.locator("#funding-result")).toContainText("same cases");
+    await expect(page.locator("#funding-result")).toContainText("Pilot EHS · Lower modeled cost");
     await expect(page.locator("#funding-result")).toContainText("$1,600 less");
     await expect(page.locator(".funding-choice")).toContainText("Alex reviewed the corrected file");
     await check();
@@ -215,6 +222,9 @@ for (const width of [390,1280]) {
     await expect(status).toContainText("Next shift takes over");
     await click(".desk-next");
     await expect(page.locator(".funding-choice")).toContainText("Val still owes");
+    await click("#fund-tracker");
+    await expect(page.locator("#funding-result")).toContainText("Keep the tracker · Higher modeled cost");
+    await expect(page.locator("#funding-result")).toContainText("Sam’s question is open");
     await expect(page.locator("#case-totals")).toContainText("$1,600 less");
     expect(files).toEqual([]);
   });

@@ -4,7 +4,7 @@ A self-hosted environmental, health and safety console for teams that investigat
 
 Give one person responsibility for following a repair across shift changes. The work order records what maintenance installed. Operators report what they saw. A human reviewer needs both accounts and a named person to resolve disagreements before judging whether the fix worked.
 
-**Should you ask both crews to repeat a check?** The conveyor guard was in place while the line was idle. The reviewer now needs accounts with cartons moving. Repeating every request wastes crew time. Counting yesterday’s reports can hide a gap.
+[SafetyMP · Why two signatures can leave a repair in doubt](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/ehs.md) follows a conveyor repair from an idle line to a loaded run. Compare the same cases in EHS and your tracker. Count missing accounts, repeat requests and unresolved questions alongside staff time.
 
 [Run the shift desk](https://safetymp.github.io/Autonomous-EHS-Management/) · [Compare workloads as a manager](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?benchmark=yes) · [Documentation](docs/README.md)
 

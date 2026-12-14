@@ -11,7 +11,7 @@ const late = refresh(reviewed, "late");
 const updates = [
   {
     at: "18:00", label: "Shift handoff", title: "Who needs a call before handoff?",
-    brief: "Maintenance marked the conveyor guard installed after a near miss. The work order can’t tell a reviewer what operators saw as cartons moved. Get both crews’ reports without asking twice.",
+    brief: "After a near miss, maintenance logged the new conveyor guard. The checklist has two names. Help Maya get both crews’ accounts of a loaded run without asking twice.",
     file: verificationBrief(action.id, reviewed.slice(0, 6)),
   },
   {
@@ -208,7 +208,7 @@ function debrief(article, pilotURL, deskURL, plan = null) {
   if (plan) approaches.unshift(["Your choices", plan]);
   const intro = element("div", "", label("North plant · End of shift · " + action.id),
     element("h1", "", "Should we pilot EHS for shift handoffs?"),
-    paragraph("A repair can be marked complete while the next shift still has a question. Keep one owner responsible across shifts. Give the reviewer each operator’s account and a record of who resolved any disagreement."));
+    paragraph("A work order tells you what maintenance installed. Only the crews can tell Alex what happened in use. Can one coordinator follow the repair across shifts with fewer repeat calls?"));
   const rows = element("tbody");
   for (const [name, choices] of approaches) {
     const results = updates.map((item, i) => compare(item, choices[i]));
@@ -221,9 +221,14 @@ function debrief(article, pilotURL, deskURL, plan = null) {
   const table = element("table", "", element("thead", "", element("tr", "",
     ...["Approach", "Missed", "Extra"].map(name => element("th", "", name)))), rows);
   table.id = "desk-score";
+  const story = link("https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/ehs.md",
+    "desk-story-link", "SafetyMP · Why two signatures can leave a repair in doubt ↗");
+  story.target = "_blank";
+  story.rel = "noopener noreferrer";
   const log = element("section", "desk-log", heading("Follow-ups across three decisions"), table,
-    paragraph("A checklist with both names missed two follow-ups. Asking both crews every time added five unnecessary requests and left the disputed log unresolved. A tracker that already captures changing conditions and open questions may be enough."),
-    paragraph("Count each unassigned follow-up as one miss and each unnecessary request as one extra. Before investing, time the same cases in both systems. These examples cannot predict savings or safety outcomes."));
+    paragraph("Two names hid the missing night report and Sam’s later question. Calling both crews every time added five requests and still left the disputed log unassigned."),
+    paragraph("Each unassigned follow-up counts as a miss. Each unnecessary request counts as an extra. Check whether your tracker can show who owes an answer when the facts change."),
+    paragraph(story));
   const panel = element("section", "desk-choice", label("Line 3 · Ownership"), heading("Who carries this across shifts?"),
     paragraph("Maya Chen owns the follow-up. Val Ortiz checks disputed entries. Alex Morgan reviews what the operators saw and decides whether the fix worked."));
   const reasons = [
@@ -241,7 +246,7 @@ function debrief(article, pilotURL, deskURL, plan = null) {
 function pilot(article, workloadURL, deskURL, completed) {
   const intro = element("div", "", label("North plant · Pilot decision"),
     element("h1", "", "Would the time saved pay for EHS?"),
-    paragraph("Compare year-one costs at two workloads. These fictional estimates include staff time, which may never translate into cash savings."));
+    paragraph("A faster handoff can leave a dispute open. Compare costs through final review. These fictional estimates include staff time, which may never become cash savings."));
   const model = element("section", "case-study desk-model");
   const decision = element("section", "desk-choice funding-choice", heading("What would you fund?"),
     link(workloadURL, "desk-next", completed ? "Return to your handoffs" : "Compare the handoffs", true),
@@ -417,6 +422,7 @@ function fundingDecision(panel, plan, state) {
   const counts = updates.map((item,index) => compare(item,calls[index]));
   const missed = counts.reduce((n,r) => n + r.gaps,0);
   const extra = counts.reduce((n,r) => n + r.repeats,0);
+  const {file} = followUp(late.entries, state.reply, state.check);
   const summary = element("div", "funding-summary",
     label(plan ? "Your three calls" : "Sample · Two names on file"),
     element("div", "funding-counts",
@@ -434,12 +440,18 @@ function fundingDecision(panel, plan, state) {
     const {amount, difference} = costs;
     const comparison = Math.abs(difference) < .5 ? "Both options cost the same to the nearest dollar." :
       "EHS costs " + amount + (difference > 0 ? " more" : " less") + " than the tracker in year one.";
+    const handoff = !file.ready
+      ? "Sam’s question is open. Maya must track it through Val’s answer and Alex’s review."
+      : !file.reviewed ? "Val answered Sam. Maya still needs Alex to review the correction."
+      : "Maya got Sam’s question back to Alex for review. Include that second review in the cost.";
+    const price = Math.abs(difference) < .5 ? "Costs are tied" :
+      (difference < 0) === pilot ? "Lower modeled cost" : "Higher modeled cost";
     const next = pilot
-      ? "Have one coordinator time the same cases in EHS and the tracker through final review."
-      : "Give every open question a named owner in the tracker. Time each handoff through final review.";
-    outcome.replaceChildren(bold(pilot ? "Limited EHS pilot" : "Shared tracker"), paragraph(comparison),
-      element("h3", "", "What to measure next"), paragraph(next),
-      paragraph("Compare both crews’ notes with the final record. Count lost reports, unassigned questions and repeat requests."));
+      ? "Maya can time the same cases through review in both systems. Keep the tracker if it does as well for less."
+      : "Give each question a named owner. Have Maya time the same cases before changing tools.";
+    outcome.replaceChildren(bold((pilot ? "Pilot EHS" : "Keep the tracker") + " · " + price), paragraph(comparison),
+      paragraph(handoff), element("h3", "", "What to measure next"), paragraph(next),
+      paragraph("Count missing accounts, repeat calls and unresolved questions alongside staff minutes."));
   }
   const keep = button("Keep the tracker", "fund-tracker", () => choose(false));
   const pilotButton = button("Pilot EHS", "fund-pilot", () => choose(true));
@@ -489,7 +501,7 @@ export function renderDesk(main, navigation, params, values) {
     if (state.check) query.set("check", state.check);
     return "#/dispatch?" + query;
   }
-  const links = [...navigation.querySelectorAll("a"), ...article.querySelectorAll("a")]
+  const links = [...navigation.querySelectorAll('a[href^="#/dispatch"]'), ...article.querySelectorAll('a[href^="#/dispatch"]')]
     .map(anchor => [anchor, anchor.hash]);
   function updateLinks(inputs) {
     for (const [anchor, route] of links) anchor.href = withCosts(withReview(route), inputs);

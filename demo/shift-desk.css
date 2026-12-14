@@ -124,6 +124,7 @@
 .desk-dispute { border-color:var(--signal-ink); background:#ffebd9; }
 .desk-log details, .desk-log>p { margin-top:1rem; }
 .desk summary { text-decoration:underline; text-underline-offset:.2rem; font-weight:600; }
+.desk-log .desk-story-link { color:var(--signal-ink); font-weight:600; text-underline-offset:.2em; }
 .desk-log ol { padding-left:1.5rem; }
 .desk-log li { padding:.8rem 0; border-bottom:1px solid var(--rule); }
 .desk-log li small { display:inline-block; font: .8rem ui-monospace, Menlo, monospace; padding:.15rem .45rem; margin-left:.5rem; background:var(--sheet); }
