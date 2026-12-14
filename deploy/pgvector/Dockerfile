@@ -25,7 +25,7 @@ RUN set -eu; \
         if [ -f "$dir/PATENTS" ]; then cp "$dir/PATENTS" "/out/licenses/${module##*/}.PATENTS"; fi; \
     done
 
-FROM postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6 AS vector-build
+FROM postgres:19-alpine@sha256:5ff02674c0b20dbb699e58729e56619dec69c9f3f691f303b629c0326f552c89 AS vector-build
 # pg_config and the PostgreSQL server headers come from the runtime image.
 ADD --checksum=sha256:4c51677b5620bce4544f06b34e354805ce05662be58927ae6119ce54c4d15952 https://github.com/pgvector/pgvector/archive/refs/tags/v1.0.0.tar.gz /tmp/pgvector.tar.gz
 WORKDIR /tmp/pgvector
@@ -38,7 +38,7 @@ RUN apk add --no-cache gcc=15.2.0-r9 make=4.4.1-r4 musl-dev=1.2.6-r7 \
     && install -m644 README.md /stage/usr/local/share/doc/pgvector/README.md \
     && sha256sum /tmp/pgvector.tar.gz > /stage/usr/local/share/doc/pgvector/source.sha256
 
-FROM postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+FROM postgres:19-alpine@sha256:5ff02674c0b20dbb699e58729e56619dec69c9f3f691f303b629c0326f552c89
 COPY --from=gosu-build --chmod=0755 /out/gosu /usr/local/bin/gosu
 COPY --from=gosu-build /out/licenses/ /usr/local/share/doc/gosu/
 RUN gosu --version && gosu nobody true && test "$(gosu postgres id -u)" = "$(id -u postgres)"
