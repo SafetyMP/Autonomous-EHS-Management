@@ -89,7 +89,7 @@ function eventDetail(event) {
     event.reference ?? "", event.condition ?? event.note].filter(Boolean).join(" · ");
 }
 
-function note(events, report) {
+function note(report) {
   return [
     "Synthetic shift handoff · " + action.id + " · North plant · Line 3",
     "Condition " + letter(report.revision) + " · " + report.condition,
@@ -97,8 +97,7 @@ function note(events, report) {
     "Open concerns · " + (report.concerns.map((row) => row.reference).join(", ") || "None"),
     ...outcome(report),
     "This simulation does not verify the action or authorize continued operation.",
-    "", "Packet history · November 2026 · UTC", ...events.map((event) => [stamp(event.at), event.actor, eventDetail(event)].join(" · ")),
-  ].join("\n");
+  ];
 }
 
 export function history(events) {
@@ -139,7 +138,7 @@ export function renderRevision(main, selection, save) {
         <button type="button" class="work-link" id="shift-review">Replay Alex’s review</button>
         <p class="revision-limit">Only the evidence review changes. This exercise cannot verify or close the action.</p>
         <a data-section="refresh" href="#/case?section=refresh" class="work-link refresh-link">Check for changes before verification</a>
-        <a id="shift-download" download="CAPA-021-revision-handoff.txt">Download evidence handoff</a>
+        <details id="shift-handoff"><summary>Read the evidence handoff</summary><div></div></details>
       </div>
       <details class="revision-history"><summary>Inspect the original and current notes · UTC</summary><div id="revision-notes"></div></details>
       <div class="revision-links"><a data-trace-link href="#/technical?section=revision">Trace the revision check</a>
@@ -187,7 +186,14 @@ export function renderRevision(main, selection, save) {
       <h2>${title}</h2><p>${next}</p>`;
     review.hidden = report.reviewed || !report.ready;
     main.querySelector("#revision-notes").innerHTML = history(events);
-    main.querySelector("#shift-download").href = "data:text/plain;charset=utf-8," + encodeURIComponent(note(events, report));
+    const handoff = main.querySelector("#shift-handoff div");
+    handoff.replaceChildren();
+    for (const line of note(report)) {
+      const item = document.createElement("p");
+      item.textContent = line;
+      handoff.append(item);
+    }
+    handoff.append(main.querySelector("#revision-notes ol").cloneNode(true));
   }
   function update(patch) {
     save({ revision: { ...selection.revision, signed: false, ...patch } });
@@ -198,7 +204,7 @@ export function renderRevision(main, selection, save) {
   concern.addEventListener("change", () => update({ concern: concern.value }));
   review.addEventListener("click", () => {
     update({ signed: true });
-    main.querySelector("#shift-download").focus({ preventScroll: true });
+    main.querySelector("#shift-handoff summary").focus({ preventScroll: true });
   });
   draw();
 }

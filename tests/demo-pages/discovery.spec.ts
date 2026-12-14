@@ -6,7 +6,6 @@ const repositoryURL = "https://github.com/SafetyMP/Autonomous-EHS-Management";
 const resourceURLs = [
   repositoryURL,
   `${repositoryURL}/releases`,
-  `${repositoryURL}/archive/refs/heads/main.zip`,
   `${repositoryURL}/blob/main/docs/self-host-quickstart.md`,
   `${repositoryURL}/blob/main/docs/user-manual-ehs-console.md`,
   `${repositoryURL}/blob/main/docs/module-maturity.md`,
@@ -38,8 +37,7 @@ test.describe("discovery without application JavaScript", () => {
       await expect(link).toBeVisible();
       await expect(link).toHaveAccessibleName(/\S/);
     }
-    // Source download and release history remain distinct: no fictional binary release is advertised.
-    await expect(resources.locator('a[href$="/main.zip"]')).toHaveAccessibleName(/source.*ZIP/i);
+    await expect(resources.locator('a[download], a[href$=".zip"]')).toHaveCount(0);
     await expect(resources.locator('a[href$="/releases"]')).toHaveAccessibleName(/release history/i);
   });
 

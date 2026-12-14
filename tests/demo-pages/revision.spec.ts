@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -56,11 +55,9 @@ for (const width of [320, 1280]) {
     await expect(summary).toContainText("Packet reviewed");
     await page.reload();
     await expect(summary).toContainText("Packet reviewed");
-    const [file] = await Promise.all([
-      page.waitForEvent("download"),
-      page.getByRole("link", { name: "Download evidence handoff" }).click(),
-    ]);
-    const text = await readFile(await file.path(), "utf8");
+    await page.locator("#shift-handoff summary").press("Enter");
+    const text = await page.locator("#shift-handoff").innerText();
+    await expect(page.locator("a[download]")).toHaveCount(0);
     expect(text).toContain("Synthetic shift handoff · CAPA-021");
     expect(text).toContain("A-01");
     expect(text).toContain("B-02");

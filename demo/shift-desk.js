@@ -1,3 +1,4 @@
+import { followUp } from "./dispute.mjs";
 import { action, assumptions, renderDeskCosts } from "./case.js";
 import { reviewedExample } from "./revision-case.js";
 import { refresh } from "./refresh-case.js";
@@ -6,10 +7,11 @@ import { matchesShiftVersion, verificationBrief } from "./revision-review.mjs";
 // Each decision uses the same event prefix regardless of the previous answer.
 // A coordinator's proposed handoff must never rewrite the incoming reports.
 const reviewed = reviewedExample();
+const late = refresh(reviewed, "late");
 const updates = [
   {
     at: "18:00", label: "Shift handoff", title: "Who needs a call before handoff?",
-    brief: "Maintenance marked the conveyor guard installed after a near miss. The work order can’t tell a reviewer what operators saw as cartons moved. Get both crews’ reports without asking twice.",
+    brief: "After a near miss, maintenance logged the new conveyor guard. The checklist has two names. Help Maya get both crews’ accounts of a loaded run without asking twice.",
     file: verificationBrief(action.id, reviewed.slice(0, 6)),
   },
   {
@@ -20,7 +22,7 @@ const updates = [
   {
     at: "21:42", label: "Late message", title: "A challenge after review.",
     brief: "Alex reviewed the file at 21:30 and drafted a verification note. A message just arrived. Decide who needs to act before Alex uses that draft.",
-    file: refresh(reviewed, "late").brief,
+    file: late.brief,
   },
 ];
 
@@ -192,17 +194,21 @@ function dispatch(article, step, plan, answered) {
   article.append(story, timeline, element("div", "desk-grid", evidence(file), panel));
 }
 
-function debrief(article, pilotURL, deskURL, plan = null) {
-  const checklist = updates.map(({ file }) => {
+function checklistPlan() {
+  return updates.map(({ file }) => {
     const reports = [...file.current, ...file.historical].filter(row => row.result === "supports");
     return new Set(reports.map(row => row.shift)).size === 2 ? "review" : "both";
   });
+}
+
+function debrief(article, pilotURL, deskURL, plan = null) {
+  const checklist = checklistPlan();
   const targeted = updates.map(step => compare(step, "review").expected);
   const approaches = [["Two names on file", checklist], ["Ask both crews every time", ["both", "both", "both"]], ["Follow the EHS evidence", targeted]];
   if (plan) approaches.unshift(["Your choices", plan]);
   const intro = element("div", "", label("North plant · End of shift · " + action.id),
     element("h1", "", "Should we pilot EHS for shift handoffs?"),
-    paragraph("A repair can be marked complete while the next shift still has a question. Keep one owner responsible across shifts. Give the reviewer each operator’s account and a record of who resolved any disagreement."));
+    paragraph("A work order tells you what maintenance installed. Only the crews can tell Alex what happened in use. Can one coordinator follow the repair across shifts with fewer repeat calls?"));
   const rows = element("tbody");
   for (const [name, choices] of approaches) {
     const results = updates.map((item, i) => compare(item, choices[i]));
@@ -215,9 +221,14 @@ function debrief(article, pilotURL, deskURL, plan = null) {
   const table = element("table", "", element("thead", "", element("tr", "",
     ...["Approach", "Missed", "Extra"].map(name => element("th", "", name)))), rows);
   table.id = "desk-score";
+  const story = link("https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/ehs.md",
+    "desk-story-link", "SafetyMP · Why two signatures can leave a repair in doubt ↗");
+  story.target = "_blank";
+  story.rel = "noopener noreferrer";
   const log = element("section", "desk-log", heading("Follow-ups across three decisions"), table,
-    paragraph("A checklist with both names missed two follow-ups. Asking both crews every time added five unnecessary requests and left the disputed log unresolved. A tracker that already captures changing conditions and open questions may be enough."),
-    paragraph("Count each unassigned follow-up as one miss and each unnecessary request as one extra. Before investing, time the same cases in both systems. These examples cannot predict savings or safety outcomes."));
+    paragraph("Two names hid the missing night report and Sam’s later question. Calling both crews every time added five requests and still left the disputed log unassigned."),
+    paragraph("Each unassigned follow-up counts as a miss. Each unnecessary request counts as an extra. Check whether your tracker can show who owes an answer when the facts change."),
+    paragraph(story));
   const panel = element("section", "desk-choice", label("Line 3 · Ownership"), heading("Who carries this across shifts?"),
     paragraph("Maya Chen owns the follow-up. Val Ortiz checks disputed entries. Alex Morgan reviews what the operators saw and decides whether the fix worked."));
   const reasons = [
@@ -235,13 +246,9 @@ function debrief(article, pilotURL, deskURL, plan = null) {
 function pilot(article, workloadURL, deskURL, completed) {
   const intro = element("div", "", label("North plant · Pilot decision"),
     element("h1", "", "Would the time saved pay for EHS?"),
-    paragraph("The Line 3 handoffs show which requests a team might avoid. To put a value on that time, compare a year of reviews by email, in a shared tracker and in EHS. The costs below use separate, fictional assumptions."));
+    paragraph("A faster handoff can leave a dispute open. Compare costs through final review. These fictional estimates include staff time, which may never become cash savings."));
   const model = element("section", "case-study desk-model");
-  const decision = element("section", "desk-choice", label("Before funding a pilot"),
-    heading("What should the plant measure?"),
-    paragraph("Give one coordinator responsibility across both shifts. Have an independent reviewer compare each handoff with the original operator notes."),
-    paragraph("Compare the same cases in each system. Count missing accounts, questions without owners and repeat requests. Measure staff time through final review."),
-    paragraph("Expand only if the pilot preserves both crews’ evidence and the time recovered justifies the extra cost. Keep the tracker if it does that for less. Time saved may never become cash savings."),
+  const decision = element("section", "desk-choice funding-choice", heading("What would you fund?"),
     link(workloadURL, "desk-next", completed ? "Return to your handoffs" : "Compare the handoffs", true),
     link(deskURL, "desk-retry", completed ? "Replay the shift" : "Go to shift desk"));
   article.append(element("header", "desk-story", intro), element("div", "desk-grid", model, decision));
@@ -258,6 +265,204 @@ function withCosts(route, values) {
     else params.set(key, values[key]);
   }
   return base + (params.size ? "?" + params : "");
+}
+
+function button(text, id, handler) {
+  const node = element("button", "", text);
+  node.type = "button";
+  node.id = id;
+  node.addEventListener("click", handler);
+  return node;
+}
+
+function trialState(params, plan) {
+  const canRespond = plan.length === updates.length;
+  const assigned = canRespond && (plan[2] === "log" || params.get("assigned") === "yes");
+  const reply = assigned && params.getAll("reply").length === 1 ?
+    ["old", "current"].find(item => item === params.get("reply")) ?? "" : "";
+  const check = assigned && params.getAll("check").length === 1 ?
+    ["fresh", "prior", "hold"].find(item => item === params.get("check")) ?? "" : "";
+  return {assigned, reply, check};
+}
+
+function reviewStatus(state) {
+  const {file} = followUp(late.entries, state.reply, state.check);
+  if (file.reviewed) return "Alex reviewed the corrected file. The repair still needs a separate human decision.";
+  if (!file.ready) return state.assigned ? "Val still owes a response to B-03." : "Maya still needs to assign B-03 to Val.";
+  return "Val answered B-03. Alex still owes a fresh review.";
+}
+
+function disputePanel(state, onChange) {
+  const block = element("section", "desk-dispute-panel");
+  block.setAttribute("aria-label", "Resolve the disputed line number");
+  const note = element("div", "reply-card");
+  const result = element("div", "review-result");
+  result.id = "follow-result";
+  result.setAttribute("role", "status");
+  const controls = element("div", "follow-controls");
+  const trail = element("ol", "follow-history");
+  const assign = button("Ask Val to investigate now", "assign-val", () => {
+    state.assigned = true;
+    render();
+    controls.querySelector("button").focus();
+  });
+  const reply = (value) => {
+    state.reply = value;
+    state.check = "";
+    render();
+  };
+  const decide = (value) => {
+    state.check = value;
+    render();
+  };
+  const replies = element("div", "follow-buttons",
+    button("A-03 · Earlier correction", "reply-old", () => reply("old")),
+    button("B-03 · Signed packing sheet", "reply-current", () => reply("current")),
+    button("No reply yet", "reply-pending", () => reply("")));
+  const choices = element("div", "follow-buttons",
+    button("Use the 21:30 review", "review-prior", () => decide("prior")),
+    button("Ask Alex to review again", "review-fresh", () => decide("fresh")),
+    button("Leave for the next shift", "review-hold", () => decide("hold")));
+  controls.append(
+    element("div", "", element("h4", "", "Which record does Val return?"), replies, note),
+    element("div", "", element("h4", "", "What should Alex do?"), choices, result));
+  block.append(element("h3", "", "Can Alex review the file now?"),
+    paragraph("Sam questions which line Jo observed. A call to Val assigns the work. The answer must address B-03."),
+    assign, controls, element("details", "", element("summary", "", "Read the shift record after 21:30"), trail));
+  function render() {
+    assign.hidden = state.assigned;
+    controls.hidden = !state.assigned;
+    for (const [i, value] of ["old","current",""].entries())
+      replies.children[i].setAttribute("aria-pressed", String(state.reply === value));
+    for (const [i, value] of ["prior","fresh","hold"].entries())
+      choices.children[i].setAttribute("aria-pressed", String(state.check === value));
+    const {file, correction, changes, priorStillCurrent} = followUp(late.entries, state.reply, state.check);
+    note.replaceChildren(bold(correction ? "Val Ortiz · " + correction.reference : "Awaiting Val’s reply"),
+      paragraph(correction?.note ?? "Both crews reported, but the line number is still in dispute."));
+    const status = file.reviewed ? "Fresh review recorded · entry " + file.sequence :
+      state.check === "prior" && !priorStillCurrent ? "Earlier review out of date" :
+      state.check === "hold" ? "Next shift takes over" :
+      !file.ready ? "Review blocked · B-03 open" : "B-03 resolved · new review needed";
+    result.replaceChildren(bold(status), paragraph(reviewStatus(state)));
+    if (state.check === "prior") result.append(paragraph("Alex checked entry 8. The record now ends at entry " + file.sequence + ". The old draft cannot be used."));
+    if (state.check === "fresh" && !file.ready) result.append(paragraph("Two reports cannot settle Sam’s question. A fresh review needs the matching correction first."));
+    trail.replaceChildren(...changes.map(row => element("li", "",
+      bold(stamp(row) + " · " + row.actor + (row.reference ? " · " + row.reference : "")), paragraph(row.note))));
+    onChange();
+  }
+  render();
+  return block;
+}
+
+// The technical panel reads the currently displayed snapshot. A count match
+// checks freshness only, independently from the shift review or closure.
+function technicalPanel(article, navigation, currentFile) {
+  const section = element("section", "desk-tech");
+  section.hidden = true;
+  section.id = "desk-tech";
+  const title = heading("Technical · Which draft still matches?");
+  title.tabIndex = -1;
+  const select = element("select");
+  select.id = "draft-source";
+  const field = element("label", "", "Version supplied by the reviewer", select);
+  const result = element("div", "tech-outcome");
+  result.setAttribute("role", "status");
+  result.id = "draft-result";
+  const trigger = button("Technical", "open-technical", () => {
+    if (!section.hidden) return close();
+    section.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+    title.focus({preventScroll:true});
+    section.scrollIntoView({block:"start"});
+  });
+  trigger.setAttribute("aria-controls", section.id);
+  trigger.setAttribute("aria-expanded", "false");
+  function close() {
+    section.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.focus({preventScroll:true});
+    navigation.scrollIntoView({block:"start"});
+  }
+  navigation.append(trigger);
+  section.append(title,
+    paragraph("The application compares the entry number in the draft with the latest saved entry. Change the draft below while keeping this handoff fixed."),
+    field, result, button("Return to my decision", "close-technical", close));
+  article.prepend(section);
+  function evaluate() {
+    const file = currentFile();
+    const draft = select.value === "latest" ? file.sequence : reviewed.length > file.sequence ? file.lastReview : reviewed.length;
+    if (select.value === "unavailable") {
+      result.replaceChildren(bold("Pause · current record unavailable"),
+        paragraph("There is no current count to compare. Keep the draft and retry the read."));
+      return;
+    }
+    const match = matchesShiftVersion(draft, file.sequence);
+    result.replaceChildren(bold(match ? "Versions match" : "Draft out of date"),
+      paragraph("Draft entry " + draft + " · Latest entry " + file.sequence + " · " + (file.sequence - draft) + " later entries"),
+      paragraph(match ? "The count check passes. It cannot verify the repair." : "The application stops the save and keeps the draft."),
+      paragraph(file.concerns.length ? "Open question · B-03 still needs a matching reply." :
+        file.reviewed ? "Alex reviewed the current evidence. Verification remains a separate decision." :
+        file.missing.length ? "Missing shift · " + file.missing.join(" and ") : "Current reports still need human review."));
+  }
+  function refreshTechnical() {
+    const file = currentFile();
+    const prior = reviewed.length > file.sequence ? file.lastReview : reviewed.length;
+    select.replaceChildren(new Option("Earlier review · entry " + prior, "earlier"),
+      new Option("Current record · entry " + file.sequence, "latest"),
+      new Option("Current record unavailable", "unavailable"));
+    evaluate();
+  }
+  select.addEventListener("change", evaluate);
+  refreshTechnical();
+  return refreshTechnical;
+}
+
+function fundingDecision(panel, plan, state) {
+  const calls = plan ?? checklistPlan();
+  const counts = updates.map((item,index) => compare(item,calls[index]));
+  const missed = counts.reduce((n,r) => n + r.gaps,0);
+  const extra = counts.reduce((n,r) => n + r.repeats,0);
+  const {file} = followUp(late.entries, state.reply, state.check);
+  const summary = element("div", "funding-summary",
+    label(plan ? "Your three calls" : "Sample · Two names on file"),
+    element("div", "funding-counts",
+      element("div", "", bold(missed), " missed"), element("i", "", " · "),
+      element("div", "", bold(extra), " extra")),
+    paragraph(plan ? reviewStatus(state) : "The checklist missed the need for a new night report and a check of the disputed log."));
+  const outcome = element("div", "funding-result");
+  outcome.id = "funding-result";
+  outcome.setAttribute("role","status");
+  let costs;
+  function choose(pilot) {
+    if (!costs) return;
+    keep.setAttribute("aria-pressed", String(!pilot));
+    pilotButton.setAttribute("aria-pressed", String(pilot));
+    const {amount, difference} = costs;
+    const comparison = Math.abs(difference) < .5 ? "Both options cost the same to the nearest dollar." :
+      "EHS costs " + amount + (difference > 0 ? " more" : " less") + " than the tracker in year one.";
+    const handoff = !file.ready
+      ? "Sam’s question is open. Maya must track it through Val’s answer and Alex’s review."
+      : !file.reviewed ? "Val answered Sam. Maya still needs Alex to review the correction."
+      : "Maya got Sam’s question back to Alex for review. Include that second review in the cost.";
+    const price = Math.abs(difference) < .5 ? "Costs are tied" :
+      (difference < 0) === pilot ? "Lower modeled cost" : "Higher modeled cost";
+    const next = pilot
+      ? "Maya can time the same cases through review in both systems. Keep the tracker if it does as well for less."
+      : "Give each question a named owner. Have Maya time the same cases before changing tools.";
+    outcome.replaceChildren(bold((pilot ? "Pilot EHS" : "Keep the tracker") + " · " + price), paragraph(comparison),
+      paragraph(handoff), element("h3", "", "What to measure next"), paragraph(next),
+      paragraph("Count missing accounts, repeat calls and unresolved questions alongside staff minutes."));
+  }
+  const keep = button("Keep the tracker", "fund-tracker", () => choose(false));
+  const pilotButton = button("Pilot EHS", "fund-pilot", () => choose(true));
+  summary.append(element("div", "follow-buttons", keep, pilotButton), outcome);
+  panel.insertBefore(summary, panel.querySelector(".desk-next"));
+  return (comparison) => {
+    costs = comparison;
+    keep.disabled = pilotButton.disabled = !costs;
+    for (const option of [keep, pilotButton]) option.setAttribute("aria-pressed", "false");
+    outcome.textContent = costs ? "" : "Complete the worksheet first.";
+  };
 }
 
 export function renderDesk(main, navigation, params, values) {
@@ -281,17 +486,48 @@ export function renderDesk(main, navigation, params, values) {
   else dispatch(article, step, plan, answered);
   article.append(element("p", "desk-caption", "Synthetic exercise · Everyone receives the same shift reports. No requests are sent. No action is verified."));
   main.replaceChildren(article);
-  const links = [...navigation.querySelectorAll("a"), ...article.querySelectorAll("a")];
-  function updateCosts(inputs) {
-    for (const anchor of links) anchor.href = withCosts(anchor.hash, inputs);
+  const panel = article.querySelector("#dispatch-choice");
+  const state = trialState(params, plan);
+  const snapshot = () => plan.length === updates.length
+    ? followUp(late.entries, state.reply, state.check).file
+    : updates[step].file;
+  const refreshTechnical = technicalPanel(article, navigation, snapshot);
+  function withReview(route) {
+    if (plan.length !== updates.length) return route;
+    const query = new URLSearchParams(route.split("?")[1]);
+    if (query.get("plan") !== plan.join(".")) return route;
+    if (state.assigned && plan[2] !== "log") query.set("assigned", "yes");
+    if (state.reply) query.set("reply", state.reply);
+    if (state.check) query.set("check", state.check);
+    return "#/dispatch?" + query;
+  }
+  const links = [...navigation.querySelectorAll('a[href^="#/dispatch"]'), ...article.querySelectorAll('a[href^="#/dispatch"]')]
+    .map(anchor => [anchor, anchor.hash]);
+  function updateLinks(inputs) {
+    for (const [anchor, route] of links) anchor.href = withCosts(withReview(route), inputs);
   }
   if (model) {
+    const onComparison = fundingDecision(article.querySelector(".desk-choice"), completed ? plan : null, state);
     renderDeskCosts(model, values, ({assumptions: inputs}) => {
-      updateCosts(inputs);
-      history.replaceState(null, "", withCosts(pilotURL, inputs));
+      updateLinks(inputs);
+      history.replaceState(null, "", withCosts(withReview(pilotURL), inputs));
+    }, onComparison);
+  } else if (plan.length === updates.length && (!showWorkload || completed)) {
+    const handoff = article.querySelector(".desk-choice");
+    const latest = element("p", "desk-impact");
+    handoff.insertBefore(latest, handoff.querySelector(".desk-next"));
+    const follow = disputePanel(state, () => {
+      latest.textContent = reviewStatus(state);
+      updateLinks(values);
+      refreshTechnical();
+      history.replaceState(null, "", withCosts(withReview(resume), values));
     });
-  } else updateCosts(values);
-  const panel = article.querySelector("#dispatch-choice");
+    article.querySelector(".desk-grid").after(follow);
+    if (panel) {
+      follow.append(element("div", "desk-choice follow-next",
+        panel.querySelector(".desk-next"), panel.querySelector(".desk-retry")));
+    }
+  } else updateLinks(values);
   if (answered && panel) {
     panel.tabIndex = -1;
     panel.focus({preventScroll:true});

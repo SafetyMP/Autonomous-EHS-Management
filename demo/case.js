@@ -138,7 +138,7 @@ function packetPage(action) {
         </section></div>
         <div class="case-response"><p class="case-kicker">YOUR SHIFT HANDOFF</p><h3 id="case-decision">Who should receive the packet next?</h3>
           <div class="handoff-actions"><button type="button" data-handoff="returned">Return for evidence</button><button type="button" data-handoff="advanced">Send to ${action.reviewer}</button></div>
-          <div id="case-outcome" aria-live="polite"></div><a id="case-download" download="synthetic-CAPA-021-shift-note.txt" hidden>Download shift note</a><button type="button" id="case-replay" hidden>Replay the handoff</button>
+          <div id="case-outcome" aria-live="polite"></div><details id="case-handoff" hidden><summary>Read the receiving team’s handoff</summary><div></div></details><button type="button" id="case-replay" hidden>Replay the handoff</button>
         </div>
         <p class="trace-entry"><a data-trace-link href="#/technical">Trace this packet through verification →</a></p>
       </section>
@@ -174,7 +174,7 @@ function pilotPage() {
         <p>Ask workers and reviewers which observations each workflow lost at handoff. The director takes the plant manager a cost comparison, a count of late reviews and a sample of packets with operator feedback. Fund expansion only if the extra time recovered covers the extra cost and the pilot preserves field evidence. Keep the tracker if it meets the same standard at lower cost.</p>
         <p>OSHA recommends checking whether installed controls work and involving workers in that assessment. Its program-evaluation guidance identifies timely corrective action as a leading indicator. The worksheet inputs are fictional local planning assumptions.</p>
         <p><a data-section="packet" href="#/case?section=packet">Return to Maya’s conveyor file</a></p>
-        <div class="case-source-links"><a href="https://www.osha.gov/safety-management/hazard-prevention">OSHA · Checking control effectiveness with workers</a><a href="https://www.govinfo.gov/content/pkg/GOVPUB-L35-PURL-gpo142334/pdf/GOVPUB-L35-PURL-gpo142334.pdf">OSHA 3885 · Control effectiveness, worker participation and program evaluation (PDF)</a></div>
+        <div class="case-source-links"><a href="https://www.osha.gov/safety-management/hazard-prevention">OSHA · Checking control effectiveness with workers</a></div>
       </section>
     </article>`;
 }
@@ -200,26 +200,32 @@ export function renderPacket(container, selection, onChange) {
         "aria-pressed",
         String(selectedAction === button.dataset.handoff),
       );
-    const download = container.querySelector("#case-download");
-    download.hidden = !selectedAction;
+    const handoff = container.querySelector("#case-handoff");
+    handoff.hidden = !selectedAction;
+    handoff.open = false;
+    const body = handoff.querySelector("div");
+    body.replaceChildren();
     replay.hidden = !selectedAction;
     publish();
     if (!selectedAction) {
-      download.removeAttribute("href");
       outcome.textContent =
         "As shift coordinator, choose the packet’s next stop. Alex owns the final closure decision.";
       return;
     }
     const [title, consequence] = record[selectedAction];
     outcome.innerHTML = `<strong>${title}</strong><p>${consequence}</p><small>Modeled handoff · CAPA-021 stays “Ready for verification” in the source record.</small>`;
-    const note = [
+    const lines = [
       `Synthetic shift handoff · ${action.id} · Conveyor 3`,
-      `Action owner: ${action.owner}. Closure reviewer: ${action.reviewer}.`,
-      `Simulated handoff: ${title}. ${consequence}`,
-      container.querySelector("#field-handoff-note").textContent,
+      `${action.owner} owns the action. ${action.reviewer} reviews closure.`,
+      title, consequence,
+      ...container.querySelector("#field-handoff-note").textContent.split("\n").slice(1),
       "Source action stays Ready for verification. Nothing was submitted.",
-    ].join("\n\n");
-    download.href = `data:text/plain;charset=utf-8,${encodeURIComponent(note)}`;
+    ];
+    for (const line of lines) {
+      const part = document.createElement("p");
+      part.textContent = line;
+      body.append(part);
+    }
   }
 
   function showPacket() {
@@ -269,17 +275,17 @@ export function renderPilot(container, selection, onChange) {
 
 // The primary desk and older bookmarked worksheet share one set of inputs,
 // units, validation rules and year-one calculation.
-export function renderDeskCosts(container, values, onChange) {
+export function renderDeskCosts(container, values, onChange, onComparison) {
   container.innerHTML = `<div class="case-model">
     <h2>Handling costs in year one</h2>
     ${pilotInputs()}
     <div id="case-totals" class="case-totals" role="status"></div>
     <p>Multiply annual reviews by handling time and hourly cost. Add setup, training, hosting and support for each option. Field verification effort stays the same.</p>
   </div>`;
-  bindCosts(container, {assumptions: values}, onChange);
+  bindCosts(container, {assumptions: values}, onChange, onComparison);
 }
 
-function bindCosts(container, selection, onChange) {
+function bindCosts(container, selection, onChange, onComparison) {
   const worksheetValues = new Map(Object.entries(selection.assumptions));
   const publish = () =>
     onChange({ assumptions: Object.fromEntries(worksheetValues) });
@@ -302,10 +308,14 @@ function bindCosts(container, selection, onChange) {
     maximumFractionDigits: 0,
   });
   function updateCosts() {
+    const volume = model.querySelector("#case-volume").valueAsNumber;
+    for (const button of model.querySelectorAll("[data-volume]"))
+      button.setAttribute("aria-pressed", String(volume === Number(button.dataset.volume)));
     for (const input of inputs)
       worksheetValues.set(input.id.slice(5), input.value);
     publish();
     if (inputs.some((input) => !input.validity.valid)) {
+      onComparison?.(null);
       totals.textContent =
         "Complete each assumption with a value within its range to compare year-one costs.";
       return;
@@ -317,6 +327,7 @@ function bindCosts(container, selection, onChange) {
     const consoleCost =
       costPerMinute * read("console-time") + read("console-cost");
     const difference = consoleCost - tracker;
+    onComparison?.({difference, amount: currency.format(Math.abs(difference))});
     const costs = [
       ["Email handoff", email],
       ["Tracker", tracker],

@@ -914,4 +914,7 @@ footer a {
 .field-handoff pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 
 .shift-hero .shift-start { background: var(--sheet); color: var(--graphite); }
-#case-download:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; margin-right: .8rem; text-decoration: underline; }
+#case-handoff, #shift-handoff { margin-top:1rem; padding:.85rem; border:1px solid #bac3cd; background:white; color:var(--graphite); overflow-wrap:anywhere; }
+#case-handoff summary, #shift-handoff summary { font-weight:700; text-decoration:underline; }
+#case-handoff p, #shift-handoff p { margin:.6rem 0; }
+#case-handoff div > p:first-child, #shift-handoff div > p:first-child { font-weight:bold; }
