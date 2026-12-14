@@ -343,3 +343,34 @@
 .scope-calculator { background:var(--sheet); color:var(--graphite); padding:.65rem; }
 .desk-tech .scope-calculator label { margin:0 0 .4rem; }
 .scope-calculator output { font:700 .95rem/1.4 ui-monospace,monospace; color:var(--signal-ink); }
+
+.desk .desk-tech #open-workspace { background:var(--graphite); color:white; border-left:4px solid var(--signal); margin:.25rem 0; }
+.work-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin-block:.85rem; }
+.work-fields > :nth-child(n+3) { grid-column:1/-1; }
+.work-fields > * { min-width:0; }
+.desk-tech .work-fields label, .desk-tech #work-count { margin:0; }
+.work-fields input[type=search] { display:block; width:100%; max-width:100%; padding:.65rem; margin-top:.35rem; border:1px solid var(--steel); background:white; color:var(--graphite); font:inherit; font-weight:400; }
+.work-grants { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:.3rem .7rem; border:1px solid var(--rule); }
+.work-grants legend { font-weight:bold; }
+.desk-tech .work-grants label { display:flex; align-items:center; gap:.45rem; min-height:2.5rem; font-weight:500; }
+.work-grants input { flex-shrink:0; width:1.1rem; height:1.1rem; margin:0; accent-color:var(--signal-ink); }
+.work-record { align-self:start; }
+.work-record button:focus-visible, .work-record h3:focus-visible { outline:3px solid #ffc199; outline-offset:3px; }
+.work-hit, .work-refs { border-top:1px solid #677181; padding-top:.75rem; margin-top:.75rem; }
+.work-refs { font-size:.9rem; }
+.work-refs .scope-files { margin-top:.35rem; }
+.work-hit p { font-size:.93rem; }
+.desk .work-controls button:disabled { opacity:.65; }
+#work-result { color:#ffc199; font-weight:600; }
+#work-result > div { color:white; font-weight:400; margin-top:.85rem; }
+.work-queue { list-style:none; margin:.2rem 0 .75rem; padding:0; }
+.work-queue li { display:flex; gap:.75rem; justify-content:space-between; border-top:1px solid #677181; padding:.4rem .15rem; }
+.work-queue span { font-family:ui-monospace,monospace; }
+.work-new { color:#ffc199; font-weight:bold; }
+@media(max-width:540px) {
+  .work-fields { grid-template-columns:minmax(0,1fr); gap:.45rem; }
+  .desk-tech .work-fields select { margin-top:.2rem; padding:.5rem; }
+  .work-grants { padding:0 .35rem; font-size:.9rem; }
+  .desk .desk-tech .work-controls .follow-buttons { gap:.35rem; }
+  .desk .desk-tech .work-controls button { padding:.35rem .5rem; font-size:.92rem; }
+}

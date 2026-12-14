@@ -40,6 +40,7 @@ export function DashboardGroupedNav({
   const matches = findWorkspaces(sections, actions, search, filter);
   const total = matches.reduce((count, group) => count + group.items.length, 0);
   const activeHref = dashboardDestinationForPath(pathname)?.href;
+  const controlFocus = isRail ? "focus-visible:ring-primary-on-dark" : "focus-visible:ring-focus";
   const itemClass = isRail
     ? "nav-rail-item inline-flex min-h-11 w-full items-center gap-2 rounded-md text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-on-dark"
     : "inline-flex min-h-11 w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-foreground hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus";
@@ -76,12 +77,12 @@ export function DashboardGroupedNav({
       <label htmlFor={searchId} className="px-1 text-xs font-semibold">Find a workspace</label>
       <input id={searchId} type="search" value={search} onChange={(event) => setSearch(event.target.value)}
         placeholder="Try shift, TRIR or renewal"
-        className="min-h-11 w-full min-w-0 rounded-md border border-border bg-surface px-3 text-sm text-foreground placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" />
+        className={`min-h-11 w-full min-w-0 rounded-md border border-border bg-surface px-3 text-sm text-foreground placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 ${controlFocus}`} />
       {sections.length > 0 && (
         <label className="text-xs font-semibold">
           Workspace guide
           <select value={filter} onChange={event => setFilter(event.target.value)}
-            className="mt-2 block min-h-11 w-full min-w-0 rounded-md border border-border bg-surface px-2 text-sm font-normal text-foreground focus-visible:ring-2 focus-visible:ring-focus">
+            className={`mt-2 block min-h-11 w-full min-w-0 rounded-md border border-border bg-surface px-2 text-sm font-normal text-foreground focus-visible:outline-none focus-visible:ring-2 ${controlFocus}`}>
             <option value="all">All workspaces</option>
             <option value="intake">Start a field record</option>
             <option value="Core">Core workflows</option>
@@ -93,7 +94,7 @@ export function DashboardGroupedNav({
       {sections.length > 0 && guiding && (
         <div className="flex items-center justify-between gap-1 px-1 text-xs">
           <p role="status">{total ? `${total} ${total === 1 ? "match" : "matches"}` : "No matches in this view."}</p>
-          <button type="button" className="min-h-11 px-2 underline" onClick={() => {
+          <button type="button" className={`min-h-11 px-2 underline focus-visible:outline-none focus-visible:ring-2 ${controlFocus}`} onClick={() => {
             setFilter("all");
             setSearch("");
             document.getElementById(searchId)?.focus();

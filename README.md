@@ -4,7 +4,7 @@ A self-hosted Next.js and TypeScript application for recording incidents, assign
 
 **[Try the shift handoff business demo](https://safetymp.github.io/Autonomous-EHS-Management/)** · The separate [Pages simulation](demo/) uses fictional records in browser memory. Compare missed calls, repeat requests and pilot costs without signing in or changing application data.
 
-[Quick start](#run-the-application-locally) · [Shift review](#try-shift-evidence-review) · [Architecture](#request-path) · [Dashboard](#dashboard-workflows) · [Backend](#services-and-operations) · [Tests](#test-and-contribute)
+[Quick start](#run-the-application-locally) · [Field workflow](#follow-a-field-record) · [Shift review](#try-shift-evidence-review) · [Architecture](#request-path) · [Dashboard](#dashboard-workflows) · [Setup and services](#services-and-operations) · [Tests](#test-and-contribute)
 
 ## Trace a corrective action
 
@@ -37,6 +37,29 @@ npm run dev
 
 `demo:up` starts PostgreSQL, migrates it and seeds local accounts. Choose **Try demo admin** at [local sign-in](http://localhost:3000/sign-in). Stop the server with Ctrl+C, then run `docker compose --project-directory . -f deploy/docker-compose.demo.yml stop`. Disable demo mode in production.
 
+### Follow a field record
+
+**Without a database**, open **Technical → Try the field workspace** in the business demo. Choose **Report incident**, start the investigation and switch the proposed deadline from eight days to seven. The same action now appears in Maya’s field queue. Change the owner, progress the work and compare a current observer with an independent reviewer. The controls use example permissions and records in browser memory.
+
+**In the signed-in app**, choose an organization and use **Find a workspace** in the sidebar or mobile menu. Search by task, such as “shift evidence” or “credential expiry”. **Workspace guide → Start a field record** shows only the creation shortcuts available to this account. **Clear filters** restores the server-selected menu. A desk or field home preference changes the landing view. The server still controls menu and operation permissions.
+
+1. Use **Report incident** with `incident:create`. Open the new record with `incident:read`. The incident starts open. With `incident:update`, start the investigation and record causes. Sensitive fields require `incident:read_sensitive`. Closing later requires both a root cause summary and a closure justification of at least 20 characters each.
+2. In [Linked corrective actions](src/components/dashboard/incident-linked-capa-section.tsx), use `capa:create` to add a planned action. Its detail page links back to the incident. For an initial owner, deadline or plan approval chain, use the **Corrective actions** register and choose the incident as the source. Standalone actions need at least 20 characters explaining their purpose.
+3. Check the owner’s **Tasks & reviews**. The [personal queue](src/server/services/tasks/actionQueueQuery.ts) selects assigned actions pending approval, planned or in progress. The [field strip](src/components/dashboard/dashboard-action-queue-field-strip.tsx) shows up to three pending approvals and overdue actions or actions due within seven days. An undated action can appear on the desk and be absent from the field strip.
+4. With `capa:update`, progress a planned action through **Start work** and completion. A pending plan requires approval first. A completed action leaves the pending queue. Its shift review, effectiveness verification and the source incident’s closure are separate decisions.
+
+<details>
+<summary><strong>Other field records</strong> · Observations, inspections, permits and offline retry</summary>
+
+| Start | Follow the work |
+| --- | --- |
+| **Log observation** | Set a member and follow-up date in the [observation detail](src/app/dashboard/observations/%5BobservationId%5D/page.tsx). Linking an existing action requires `safety_observation:update` and `capa:read`. The open observation becomes acknowledged. A closed observation stays closed. |
+| **Start inspection** | The [inspection](src/server/trpc/routers/inspection.ts) starts scheduled. Assign a lead, start it and then complete it. Cancellation is available before completion. The status mutation needs `inspection:update`. |
+| **New permit** | Create a draft with a valid time window. Use `work_permit:update` to submit to named approvers. The assigned reviewer uses **Approvals** with `work_permit:approve`. Direct status changes cannot activate the permit. The environmental register has a separate workflow. |
+| **Offline retry** | Set `NEXT_PUBLIC_FIELD_OUTBOX=1` before building. The [IndexedDB queue](src/lib/offline/fieldOutbox.ts) covers selected creates, inspection status and permit submissions. Reconnect and inspect [replay results](src/components/field-outbox-global-sync.tsx). A queued item still needs server validation. Resolve permission, conflict or input errors before retrying. |
+
+</details>
+
 ### Try Shift evidence review
 
 Open **Actions & approvals → Corrective actions (CAPA)** and select a **completed** action awaiting verification. A fresh [demo seed](scripts/seed-demo.ts) includes “JHA and tooling kit for high-torque valve work”. Open [Shift evidence review](src/components/dashboard/shift-review-panel.tsx) on the action details page. Verified actions show a read-only history.
@@ -57,11 +80,13 @@ Use separate accounts in the same organization. The server records each signed-i
 1. The [App Router](src/app/) hosts sign-in and the authenticated [dashboard shell](src/components/dashboard-chrome.tsx). The [navigation filter](src/lib/dashboard-nav-filter.ts) uses a server-provided layout. A visible link alone grants no access.
 2. [React Query and tRPC](src/trpc/) call the [router registry](src/server/trpc/root.ts). [Better Auth](src/server/auth.ts) supplies the session. [Request context](src/server/trpc/context.ts), [protected procedures](src/server/trpc/init.ts) and [role permissions](src/lib/rbac.ts) control scoped operations.
 3. [Domain services](src/server/services/) implement workflow checks, automation and audit writes. [Drizzle](src/server/db/) persists records in PostgreSQL. [REST handlers](src/app/api/) cover identity provisioning, inbound events, Context Sync, jobs and health.
-4. [Pages](demo/) is a separate static client. **Technical → Explore 33 modules and services** maps the application, previews two menus and calculates a sample rate. These examples use local data. Run the app above to inspect real permissions, writes and integrations.
+4. [Pages](demo/) is a separate static client. **Technical → Explore 33 modules and services** maps the application, previews two menus and calculates a sample rate. The [workspace example](demo/workspace.mjs) uses compiled app rules for search, launches, queue priority and transitions. Run `node scripts/pages-workspace.mjs` after changing those [browser-safe inputs](scripts/pages-workspace.mjs). The [parity tests](tests/unit/pages-workspace.test.ts) check the generated file and example results. The application and Pages have separate deployment paths.
 
 ## Dashboard workflows
 
-In the app, search **Find a workspace** for a task such as “shift evidence” or “TRIR”. The [Workspace guide](src/components/dashboard-grouped-nav.tsx) filters the [visible menu by maturity](src/lib/dashboard/workspace-guide.ts) and reuses the [field launcher's permission checks](src/lib/dashboard/field-intake.ts) for intake shortcuts. See the [navigation tests](tests/unit/dashboard/workspace-guide.test.ts).
+The [Workspace guide](src/components/dashboard-grouped-nav.tsx) filters the [visible menu by maturity](src/lib/dashboard/workspace-guide.ts) and reuses the [field launcher's permission checks](src/lib/dashboard/field-intake.ts) for intake shortcuts. See the [navigation tests](tests/unit/dashboard/workspace-guide.test.ts).
+
+To reproduce the demo’s rate calculation, open **Reports & evidence → Incidence rates**. Select the establishment and year, save annual hours and choose **Compute and save snapshot** with an authorized test account. Compare two recordable cases over 200,000 hours (rate 2) with 400,000 (rate 1). A complete twelve-month grid replaces annual hours. A partial grid keeps the annual total and reports a warning. Zero hours yields no rate. The example fixes the case count. The server derives it from [recordable data](src/server/services/complianceRecordableDrivers.ts).
 
 Expand a work area for its entry points and tests. [Core](docs/module-maturity.md) means a full workflow or register. **Connected** features link into other workflows. **Plumbing** marks a limited implementation. A navigation or catalog check covers only that part of a feature. See the [user manual](docs/workflows/user-manual-ehs-console.md) for screen-by-screen instructions.
 
@@ -156,7 +181,20 @@ Expand a work area for its entry points and tests. [Core](docs/module-maturity.m
 
 ## Services and operations
 
-Backend features can require a separate process, database or provider. Inspect the [environment examples](deploy/env/) and [deployment guide](deploy/README.md) before enabling them. Production needs its own secrets, rate limiting and a non-demo configuration.
+Start with the [environment examples](deploy/env/) and [deployment guide](deploy/README.md). A local `GET /api/health` returns `database: "up"` after a successful database query or HTTP 503 on failure. If reads work and writes fail, check the active organization and permissions. With `DEMO_MODE=true`, `DEMO_READ_ONLY=true` blocks protected mutations. Disable demo mode in production and configure separate credentials and Upstash rate limiting.
+
+<details>
+<summary><strong>Operator checklist</strong> · Sign-in, connectors, jobs, optional models and evidence</summary>
+
+| Surface | Configure and verify |
+| --- | --- |
+| Identity | Configure `OIDC_DISCOVERY_URL`, client ID and secret, then `NEXT_PUBLIC_ENTERPRISE_SSO=1` for the sign-in control. With JIT enabled, inspect claim rules under **Integrations → Multi-org OIDC JIT rules**. SCIM uses a separate organization token. Review [group mapping](src/components/dashboard/portco-identity-panel.tsx) before provisioning. |
+| Connector ingress | Start with `npm run portco:pilot-verify`. Expect four checked samples and no requests. An authorized staging run with `-- --live` sends data and needs `PORTCO_PILOT_BASE_URL` and `INTEGRATION_INBOUND_SECRET`. Compare **Recent events**, **Failed events**, connector mappings and [Roster drift](src/components/dashboard/integrations-platform-panel.tsx) before replay. Confirm training completions in **Training**. |
+| Context and delivery | The organization administrator controls Context Sync separately from ISO organization context. Check actor grants and version provenance via the [REST handlers](src/app/api/contextsync/). Outbound operational webhooks have separate organization destinations and event subscriptions. |
+| Scheduling | Configure `CRON_SECRET` for the scheduled routes. Inspect **Integrations → Scheduled job health**. Durable queueing requires `PG_BOSS_ENABLED=true` and a separate worker connected to the same database. `JOB_QUEUE_ENABLED=true` alone provides development logging only. |
+| Drafts and evidence | For governed proposals, configure the [AI gateway](src/lib/ai/gateway.ts), ingest approved excerpts into **Knowledge library** with `rag:ingest`, then review cited text with the required read and AI permissions. `NEXT_PUBLIC_LOCAL_INTAKE_SLM=1` reserves local routing and supplies no model. The evidence upload stub returns HTTP 501. Use references to material stored elsewhere. |
+
+</details>
 
 <details>
 <summary><strong>Access &amp; intake services</strong> · Sessions &amp; organizations, Request limits, Offline field outbox, Worker consultation, Evidence references, Assisted intake, Injury and illness records</summary>
@@ -211,7 +249,7 @@ Backend features can require a separate process, database or provider. Inspect t
 ## Test and contribute
 
 - Run `npm run verify` for ESLint, TypeScript and Vitest. [Database and browser tests](docs/qa/README.md) need additional setup.
-- Use `npm run test:unit -- tests/unit/application-scope.test.ts` for the map and README checks. For database-backed verification, use a disposable database as described in [QA](docs/qa/README.md).
+- Use `npm run test:unit -- tests/unit/application-scope.test.ts tests/unit/pages-workspace.test.ts` for the map, workflow and README checks. For database-backed verification, use a disposable database as described in [QA](docs/qa/README.md).
 - Run `npm run test:e2e:smoke` against the seeded app with test credentials. Run `npm run test:e2e:a11y` for accessibility. Authenticated smoke cases may skip without credentials.
 - With Lean available, `npm run verify:lean` checks selected models. Run `lean -DwarningAsError=true --run formal/Retention.lean` separately.
 - For [Pages](docs/engineering/github-pages-demo.md), install Chromium with `npx playwright install chromium` and run `npm run test:pages`.

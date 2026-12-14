@@ -18,6 +18,10 @@ vi.mock("@/trpc/react", () => ({
 
 test.each(["sidebar", "drawer"] as const)("the %s keeps limited features labelled and preserves field restrictions", variant => {
   const html = renderToStaticMarkup(createElement(DashboardGroupedNav, {variant}));
+  const ring = variant === "sidebar" ? "focus-visible:ring-primary-on-dark" : "focus-visible:ring-focus";
+  for (const control of ["input", "select"]) {
+    expect(html.match(new RegExp(`<${control}[^>]+>`))?.[0]).toContain("focus-visible:ring-2 " + ring);
+  }
   expect(html.match(/href="/g)).toHaveLength(25);
   expect(html).toContain("Workspace guide");
   expect(html).toContain("Start a field record");
