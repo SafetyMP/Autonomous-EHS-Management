@@ -46,6 +46,8 @@ npm run dev
 
 ## Dashboard workflows
 
+In the app, search **Find a workspace** for a task such as “shift evidence” or “TRIR”. The [Workspace guide](src/components/dashboard-grouped-nav.tsx) filters the [visible menu by maturity](src/lib/dashboard/workspace-guide.ts) and reuses the [field launcher's permission checks](src/lib/dashboard/field-intake.ts) for intake shortcuts. See the [navigation tests](tests/unit/dashboard/workspace-guide.test.ts).
+
 Expand a work area for its entry points and tests. [Core](docs/module-maturity.md) means a full workflow or register. **Connected** features link into other workflows. **Plumbing** marks a limited implementation. A navigation or catalog check covers only that part of a feature. See the [user manual](docs/workflows/user-manual-ehs-console.md) for screen-by-screen instructions.
 
 <details>
