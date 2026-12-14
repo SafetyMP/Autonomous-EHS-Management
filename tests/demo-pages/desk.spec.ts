@@ -267,3 +267,51 @@ test("bookmarked technical guides preserve the trial when inspecting GitHub", as
     ), repo)).toBe(true);
   }
 });
+
+for (const width of [320, 1280]) {
+  test(`inspect dashboard modules and backend services at ${width}px`, async ({page}) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("./");
+    await expect(page.locator("#open-map")).toBeHidden();
+    await page.locator("#open-technical").click();
+    await page.locator("#draft-source").selectOption("latest");
+    await page.locator("#open-map").press("Enter");
+    const select = (name: string, choice: string) => page.locator("#scope-" + name).selectOption(choice);
+    await expect(page.locator(".desk-replay")).toContainText("33 of 33 destinations");
+    await select("mode", "field");
+    await select("area", "Administration");
+    await expect(page.locator(".desk-replay")).toContainText("25 of 33 destinations · Hidden");
+    await select("feature", "privacy-requests");
+    await expect(page.locator("#scope-info")).toContainText("Plumbing · Limited implementation");
+    await select("area", "Access & intake services");
+    await select("feature", "evidence");
+    await expect(page.locator("#scope-info")).toContainText("HTTP 501");
+    await expect(page.locator("#scope-mode")).toBeHidden();
+    await select("area", "Storage, jobs & delivery");
+    await select("feature", "worker");
+    await expect(page.locator("#scope-info")).toContainText("pg-boss");
+    await select("area", "Reports & evidence");
+    await select("feature", "analytics/incidence-rates");
+    await expect(page.locator("#sample-rate")).toContainText("= 2");
+    await page.locator("#sample-hours").selectOption("0");
+    await expect(page.locator("#sample-rate")).toContainText("unavailable");
+    await page.locator("#sample-hours").selectOption("400000");
+    await expect(page.locator("#sample-rate")).toContainText("= 1");
+    for (const link of await page.locator("#scope-info a").all()) {
+      await expect(link).toHaveAttribute("href", /^https:\/\/github\.com\/SafetyMP\/Autonomous-EHS-Management\/blob\/main\//);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze()).violations).toEqual([]);
+    await page.locator("#back-draft").click();
+    await expect(page.locator("#open-map")).toBeFocused();
+    await expect(page.locator("#draft-source")).toHaveValue("latest");
+    await expect(page.locator("#draft-result")).toContainText("Versions match");
+    await page.locator("#open-map").click();
+    await page.locator("#close-map").click();
+    await expect(page.locator("#open-technical")).toBeFocused();
+    await page.locator("#open-technical").click();
+    await expect(page.locator("#draft-result")).toBeVisible();
+  });
+}

@@ -1,3 +1,4 @@
+import { areas, modules, menuFor, exampleRate } from "./application-scope.mjs";
 import { followUp } from "./dispute.mjs";
 import { action, assumptions, renderDeskCosts } from "./case.js";
 import { reviewedExample } from "./revision-case.js";
@@ -355,14 +356,89 @@ function disputePanel(state, onChange) {
 }
 
 // These are repository paths, never values from a bookmark or the shift data.
-function developerTrace() {
+function source(path, caption) {
   const repo = "https://github.com/SafetyMP/Autonomous-EHS-Management";
-  const source = (path, caption) => {
-    const anchor = link(path ? repo + "/blob/main/" + path : repo, "", caption);
-    anchor.target = "_blank";
-    anchor.rel = "noopener noreferrer";
-    return anchor;
+  const kind = path.endsWith("/") ? "/tree/main/" : "/blob/main/";
+  const anchor = link(path ? repo + kind + path : repo, "", caption);
+  anchor.target = "_blank";
+  anchor.rel = "noopener noreferrer";
+  return anchor;
+}
+
+function exampleCalculator() {
+  const hours = element("select", "", new Option("200,000", "200000"),
+    new Option("400,000", "400000"), new Option("0", "0"));
+  hours.id = "sample-hours";
+  const output = element("output");
+  output.id = "sample-rate";
+  const update = () => {
+    const rate = exampleRate(Number(hours.value));
+    output.value = rate === null ? "Rate unavailable · No hours" : "2 × 200,000 ÷ " + hours.selectedOptions[0].text + " = " + rate;
   };
+  hours.addEventListener("change", update);
+  update();
+  return element("div", "scope-calculator", element("label", "", "Browser example · Hours worked", hours), output);
+}
+
+function applicationExplorer(back, close) {
+  const area = element("select");
+  area.id = "scope-area";
+  const feature = element("select");
+  feature.id = "scope-feature";
+  const mode = element("select", "", new Option("Desk", "desk"), new Option("Field · limited role", "field"));
+  mode.id = "scope-mode";
+  const navigation = element("div", "", element("label", "", "Menu preview", mode));
+  const visibility = paragraph();
+  visibility.setAttribute("role", "status");
+  navigation.append(visibility);
+  const info = element("div", "scope-info");
+  info.id = "scope-info";
+  info.setAttribute("aria-live", "polite");
+  const byArea = () => areas[area.selectedIndex].items;
+  const selected = () => byArea()[feature.selectedIndex];
+  function preview() {
+    const items = menuFor(mode.value);
+    visibility.replaceChildren(bold(items.length + " of " + modules.length + " destinations · " +
+      (items.includes(selected()) ? "Listed" : "Hidden")), " in this menu. Access still depends on permissions.");
+  }
+  function show() {
+    const item = selected();
+    navigation.hidden = !item.route;
+    if (item.route) preview();
+    const tiers = { Core:"Full workflow", Connected:"Linked workspace", Plumbing:"Limited implementation" };
+    const subtitle = item.route ? item.stage + " · " + tiers[item.stage] : item.stage;
+    info.replaceChildren(element("p", "scope-stage", subtitle), element("h3", "", item.title));
+    if (item.route) info.append(element("code", "", item.route));
+    info.append(paragraph(item.description), paragraph(bold("Inspect locally · "), item.inspect));
+    if (item.key === "analytics/incidence-rates") info.append(exampleCalculator());
+    const files = element("div", "scope-files");
+    for (const path of item.source) {
+      const filename = path.split("/").filter(Boolean).at(-1);
+      files.append(source(path, filename === "page.tsx" ? "Page" : filename));
+    }
+    info.append(paragraph(bold("Source · GitHub opens in new tabs")), files,
+      paragraph(bold("Test · "), source(item.check, item.evidence)));
+  }
+  function populate() {
+    feature.replaceChildren(...byArea().map(item => new Option(item.title, item.key)));
+    show();
+  }
+  for (const group of areas) area.append(new Option(group.name + " (" + group.items.length + ")", group.name));
+  area.addEventListener("change", populate);
+  feature.addEventListener("change", show);
+  mode.addEventListener("change", preview);
+  populate();
+  const title = heading("Technical · Application map");
+  title.tabIndex = -1;
+  const controls = element("div", "desk-replay", title,
+    paragraph("Browse the dashboard and services. Examples run here with fictional data. No server connections."),
+    element("label", "", "Work area or service", area), element("label", "", "Feature", feature), navigation,
+    element("div", "follow-buttons", button("Back to draft check", "back-draft", back),
+      button("Return to my decision", "close-map", close)));
+  return [controls, info];
+}
+
+function developerTrace() {
   return element("section", "desk-source",
     element("h3", "", "Trace the verification check"),
     paragraph(source("", "EHS on GitHub"), " · New tabs"),
@@ -403,6 +479,7 @@ function technicalPanel(article, navigation, currentFile) {
   trigger.setAttribute("aria-expanded", "false");
   function close() {
     section.hidden = true;
+    section.replaceChildren(replay, trace);
     trigger.setAttribute("aria-expanded", "false");
     trigger.focus({preventScroll:true});
     navigation.scrollIntoView({block:"start"});
@@ -410,8 +487,20 @@ function technicalPanel(article, navigation, currentFile) {
   navigation.append(trigger);
   const replay = element("div", "desk-replay", title,
     paragraph("Browser simulation · No API calls or writes."),
-    field, result, button("Return to my decision", "close-technical", close));
-  section.append(replay, developerTrace());
+    field, result);
+  const trace = developerTrace();
+  const browse = button("Explore 33 modules and services →", "open-map", () => {
+    const back = () => {
+      section.replaceChildren(replay, trace);
+      browse.focus({preventScroll:true});
+      section.scrollIntoView({block:"start"});
+    };
+    section.replaceChildren(...applicationExplorer(back, close));
+    section.querySelector("h2").focus({preventScroll:true});
+    section.scrollIntoView({block:"start"});
+  });
+  replay.append(element("div", "follow-buttons", browse, button("Return to my decision", "close-technical", close)));
+  section.append(replay, trace);
   article.prepend(section);
   function evaluate() {
     const file = currentFile();

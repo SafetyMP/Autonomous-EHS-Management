@@ -331,3 +331,15 @@
   .desk .desk-dispute-panel .follow-buttons button { flex:1 1 100%; }
   .desk .desk-tech select { font-size:.9rem; }
 }
+
+.desk-tech > * { min-width:0; }
+.desk .desk-tech #open-map { background:var(--graphite); color:white; border-left:4px solid var(--signal); }
+.scope-info { background:var(--graphite); color:white; padding:clamp(.8rem,2vw,1.3rem); line-height:1.4; }
+.scope-info .scope-stage { margin-top:0; font:700 .85rem/1.4 ui-monospace,monospace; color:#ffc199; }
+.scope-info h3 { font-size:1.35rem; margin:0; }
+.scope-info a { font-weight:600; color:#ffc199; text-underline-offset:.2em; }
+.scope-info a:focus-visible { outline-color:white; }
+.scope-files { display:flex; flex-wrap:wrap; gap:.35rem 1rem; }
+.scope-calculator { background:var(--sheet); color:var(--graphite); padding:.65rem; }
+.desk-tech .scope-calculator label { margin:0 0 .4rem; }
+.scope-calculator output { font:700 .95rem/1.4 ui-monospace,monospace; color:var(--signal-ink); }
