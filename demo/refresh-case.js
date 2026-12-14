@@ -1,5 +1,5 @@
 import { action } from "./case.js";
-import { reviewedExample, history } from "./revision-case.js";
+import { reviewedExample, history, shiftSourceLinks } from "./revision-case.js";
 import { matchesShiftVersion, verificationBrief } from "./revision-review.mjs";
 
 const options = {
@@ -84,7 +84,8 @@ export function renderRefresh(main, selection, save) {
       <h2>${packet ? "Refreshed packet" : "Earlier snapshot only"} · November 2026 · UTC</h2>
       ${!packet ? `<p>${checked ? "The latest packet could not be read." : "No refresh requested."}</p>` : ""}
       ${history(packet?.entries ?? events)}
-      <p>The <a href="https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/demo/revision-review.mjs">shared evaluator</a> reads fictional entries here. The application locks the action at save, reads the current entry count and compares it with the file Alex acknowledged. A mismatch stops the save. Verification remains a human decision.</p>
+      <p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/demo/revision-review.mjs">shared evaluator</a> reads fictional entries here. The application locks the action at save, reads the current entry count and compares it with the file Alex acknowledged. A mismatch stops the save. Verification remains a human decision.</p>
+      ${shiftSourceLinks}
     </article>`;
     return;
   }

@@ -11,6 +11,9 @@
     "url": "https://github.com/SafetyMP/Autonomous-EHS-Management/issues"
   },
   "homepage": "https://safetymp.github.io/Autonomous-EHS-Management/",
+  "release": {
+    "extends": "./scripts/release-npm/release.cjs"
+  },
   "engines": {
     "node": ">=22 <23",
     "npm": ">=10.9.2 <11"
@@ -25,17 +28,18 @@
     "verify": "npm run lint && npx tsc --noEmit && npm test",
     "verify:all": "npm run verify && npm run test:e2e:smoke",
     "audit:matrix-greps": "bash scripts/audit-matrix-greps.sh",
-    "db:generate": "drizzle-kit generate",
+    "db:generate": "drizzle-kit generate --config=drizzle/drizzle.config.ts",
     "db:migrate": "tsx scripts/migrate.ts",
     "demo:up": "tsx scripts/demo-up.ts",
-    "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio",
+    "db:push": "drizzle-kit push --config=drizzle/drizzle.config.ts",
+    "db:studio": "drizzle-kit studio --config=drizzle/drizzle.config.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:seed:ci": "tsx scripts/seed-ci-e2e.ts",
     "db:seed:demo": "tsx scripts/seed-demo.ts",
     "db:seed:demo:reset": "tsx scripts/reset-demo-org.ts",
     "test": "vitest run --coverage",
     "test:unit": "vitest run",
+    "test:pages": "playwright test --config tests/playwright.demo.config.ts",
     "test:e2e": "playwright test",
     "test:e2e:smoke": "playwright test tests/e2e --grep @smoke",
     "test:e2e:a11y": "playwright test --project=a11y",
@@ -93,7 +97,7 @@
     "tsx": "^4.23.13",
     "typescript": "^6",
     "vitest": "4.1.12",
-    "npm": "file:tools/release-npm"
+    "npm": "file:scripts/release-npm"
   },
   "overrides": {
     "undici": "^8.12.3",

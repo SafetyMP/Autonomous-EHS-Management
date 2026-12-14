@@ -20,4 +20,4 @@ excellence reviews immutable root-produced evidence. Work in isolated roots, nev
 corporate approval state, and never self-approve. A site role cannot return work to
 corporate design; that boundary requires an explicit user rework authorization.
 
-Site id: `ehs`. Prior Cursor Harness v4 is under `_archives/harness-v4/`.
+Site id: `ehs`. Prior Cursor Harness v4 is under `docs/history/archives/harness-v4/`.

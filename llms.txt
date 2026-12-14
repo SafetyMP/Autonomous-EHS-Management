@@ -15,13 +15,13 @@ This optional navigation index helps readers and agents find authoritative proje
 ## Current documentation
 
 - [Documentation index](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/README.md): task-oriented documentation map
-- [User manual](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/user-manual-ehs-console.md): corporate navigation and operational journeys
-- [Self-host quickstart](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/self-host-quickstart.md): full application infrastructure, configuration, and runtime checks
-- [Pages demo guide](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/github-pages-demo.md): separate static artifact, testing, and deployment
+- [User manual](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/workflows/user-manual-ehs-console.md): corporate navigation and operational journeys
+- [Self-host quickstart](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/runbooks/self-host-quickstart.md): full application infrastructure, configuration, and runtime checks
+- [Pages demo guide](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/engineering/github-pages-demo.md): separate static artifact, testing, and deployment
 - [Architecture](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/engineering/architecture-map.md): full application system boundaries
 - [Codebase map](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/engineering/codebase-layout.md): source locations
 - [AI-governed intake](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/docs/workflows/ai-governed-intake.md): proposal-only AI and human closure
-- [Security reporting](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/SECURITY.md): private vulnerability reporting; do not post active findings in public issues
+- [Security reporting](https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/.github/SECURITY.md): private vulnerability reporting; do not post active findings in public issues
 
 ## Contributing and agent guidance
 

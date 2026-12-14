@@ -12,7 +12,7 @@ import { eq } from "drizzle-orm";
 import { loadEnvFiles } from "./lib/load-env";
 import { ensureDeskContributorForUser, ensureRbacForUser } from "./lib/seed-shared";
 
-config({ path: resolve(process.cwd(), ".env.ci") });
+config({ path: resolve(process.cwd(), "deploy/env/.env.ci") });
 loadEnvFiles();
 
 async function ensureAuthUser(opts: {

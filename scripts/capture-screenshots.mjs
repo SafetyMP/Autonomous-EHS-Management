@@ -2,7 +2,7 @@
  * Capture README screenshots and demo GIF from a running dev server.
  *
  * Usage:
- *   cp .env.demo.example .env.local
+ *   cp deploy/env/.env.demo.example .env.local
  *   npm run demo:up && npm run dev
  *   npm run screenshots
  *
@@ -28,7 +28,7 @@ import { PNG } from "pngjs";
 
 loadEnv({ path: path.join(path.dirname(fileURLToPath(import.meta.url)), "..", ".env.local") });
 loadEnv({
-  path: path.join(path.dirname(fileURLToPath(import.meta.url)), "..", ".env.demo.example"),
+  path: path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "deploy/env/.env.demo.example"),
   override: false,
 });
 

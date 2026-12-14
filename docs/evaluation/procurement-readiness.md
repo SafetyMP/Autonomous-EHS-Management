@@ -18,7 +18,7 @@ It covers: ROI framing, pilot structure, economic moat narrative, implementation
 
 **Category label (RFP consistency):** **IMS-style EHS console** — integrated management system breadth for incidents, CAPA, permits, training, and audit evidence in one Postgres schema. **Not** a full **EHSQ suite replacement** (occupational health clinic depth, agency e-filing, no-code workflow design)—see [portco-module-value-assessment.md](portco-module-value-assessment.md) and §12 below.
 
-**Product names:** **Autonomous EHS** (repo and diligence), **EHS Console** (signed-in UI and [user manual](../user-manual-ehs-console.md)).
+**Product names:** **Autonomous EHS** (repo and diligence), **EHS Console** (signed-in UI and [user manual](../workflows/user-manual-ehs-console.md)).
 
 **Supporting line:** *Find work, connect incidents to corrective actions, and retain ownership of records.* People remain accountable for approvals, investigation closure, and effectiveness verification.
 
@@ -40,17 +40,17 @@ It covers: ROI framing, pilot structure, economic moat narrative, implementation
 
 ## 3. Onboarding & customer success (lightweight)
 
-- **Orientation:** [Public read-only walkthrough](../github-pages-demo.md) with synthetic examples; this does not validate authentication or operational workflows.
-- **Technical onboarding:** [Local full-app demo](../../README.md#run-the-demo) (`demo:up`) or [self-hosted deployment](../self-host-quickstart.md), with runtime health and protected-route acceptance.
+- **Orientation:** [Public read-only walkthrough](../engineering/github-pages-demo.md) with synthetic examples; this does not validate authentication or operational workflows.
+- **Technical onboarding:** [Local full-app demo](../../README.md#run-the-application-locally) (`demo:up`) or [self-hosted deployment](../runbooks/self-host-quickstart.md), with runtime health and protected-route acceptance.
 - **Org onboarding:** First admin signup + `db:seed` linking; document RBAC role intent in internal runbooks (avoid exposing permission keys to end users—see [ehs-technical-writer](../../.cursor/skills/ehs-technical-writer-enablement/SKILL.md)).
 
 ---
 
 ## 4. Enterprise deployment path
 
-- **Full application:** Tenant-operated Next.js application with authentication, RBAC, and PostgreSQL. Use the [Docker/GHCR package and self-host guide](../self-host-quickstart.md), `deploy/k8s/`, and Terraform starters as appropriate; cron jobs call secured `/api/cron/*` routes.
+- **Full application:** Tenant-operated Next.js application with authentication, RBAC, and PostgreSQL. Use the [Docker/GHCR package and self-host guide](../runbooks/self-host-quickstart.md), `deploy/k8s/`, and Terraform starters as appropriate; cron jobs call secured `/api/cron/*` routes.
 - **Optional provider hosting:** Operators may choose managed infrastructure, including Vercel, with their own database and credentials. The repository does not supply a managed SaaS service or support SLA.
-- **Public walkthrough:** [GitHub Pages](../github-pages-demo.md) serves only static synthetic records; it is separate from the full application and its deployment verification.
+- **Public walkthrough:** [GitHub Pages](../engineering/github-pages-demo.md) serves only static synthetic records; it is separate from the full application and its deployment verification.
 
 **SSO:** Optional **OIDC** via Better Auth Generic OAuth when `OIDC_*` env vars are set ([OIDC configuration and JIT rules](../runbooks/OIDC_JIT_PROVISIONING.md)). **Default:** new users require org membership (admin invite or seed)—no automatic tenant provisioning. **Optional:** JIT provisioning when `OIDC_JIT_ENABLED=true` and related env vars are set—review with IdP owners and counsel before production ([OIDC_JIT_PROVISIONING.md](../runbooks/OIDC_JIT_PROVISIONING.md)). **SCIM** Users/Groups (MVP) ships for PortCo identity—see [hris-portco-integration-playbook.md](../roadmap/hris-portco-integration-playbook.md).
 
@@ -67,7 +67,7 @@ It covers: ROI framing, pilot structure, economic moat narrative, implementation
 
 ### Staging acceptance / QA artifacts
 
-QA dossiers retain historical navigation names and evidence. Use the [current user manual](../user-manual-ehs-console.md) for corporate work areas and exercise the deployed application for fresh acceptance; the static walkthrough is not operational UAT.
+QA dossiers retain historical navigation names and evidence. Use the [current user manual](../workflows/user-manual-ehs-console.md) for corporate work areas and exercise the deployed application for fresh acceptance; the static walkthrough is not operational UAT.
 
 - **Business-facing staging / UAT checklist:** [staging-uat-desk-to-field.md](../qa/staging-uat-desk-to-field.md) — desk-to-field acceptance for pilots and releases.
 - **Mutation auditability inventory:** [mutation-auditability-matrix.md](../qa/mutation-auditability-matrix.md) — which IMS mutations write `audit_log` (spot-check for procurement evidence; coverage is intentionally partial per [docs/regulatory/COMPLIANCE.md](../regulatory/COMPLIANCE.md)).
@@ -143,16 +143,16 @@ Avoid claiming **contractor network effects** until network features exist.
 | Workflow examples | [workflow-depth.md](../workflows/workflow-depth.md) |
 | Deployment | README + [devops-sre](../../.cursor/skills/devops-sre/SKILL.md) + optional [cursor-tool-connections-deployment](../engineering/cursor-tool-connections-deployment.md) (Cursor MCP scope) |
 | Product screenshots | [Asset inventory](../assets/README.md); verify capture date and scope before using as current UI evidence |
-| Use case documentation | [user-manual-ehs-console.md](../user-manual-ehs-console.md) |
+| Use case documentation | [user-manual-ehs-console.md](../workflows/user-manual-ehs-console.md) |
 | Case studies | [Synthetic narratives and pilot template](../case-studies/); no customer outcome claim |
 | OSS / TCO snapshot | [`open-source-tco.md`](open-source-tco.md) |
 | OSS governance & evergreen intent | [`docs/engineering/GOVERNANCE.md`](../engineering/GOVERNANCE.md) |
-| Self-host reference deployment | [`self-host-quickstart.md`](../self-host-quickstart.md) |
+| Self-host reference deployment | [`self-host-quickstart.md`](../runbooks/self-host-quickstart.md) |
 | Integration inbound contract | [`integration-inbound-contract.md`](../integrations/integration-inbound-contract.md) |
 
 ## 11. Security diligence pointers
 
-For **SAST / appsec** reviews, point auditors to [SECURITY.md](../../SECURITY.md), [devsecops-sast skill](../../.cursor/skills/devsecops-sast-audit/SKILL.md), and high-risk paths: [`proxy.ts`](../../src/proxy.ts), auth, tRPC context, cron auth, RAG ingest URLs, `safeAppRelativePath` for redirects.
+For **SAST / appsec** reviews, point auditors to [SECURITY.md](../../.github/SECURITY.md), [devsecops-sast skill](../../.cursor/skills/devsecops-sast-audit/SKILL.md), and high-risk paths: [`proxy.ts`](../../src/proxy.ts), auth, tRPC context, cron auth, RAG ingest URLs, `safeAppRelativePath` for redirects.
 
 ---
 

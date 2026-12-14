@@ -2,7 +2,7 @@
 
 This repo can move work off the HTTP request thread using **[pg-boss](https://github.com/timgit/pg-boss)** on PostgreSQL. Typed job names live in [`src/server/jobs/types.ts`](../../src/server/jobs/types.ts); producers call [`getJobQueue()`](../../src/server/jobs/queue.ts).
 
-These jobs belong to the full application. The [public read-only walkthrough](../github-pages-demo.md) has no database or background workers.
+These jobs belong to the full application. The [public read-only walkthrough](../engineering/github-pages-demo.md) has no database or background workers.
 
 ## Production job-model decision (D-004 / R-011)
 

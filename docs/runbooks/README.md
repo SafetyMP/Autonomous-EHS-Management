@@ -1,8 +1,8 @@
 # Operator runbooks
 
-Day-2 procedures for platform engineers and integration administrators. Pair with [self-host-quickstart.md](../self-host-quickstart.md) and [repository deployment setup](../engineering/REPO_SETUP.md).
+[Documentation index](../README.md) · [Self-hosting](self-host-quickstart.md) · [Repository deployment setup](../engineering/REPO_SETUP.md)
 
-These runbooks operate the full authenticated application. The [GitHub Pages walkthrough](../github-pages-demo.md) has no database, cron jobs, or worker.
+These runbooks operate the full authenticated application. The [GitHub Pages walkthrough](../engineering/github-pages-demo.md) has no database, cron jobs, or worker.
 
 | Runbook | When to use |
 |---------|-------------|

@@ -57,7 +57,7 @@ Captured from loaded local pages using synthetic test data, not production custo
 
 Existing Next.js / React / TypeScript stack and lockfile retained. Node 22.23.2, npm 10.9.8. Tests used an isolated portable PostgreSQL 18.6 instance with pgvector 0.8.7 at `127.0.0.1:55432`, seeded from the repository's synthetic CI fixtures. No system database service or production connection was introduced.
 
-The app preview is at `http://127.0.0.1:3000/dashboard` while the local development process is running. Test credentials are the synthetic values already documented in `.env.ci`. Database data and portable binaries are under `/private/tmp/ehs-postgres`; the local cluster can be stopped with its `native/bin/pg_ctl -D /private/tmp/ehs-postgres/data stop` command.
+The app preview is at `http://127.0.0.1:3000/dashboard` while the local development process is running. Test credentials are the synthetic values already documented in `deploy/env/.env.ci`. Database data and portable binaries are under `/private/tmp/ehs-postgres`; the local cluster can be stopped with its `native/bin/pg_ctl -D /private/tmp/ehs-postgres/data stop` command.
 
 Dependency installation reported 37 advisories (36 moderate, 1 high) in the existing locked dependency tree. Dependencies were not changed or remediated in this interface revision. No production rollout or security certification is claimed.
 

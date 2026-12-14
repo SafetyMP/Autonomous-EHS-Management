@@ -8,8 +8,8 @@ const baseURL = configuredBaseURL
 
 /** Static walkthrough verification, independent of the authenticated EHS server and database. */
 export default defineConfig({
-  testDir: path.join(__dirname, "tests/demo-pages"),
-  outputDir: path.join(__dirname, "test-results/demo-pages"),
+  testDir: path.join(__dirname, "demo-pages"),
+  outputDir: path.join(__dirname, "../test-results/demo-pages"),
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,
@@ -22,6 +22,7 @@ export default defineConfig({
     command: `python3 -c "from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler; ` +
       `ThreadingHTTPServer.request_queue_size = 64; ` +
       `ThreadingHTTPServer(('127.0.0.1', 4173), SimpleHTTPRequestHandler).serve_forever()"`,
+    cwd: path.resolve(__dirname, ".."),
     url: "http://127.0.0.1:4173/demo/",
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,

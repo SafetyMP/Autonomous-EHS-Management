@@ -12,7 +12,7 @@ This document answers **how the system works** for investors, operators, and ent
 
 Autonomous EHS is a **self-hosted corporate EHS application** and **IMS-style system of record**: PostgreSQL holds authoritative state for incidents, CAPA, documents, training, internal audits, retention policy, and RAG metadata. **AI and assistants are non-authoritative** until outputs pass validation and are persisted through permission-gated tRPC procedures—see [docs/engineering/CONTEXT.md § Security & compliance boundaries](CONTEXT.md).
 
-The [public GitHub Pages walkthrough](../github-pages-demo.md) is a separate read-only artifact with synthetic records. It has no authentication, operational API, or database. The architecture below describes the full application; people retain responsibility for investigation closure, approvals, and CAPA verification.
+The [public GitHub Pages walkthrough](github-pages-demo.md) is a separate read-only artifact with synthetic records. It has no authentication, operational API, or database. The architecture below describes the full application; people retain responsibility for investigation closure, approvals, and CAPA verification.
 
 ---
 
@@ -152,7 +152,7 @@ flowchart LR
 - **Cron run metrics (scrape):** [`src/app/api/cron/metrics/route.ts`](../../src/app/api/cron/metrics/route.ts) — `GET /api/cron/metrics` returns Prometheus text or JSON rollups over `cron_job_run`; same `Bearer` `CRON_SECRET` gate as other cron handlers; intended for external monitoring/SLO dashboards (not a `vercel.json` scheduled path).
 - **Startup guards:** [`src/lib/env.ts`](../../src/lib/env.ts), loaded by [`src/instrumentation.ts`](../../src/instrumentation.ts), validates non-development demo and rate-limit configuration. Production installations keep demo flags disabled and provide valid Upstash credentials, including when running the production image locally.
 
-For the **full application package and deployment** topology (Docker/GHCR, Kubernetes, optional provider hosting), see the [self-host quickstart](../self-host-quickstart.md) and [repository setup](REPO_SETUP.md). [GitHub Pages publication](../github-pages-demo.md) is separate from application CI, container publication, and runtime acceptance.
+For the **full application package and deployment** topology (Docker/GHCR, Kubernetes, optional provider hosting), see the [self-host quickstart](../runbooks/self-host-quickstart.md) and [repository setup](REPO_SETUP.md). [GitHub Pages publication](github-pages-demo.md) is separate from application CI, container publication, and runtime acceptance.
 
 ---
 

@@ -5,17 +5,19 @@ on:
     paths:
       - 'demo/**'
       - 'tests/demo-pages/**'
-      - 'playwright.demo.config.ts'
+      - 'tests/playwright.demo.config.ts'
       - '.github/workflows/pages-demo.yml'
       - 'package*.json'
+      - 'scripts/release-npm/package.json'
   push:
     branches: [main]
     paths:
       - 'demo/**'
       - 'tests/demo-pages/**'
-      - 'playwright.demo.config.ts'
+      - 'tests/playwright.demo.config.ts'
       - '.github/workflows/pages-demo.yml'
       - 'package*.json'
+      - 'scripts/release-npm/package.json'
   workflow_dispatch:
 
 permissions:
@@ -37,7 +39,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Verify static demo and accessibility
-        run: npx playwright test --config playwright.demo.config.ts
+        run: npm run test:pages
       # Upload only the public synthetic demo, never the application or env files.
       - name: Upload demo
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

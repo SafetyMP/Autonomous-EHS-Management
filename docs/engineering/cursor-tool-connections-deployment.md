@@ -4,7 +4,7 @@ This guide explains how **Cursor IDE tool connections** (including MCP servers) 
 
 ## Public walkthrough versus application deployment
 
-The live public read-only walkthrough is on [GitHub Pages](https://safetymp.github.io/Autonomous-EHS-Management/), serving synthetic static examples from `demo/` through [the Pages workflow](../../.github/workflows/pages-demo.yml). It has no application server, sign-in, or PostgreSQL connection. See [demo setup and scope](../github-pages-demo.md). The previous Vercel public demo is deprecated; existing Vercel operator instructions below apply only when a team explicitly chooses Vercel for the full application.
+The live public read-only walkthrough is on [GitHub Pages](https://safetymp.github.io/Autonomous-EHS-Management/), serving synthetic static examples from `demo/` through [the Pages workflow](../../.github/workflows/pages-demo.yml). It has no application server, sign-in, or PostgreSQL connection. See [demo setup and scope](github-pages-demo.md). The previous Vercel public demo is deprecated; existing Vercel operator instructions below apply only when a team explicitly chooses Vercel for the full application.
 
 ## Canonical deployment (system of truth)
 

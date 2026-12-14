@@ -1,6 +1,6 @@
 /**
  * Start Docker demo Postgres, wait for health, migrate, seed demo data.
- * Prerequisites: Docker, `.env.local` with DATABASE_URL (see .env.demo.example).
+ * Prerequisites: Docker, `.env.local` with DATABASE_URL (see deploy/env/.env.demo.example).
  *
  * Usage: npm run demo:up
  */
@@ -29,13 +29,13 @@ async function waitForDb(url: string, attempts = 60): Promise<void> {
   }
 
   throw new Error(
-    "Postgres did not become ready. Try: docker compose -f docker-compose.demo.yml logs",
+    "Postgres did not become ready. Try: docker compose --project-directory . -f deploy/docker-compose.demo.yml logs",
   );
 }
 
 async function main() {
-  const composeFile = "docker-compose.demo.yml";
-  execSync(`docker compose -f ${composeFile} up -d`, {
+  const composeFile = "deploy/docker-compose.demo.yml";
+  execSync(`docker compose --project-directory . -f ${composeFile} up -d`, {
     stdio: "inherit",
     cwd: process.cwd(),
   });
@@ -43,7 +43,7 @@ async function main() {
   const url = process.env.DATABASE_URL;
   if (!url?.trim()) {
     throw new Error(
-      "DATABASE_URL missing. Copy .env.demo.example to .env.local (host port 5433 for Docker demo).",
+      "DATABASE_URL missing. Copy deploy/env/.env.demo.example to .env.local (host port 5433 for Docker demo).",
     );
   }
 

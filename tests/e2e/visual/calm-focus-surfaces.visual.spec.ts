@@ -13,7 +13,7 @@ import { signInViaEmailPassword } from "../../helpers/e2e-signed-in";
  */
 
 const REPO_ROOT = path.resolve(__dirname, "../../..");
-const MANIFEST_REL = "evidence/calm-focus-visual-manifest.json";
+const MANIFEST_REL = "docs/qa/evidence/calm-focus-visual-manifest.json";
 const CANONICAL_IDS = [
   "desk_contributor_today_collapsed",
   "desk_supervisor_today_collapsed",
@@ -81,7 +81,7 @@ test.describe("Calm Focus visual evidence scaffold @visual", () => {
 
     for (const surface of manifest.surfaces) {
       expect(surface.viewport, surface.id).toMatch(/^\d+x\d+$/);
-      expect(surface.path, surface.id).toMatch(/^evidence\/visual\/.+\.png$/);
+      expect(surface.path, surface.id).toMatch(/^docs\/qa\/evidence\/visual\/.+\.png$/);
       expect(surface.sha256, surface.id).toMatch(/^[a-f0-9]{64}$/);
       if (surface.digest_kind === "placeholder") {
         const expected = createHash("sha256")

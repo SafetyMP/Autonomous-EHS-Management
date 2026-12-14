@@ -4,7 +4,7 @@ contact_links:
     url: https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/.github/SUPPORT.md
     about: Choose the Pages walkthrough or full application, find setup help, and prepare a useful report.
   - name: Report a vulnerability privately
-    url: https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/SECURITY.md
+    url: https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/.github/SECURITY.md
     about: Follow the security policy; do not disclose active vulnerabilities in public issues.
   - name: Contributor and agent handbook
     url: https://github.com/SafetyMP/Autonomous-EHS-Management/blob/main/AGENTS.md

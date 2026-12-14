@@ -94,7 +94,7 @@ IDs match corporate master-spec R-014. **D-004, D-008, D-009, D-010, D-011, D-01
 
 **Phased unlock**
 
-1. Instantiate backend from [`infra/terraform/backend.example.tf`](../../infra/terraform/backend.example.tf) and [`docs/runbooks/terraform-remote-state.md`](../runbooks/terraform-remote-state.md).
+1. Instantiate backend from [`deploy/terraform/backend.example.tf`](../../deploy/terraform/backend.example.tf) and [`docs/runbooks/terraform-remote-state.md`](../runbooks/terraform-remote-state.md).
 2. `terraform plan` in CI against staging workspace.
 3. Require human approval (`production` GitHub Environment) before `apply` to shared prod state.
 

@@ -39,7 +39,7 @@ Signed-in specs skip unless **all** of:
 - `PLAYWRIGHT_E2E_PASSWORD`
 - `CI=true` **or** `PLAYWRIGHT_E2E_FORCE=1`
 
-Rationale: `playwright.config.ts` loads `.env.ci`, which injects fixture emails even when local Postgres is absent. Requiring CI/FORCE avoids false-red timeouts; CI always sets `CI=true` with migrate + `db:seed:ci`. Local unauthenticated axe specs always run.
+Rationale: `playwright.config.ts` loads `deploy/env/.env.ci`, which injects fixture emails even when local Postgres is absent. Requiring CI/FORCE avoids false-red timeouts; CI always sets `CI=true` with migrate + `db:seed:ci`. Local unauthenticated axe specs always run.
 
 ## Spec map
 

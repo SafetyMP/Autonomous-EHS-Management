@@ -6,7 +6,7 @@ Queue **high-friction field mutations** when the browser is offline, then **repl
 
 ## Enablement
 
-Set in environment (see [`.env.example`](../../.env.example)):
+Set in environment (see [`deploy/env/.env.example`](../../deploy/env/.env.example)):
 
 ```bash
 NEXT_PUBLIC_FIELD_OUTBOX=1

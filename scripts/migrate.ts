@@ -14,7 +14,7 @@ async function main() {
   const url = process.env.DATABASE_URL;
   if (!url?.trim()) {
     console.error(
-      "DATABASE_URL is required. Copy .env.demo.example to .env.local or export DATABASE_URL.",
+      "DATABASE_URL is required. Copy deploy/env/.env.demo.example to .env.local or export DATABASE_URL.",
     );
     process.exit(1);
   }

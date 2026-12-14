@@ -4,7 +4,7 @@
 **Addresses:** CTO feedback on information density and “visual dashboard highlighting next action.”  
 **Related:** [workflow-depth.md](../workflows/workflow-depth.md) §5, [commandCenterSignals.ts](../../src/lib/dashboard/commandCenterSignals.ts), [staging-uat-desk-to-field.md](../qa/staging-uat-desk-to-field.md), [architecture-map.md](../engineering/architecture-map.md) §2a.
 
-**Navigation context:** This spec preserves the original problem statement and wireframes. The corporate redesign is documented in [ADR-UX-008](../adr/ADR-UX-008-corporate-navigation.md) and the [current user manual](../user-manual-ehs-console.md). The shared `tasks.actionQueue` API remains part of the application; historical screen descriptions below are not the current navigation contract.
+**Navigation context:** This spec preserves the original problem statement and wireframes. The corporate redesign is documented in [ADR-UX-008](../adr/ADR-UX-008-corporate-navigation.md) and the [current user manual](../workflows/user-manual-ehs-console.md). The shared `tasks.actionQueue` API remains part of the application; historical screen descriptions below are not the current navigation contract.
 
 ---
 
@@ -240,7 +240,7 @@ Wire into:
 
 ## 10. Documentation updates (on implement)
 
-- [user-manual-ehs-console.md](../user-manual-ehs-console.md) — “Your work” chapter ahead of KPI tour
+- [user-manual-ehs-console.md](../workflows/user-manual-ehs-console.md) — “Your work” chapter ahead of KPI tour
 - [workflow-depth.md](../workflows/workflow-depth.md) §5 — link to this spec as implemented
 - Procurement screenshots when hero ships ([procurement-readiness.md](../evaluation/procurement-readiness.md) §10)
 

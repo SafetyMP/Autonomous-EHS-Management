@@ -5,14 +5,14 @@
 | Item | Path / command |
 |------|----------------|
 | Specs | `tests/e2e/visual/**/*.spec.ts` (`@visual`, not `@smoke`) |
-| Manifest | `evidence/calm-focus-visual-manifest.json` |
+| Manifest | `docs/qa/evidence/calm-focus-visual-manifest.json` |
 | Run contract | `npx playwright test tests/e2e/visual` |
 | Capture screenshots | `PLAYWRIGHT_VISUAL=1 npx playwright test --project=visual` (auth + seed required for persona surfaces) |
 | Playwright project | `visual` in `playwright.config.ts` (ignored by default chromium project) |
 
 Real PNG digests replace placeholders when capture succeeds (`digest_kind: "png"`). `npm run db:seed:ci` creates both `e2e.admin@ci.local` (desk_supervisor) and `e2e.contributor@ci.local` (desk_contributor) so all four canonical surfaces can capture. Human review of S1–S4 (metric grid / field CTAs) remains a promotion step — not self-attested by CI alone. Brand checklist: [calm-focus-brand-test-checklist.md](./calm-focus-brand-test-checklist.md).
 
-Evidence: `evidence/calm-focus-visual-manifest.json`, `evidence/visual/*.png`; harness logs under `.corp-harness/evidence/calm-focus-visual-*.txt`.
+Evidence: `docs/qa/evidence/calm-focus-visual-manifest.json`, `docs/qa/evidence/visual/*.png`; harness logs under `.corp-harness/evidence/calm-focus-visual-*.txt`.
 
 ## WCAG 3 claim lint (RR-CF-001 / AC-CF-A003)
 
