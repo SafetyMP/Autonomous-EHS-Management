@@ -145,12 +145,8 @@ function packetPage(action) {
       <p class="case-next"><a data-section="round" href="#/case?section=round">Revisit the dock round</a><a class="work-link" data-section="pilot" href="#/case?section=pilot">Compare the pilot costs</a></p>
     </article>`;
 }
-function pilotPage() {
-  return `<article class="case-study">
-      <section class="case-model" aria-labelledby="model-heading">
-        <p class="case-kicker">EHS DIRECTOR’S WORKSHEET</p><h1 id="model-heading">What would justify a self-hosted pilot?</h1>
-        <p>Consider three ways to assemble the same evidence. Keep the current email handoff, standardize the existing tracker or link records in the EHS console. Compare the staff time spent finding evidence, matching it to the right action and chasing missing records.</p>
-        <p class="pilot-volumes"><strong>Try an annual workload</strong> <button type="button" data-volume="600">600 reviews</button> <button type="button" data-volume="1200">1,200 reviews</button></p>
+function pilotInputs() {
+  return `<p class="pilot-volumes"><strong>Try an annual workload</strong> <button type="button" data-volume="600">600 reviews</button> <button type="button" data-volume="1200">1,200 reviews</button></p>
         <details class="pilot-inputs"><summary>Adjust the planning assumptions</summary><fieldset><legend>Illustrative first-year assumptions</legend>
           <div class="case-inputs">
             <label>Actions reviewed per year<input type="number" id="case-volume" min="0" max="1000000" step="1" required value="600"></label>
@@ -161,7 +157,15 @@ function pilotPage() {
             <div><h3>Standardized tracker</h3><label>Minutes per action, tracker<input id="case-tracker-time" type="number" min="0" max="10000" step="any" required value="18"></label><label>Added year-one cost, tracker ($)<input id="case-tracker-cost" type="number" min="0" max="1000000000" step="any" required value="600"></label></div>
             <div><h3>Self-hosted console</h3><label>Minutes per action, console<input id="case-console-time" type="number" min="0" max="10000" step="any" required value="12"></label><label>Added year-one cost, console ($)<input id="case-console-cost" type="number" min="0" max="1000000000" step="any" required value="5000"></label></div>
           </div>
-        </fieldset></details>
+        </fieldset></details>`;
+}
+
+function pilotPage() {
+  return `<article class="case-study">
+      <section class="case-model" aria-labelledby="model-heading">
+        <p class="case-kicker">EHS DIRECTOR’S WORKSHEET</p><h1 id="model-heading">What would justify a self-hosted pilot?</h1>
+        <p>Consider three ways to assemble the same evidence. Keep the current email handoff, standardize the existing tracker or link records in the EHS console. Compare the staff time spent finding evidence, matching it to the right action and chasing missing records.</p>
+        ${pilotInputs()}
         <p>Include setup, training, hosting and support in added costs. Each option assumes the same number of reviews and the same field verification effort.</p>
         <div id="case-totals" class="case-totals" role="status"></div>
         <p>Year-one cost = actions × minutes per action ÷ 60 × loaded hourly cost + added cost. Labor time represents capacity. Injury avoidance and cash savings are outside this estimate.</p>
@@ -260,6 +264,22 @@ export function renderPacket(container, selection, onChange) {
 
 export function renderPilot(container, selection, onChange) {
   container.innerHTML = pilotPage();
+  bindCosts(container, selection, onChange);
+}
+
+// The primary desk and older bookmarked worksheet share one set of inputs,
+// units, validation rules and year-one calculation.
+export function renderDeskCosts(container, values, onChange) {
+  container.innerHTML = `<div class="case-model">
+    <h2>Handling costs in year one</h2>
+    ${pilotInputs()}
+    <div id="case-totals" class="case-totals" role="status"></div>
+    <p>Multiply annual reviews by handling time and hourly cost. Add setup, training, hosting and support for each option. Field verification effort stays the same.</p>
+  </div>`;
+  bindCosts(container, {assumptions: values}, onChange);
+}
+
+function bindCosts(container, selection, onChange) {
   const worksheetValues = new Map(Object.entries(selection.assumptions));
   const publish = () =>
     onChange({ assumptions: Object.fromEntries(worksheetValues) });

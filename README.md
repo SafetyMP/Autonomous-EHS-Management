@@ -2,6 +2,8 @@
 
 A self-hosted environmental, health and safety console for teams that investigate incidents and follow corrective actions across shifts.
 
+Give one person responsibility for following a repair across shift changes. The work order records what maintenance installed. Operators report what they saw. A human reviewer needs both accounts and a named person to resolve disagreements before judging whether the fix worked.
+
 **Should you ask both crews to repeat a check?** The conveyor guard was in place while the line was idle. The reviewer now needs accounts with cartons moving. Repeating every request wastes crew time. Counting yesterday’s reports can hide a gap.
 
 [Run the shift desk](https://safetymp.github.io/Autonomous-EHS-Management/) · [Compare workloads as a manager](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?benchmark=yes) · [Documentation](docs/README.md)
@@ -11,7 +13,7 @@ A self-hosted environmental, health and safety console for teams that investigat
 ## Decide whether it fits
 
 - **Shift leads** can compare three handoffs with a simple checklist. Each choice shows who would get an extra request and what would go unassigned. The [browser exercise](docs/github-pages-demo.md) uses fixed, fictional records. It sends nothing.
-- **Operations leaders** can [test pilot costs](https://safetymp.github.io/Autonomous-EHS-Management/#/case?section=pilot) using their own assumptions. If a shared tracker already separates revisions and unresolved concerns, compare handling time and operating cost before switching.
+- **Operations leaders** can [test pilot costs](https://safetymp.github.io/Autonomous-EHS-Management/#/dispatch?pilot=yes) using their own assumptions. If a shared tracker already separates revisions and unresolved concerns, compare handling time and operating cost before switching.
 - **Reviewers** can [work with saved records](docs/shift-evidence.md) in the full application. PostgreSQL retains the condition behind each observation. A change during verification stops a stale save. People decide what to close. Optional AI can suggest wording.
 
 Check [module maturity](docs/module-maturity.md) and [reporting limits](docs/regulatory/COMPLIANCE.md) before a pilot. The application makes no certification or agency filing determination.

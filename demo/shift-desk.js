@@ -1,4 +1,4 @@
-import { action } from "./case.js";
+import { action, assumptions, renderDeskCosts } from "./case.js";
 import { reviewedExample } from "./revision-case.js";
 import { refresh } from "./refresh-case.js";
 import { matchesShiftVersion, verificationBrief } from "./revision-review.mjs";
@@ -9,7 +9,7 @@ const reviewed = reviewedExample();
 const updates = [
   {
     at: "18:00", label: "Shift handoff", title: "Who needs a call before handoff?",
-    brief: "After a near miss, both crews saw a guard on a stopped conveyor. Now you need both reports with cartons moving. Avoid repeat work without missing a follow-up.",
+    brief: "Maintenance marked the conveyor guard installed after a near miss. The work order can’t tell a reviewer what operators saw as cartons moved. Get both crews’ reports without asking twice.",
     file: verificationBrief(action.id, reviewed.slice(0, 6)),
   },
   {
@@ -192,7 +192,7 @@ function dispatch(article, step, plan, answered) {
   article.append(story, timeline, element("div", "desk-grid", evidence(file), panel));
 }
 
-function debrief(article, plan = null) {
+function debrief(article, pilotURL, deskURL, plan = null) {
   const checklist = updates.map(({ file }) => {
     const reports = [...file.current, ...file.historical].filter(row => row.result === "supports");
     return new Set(reports.map(row => row.shift)).size === 2 ? "review" : "both";
@@ -202,7 +202,7 @@ function debrief(article, plan = null) {
   if (plan) approaches.unshift(["Your choices", plan]);
   const intro = element("div", "", label("North plant · End of shift · " + action.id),
     element("h1", "", "Should we pilot EHS for shift handoffs?"),
-    paragraph("In this exercise a checklist missed two follow-ups. Asking both crews every time added five unnecessary requests. EHS shows which crew still owes a report and flags a disputed entry for the supervisor."));
+    paragraph("A repair can be marked complete while the next shift still has a question. Keep one owner responsible across shifts. Give the reviewer each operator’s account and a record of who resolved any disagreement."));
   const rows = element("tbody");
   for (const [name, choices] of approaches) {
     const results = updates.map((item, i) => compare(item, choices[i]));
@@ -216,9 +216,10 @@ function debrief(article, plan = null) {
     ...["Approach", "Missed", "Extra"].map(name => element("th", "", name)))), rows);
   table.id = "desk-score";
   const log = element("section", "desk-log", heading("Follow-ups across three decisions"), table,
-    paragraph("The checklist looks for both names. It misses the change in conditions and the disputed log. A tracker that already records both might be enough."),
+    paragraph("A checklist with both names missed two follow-ups. Asking both crews every time added five unnecessary requests and left the disputed log unresolved. A tracker that already captures changing conditions and open questions may be enough."),
     paragraph("Count each unassigned follow-up as one miss and each unnecessary request as one extra. Before investing, time the same cases in both systems. These examples cannot predict savings or safety outcomes."));
-  const panel = element("section", "desk-choice", label("The EHS evidence"), heading("Who needs to act?"));
+  const panel = element("section", "desk-choice", label("Line 3 · Ownership"), heading("Who carries this across shifts?"),
+    paragraph("Maya Chen owns the follow-up. Val Ortiz checks disputed entries. Alex Morgan reviews what the operators saw and decides whether the fix worked."));
   const reasons = [
     "Only the day crew has reported on a loaded run.",
     "Both crews now have reports for the same condition.",
@@ -226,39 +227,70 @@ function debrief(article, plan = null) {
   ];
   updates.forEach((item,i) => panel.append(paragraph(bold(item.at + " · " + routes[targeted[i]][0]),
     element("br"), plan ? "You chose “" + routes[plan[i]][0] + "”." : reasons[i])));
-  panel.append(link("#/case?section=pilot", "desk-next", "Test your pilot costs", true),
-    link("#/dispatch", "desk-retry", plan ? "Replay from 18:00" : "Try the shift yourself"));
+  panel.append(link(pilotURL, "desk-next", "Test your pilot costs", true),
+    link(deskURL, "desk-retry", plan ? "Replay from 18:00" : deskURL === "#/dispatch" ? "Try the shift yourself" : "Resume your shift"));
   article.append(element("header", "desk-story", intro), element("div", "desk-grid", log, panel));
 }
 
-function exercises() {
-  const nav = element("nav");
-  nav.setAttribute("aria-label", "Detailed exercises");
-  for (const [section, name] of [
-    ["revision", "Compare review conditions"],
-    ["refresh", "Check for changes before verification"],
-    ["packet", "Start the shift handoff"],
-    ["round", "Walk the dock"],
-    ["pilot", "Compare the pilot costs"],
-  ]) {
-    const anchor = link("#/case?section=" + section, "", name);
-    if (section === "packet") anchor.dataset.startPacket = "";
-    else anchor.dataset.section = section;
-    nav.append(anchor);
-  }
-  return element("details", "desk-more", element("summary", "", "Explore the full case and technical evidence"), nav);
+function pilot(article, workloadURL, deskURL, completed) {
+  const intro = element("div", "", label("North plant · Pilot decision"),
+    element("h1", "", "Would the time saved pay for EHS?"),
+    paragraph("The Line 3 handoffs show which requests a team might avoid. To put a value on that time, compare a year of reviews by email, in a shared tracker and in EHS. The costs below use separate, fictional assumptions."));
+  const model = element("section", "case-study desk-model");
+  const decision = element("section", "desk-choice", label("Before funding a pilot"),
+    heading("What should the plant measure?"),
+    paragraph("Give one coordinator responsibility across both shifts. Have an independent reviewer compare each handoff with the original operator notes."),
+    paragraph("Compare the same cases in each system. Count missing accounts, questions without owners and repeat requests. Measure staff time through final review."),
+    paragraph("Expand only if the pilot preserves both crews’ evidence and the time recovered justifies the extra cost. Keep the tracker if it does that for less. Time saved may never become cash savings."),
+    link(workloadURL, "desk-next", completed ? "Return to your handoffs" : "Compare the handoffs", true),
+    link(deskURL, "desk-retry", completed ? "Replay the shift" : "Go to shift desk"));
+  article.append(element("header", "desk-story", intro), element("div", "desk-grid", model, decision));
+  return model;
 }
 
-export function renderDesk(main, params) {
+// Retain only the known numeric planning inputs when moving between desk views.
+// Each link starts with a local route and a validated sequence of choices.
+function withCosts(route, values) {
+  const [base, query] = route.split("?");
+  const params = new URLSearchParams(query);
+  for (const [key, standard] of Object.entries(assumptions)) {
+    if (values[key] === standard) params.delete(key);
+    else params.set(key, values[key]);
+  }
+  return base + (params.size ? "?" + params : "");
+}
+
+export function renderDesk(main, navigation, params, values) {
   const plan = readPlan(params);
   const answered = plan.length > 0 && params.get("receipt") === "yes";
   const step = plan.length - Number(answered);
+  const completed = step === updates.length;
+  const showCosts = params.get("pilot") === "yes";
+  const showWorkload = completed || params.get("benchmark") === "yes";
+  const resume = locationFor(plan, answered);
+  const deskURL = completed ? "#/dispatch" : resume;
+  const prefix = resume + (plan.length ? "&" : "?");
+  const workloadURL = completed ? resume : prefix + "benchmark=yes";
+  const pilotURL = prefix + "pilot=yes";
+  navigation.replaceChildren(link(deskURL, "", "Shift desk"), link(workloadURL, "", "Workload"), link(pilotURL, "", "Pilot costs"));
+  navigation.children[showCosts ? 2 : showWorkload ? 1 : 0].setAttribute("aria-current", "page");
   const article = element("article", "desk");
-  if (params.get("benchmark") === "yes") debrief(article);
-  else if (step === updates.length) debrief(article, plan);
+  let model;
+  if (showCosts) model = pilot(article, workloadURL, deskURL, completed);
+  else if (showWorkload) debrief(article, pilotURL, deskURL, completed ? plan : null);
   else dispatch(article, step, plan, answered);
-  article.append(element("p", "desk-caption", "Synthetic exercise · Everyone receives the same shift reports. No requests are sent. No action is verified."), exercises());
+  article.append(element("p", "desk-caption", "Synthetic exercise · Everyone receives the same shift reports. No requests are sent. No action is verified."));
   main.replaceChildren(article);
+  const links = [...navigation.querySelectorAll("a"), ...article.querySelectorAll("a")];
+  function updateCosts(inputs) {
+    for (const anchor of links) anchor.href = withCosts(anchor.hash, inputs);
+  }
+  if (model) {
+    renderDeskCosts(model, values, ({assumptions: inputs}) => {
+      updateCosts(inputs);
+      history.replaceState(null, "", withCosts(pilotURL, inputs));
+    });
+  } else updateCosts(values);
   const panel = article.querySelector("#dispatch-choice");
   if (answered && panel) {
     panel.tabIndex = -1;

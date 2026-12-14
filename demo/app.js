@@ -12,6 +12,7 @@ import { readRevision, writeRevision, renderRevision, renderRevisionTrace } from
 import { readRefresh, renderRefresh } from "./refresh-case.js";
 
 const main = document.querySelector("#main");
+const navigation = document.querySelector(".case-masthead nav");
 const sections = ["brief", "round", "packet", "pilot", "revision", "refresh"];
 function known(value, options, fallback) {
   return Object.hasOwn(options, value) ? value : fallback;
@@ -107,6 +108,21 @@ let selection;
 function traceSection() {
   return selection.section === "brief" ? "packet" : selection.section;
 }
+// Pre-desk bookmarks retain their own context-specific controls. The desk
+// builds its navigation separately and never inherits those exercise links.
+function showExerciseNavigation() {
+  const back = document.createElement("a");
+  back.href = "#/dispatch";
+  back.textContent = "Back to shift desk";
+  const original = document.createElement("a");
+  original.dataset.section = "revision";
+  original.textContent = "Original exercises";
+  const technical = document.createElement("a");
+  technical.dataset.traceLink = "";
+  technical.textContent = "Technical guide";
+  navigation.replaceChildren(back, original, technical);
+}
+
 function updateLinks() {
   const start = document.querySelector("[data-start-packet]");
   if (start) start.href = link("case", { ...selection, packet: "evening", handoff: null, trial: "packet", phase: "source" }, "packet");
@@ -116,8 +132,8 @@ function updateLinks() {
     a.href = link("technical", selection, traceSection());
   for (const a of document.querySelectorAll("[data-round-trace]"))
     a.href = link("technical", selection, "round");
-  for (const a of document.querySelectorAll("header nav a")) {
-    if (selection.desk ? a.hasAttribute("data-desk") : !a.hasAttribute("data-desk") && (selection.view === "technical") === a.hasAttribute("data-trace-link"))
+  for (const a of navigation.querySelectorAll("[data-section],[data-trace-link]")) {
+    if ((selection.view === "technical") === a.hasAttribute("data-trace-link"))
       a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
@@ -142,8 +158,13 @@ function technical() {
 function show() {
   selection = readLocation();
   document.body.classList.toggle("desk-view", Boolean(selection.desk));
-  if (selection.desk) renderDesk(main, selection.desk);
-  else if (selection.section === "refresh") {
+  document.querySelector("#package-details").open = !selection.desk;
+  if (selection.desk) {
+    renderDesk(main, navigation, selection.desk, selection.assumptions);
+    return;
+  }
+  showExerciseNavigation();
+  if (selection.section === "refresh") {
     renderRefresh(main, selection, save);
   } else if (selection.section === "revision") {
     if (selection.view === "technical")
