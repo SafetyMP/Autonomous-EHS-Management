@@ -56,7 +56,7 @@ ENV SKIP_ENV_VALIDATION=1
 RUN npm run build
 
 # Match the build's musl runtime. Only the Node executable is needed from the toolchain.
-FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runner
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS runner
 RUN apk add --no-cache libstdc++=15.2.0-r9 libgcc=15.2.0-r9
 COPY --from=base /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
