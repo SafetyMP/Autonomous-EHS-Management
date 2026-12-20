@@ -27,7 +27,7 @@ locals {
 # VPC: isolates EHS network from other AWS accounts / default VPC.
 module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"
-  version = "~> 5.21.0"
+  version = "~> 6.9.0"
 
   name = "${var.cluster_name}-vpc"
   cidr = var.vpc_cidr
