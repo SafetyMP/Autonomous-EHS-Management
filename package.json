@@ -59,7 +59,7 @@
     "@trpc/tanstack-react-query": "^11.18.0",
     "@upstash/ratelimit": "^2.0.8",
     "@upstash/redis": "^1.38.4",
-    "better-auth": "~1.7.14",
+    "better-auth": "~1.7.16",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
     "next": "16.4.6",
