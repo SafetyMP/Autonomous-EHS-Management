@@ -34,7 +34,7 @@
 #   env at runtime   → ConfigMap + Secret (never commit raw Secret YAML with data)
 # =============================================================================
 
-FROM node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 AS base
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base
 WORKDIR /app
 # Disable Next telemetry in CI/images unless org policy wants it.
 ENV NEXT_TELEMETRY_DISABLED=1
