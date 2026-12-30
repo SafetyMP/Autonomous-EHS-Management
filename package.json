@@ -114,7 +114,7 @@
     "npm": "$npm",
     "esbuild@0.18": "0.25.12",
     "handlebars": "^4.7.10",
-    "minimatch": "^11.0.13"
+    "minimatch": "^11.0.31"
   },
   "description": "Self-hosted corporate EHS software for incidents, corrective actions, audits, and safety reporting, with a separate synthetic GitHub Pages walkthrough.",
   "keywords": [
